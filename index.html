@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>General Maths Exam Practice</title>
-<meta name="claude:search" content="A practice app for VCE General Mathematics students. Pick a key skill from Unit 3 Data Analysis, then answer exam-style multiple choice or short answer questions with fresh numbers each time and a worked solution after each one. Navy and yellow quiz cards with VCAA-style boxplots, tables and time series plots.">
+<meta name="claude:search" content="A practice app for VCE General Mathematics students. Pick a key skill from Data analysis, Recursion and financial modelling or Matrices, then answer exam-style multiple choice or short answer questions with fresh numbers each time and a worked solution after each one. Navy and yellow quiz cards with VCAA-style boxplots, graphs, bracketed matrices and transition diagrams, plus timed exam sections.">
 <meta name="theme-color" content="#1e2a4a">
 <style>
 :root{--navy:#1e2a4a;--navy2:#2c3b63;--yellow:#ffde59;--yellow-l:#fff6d1;--yellow-d:#d9a900;--yellow-ink:#6b5300;--orange:var(--yellow);--orange-l:var(--yellow-l);--z:1;--ink:#1b1f29;--muted:#5d6475;--line:#e3e6ee;--bg:#f4f6fa;--good:#1e7b4b;--good-l:#e5f4ec;--bad:#b3261e;--bad-l:#fbe9e7;--card:#fff;--r:14px}
@@ -148,6 +148,15 @@ table.dt tbody th{background:#f6f7fb;text-align:left;font-weight:600}
 textarea{width:100%;min-height:74px;margin-top:8px;border:2px solid #b9bfcd;border-radius:12px;padding:10px 12px;font:inherit;resize:vertical}
 textarea:focus{outline:0;border-color:var(--navy)}
 .pres{margin-top:8px;font-weight:600;font-size:14.5px}
+.draw{margin-top:6px}
+.draw svg.fig{margin:4px auto 6px}
+.draw svg.live{touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.dtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.dtools .dhint{flex:1 1 220px}
+.dtools .dbtns{display:flex;gap:8px}
+.dtools button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-weight:600;font-size:14px;color:var(--navy)}
+.dtools button.sel{border-color:var(--navy);background:var(--navy);color:#fff}
+.dread{font-size:14px;color:var(--navy);font-weight:600;min-height:1.4em;margin-top:6px}
 .pres.g{color:var(--good)}.pres.b{color:var(--bad)}
 .model{margin-top:8px;border-left:4px solid var(--navy2);background:#f3f5fb;border-radius:0 12px 12px 0;padding:10px 14px}
 .model h4{margin:0 0 4px;color:var(--navy2);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
@@ -240,6 +249,19 @@ details.grp>.grid{padding:12px}
 }
 @media(min-width:1400px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1000px){#home .home-actions{max-width:520px}#exams .soon{grid-column:1/-1}}
+/* Matrices: bracketed matrices (mx), rows of matrices (mxp) */
+.mx{display:inline-grid;align-items:center;vertical-align:middle;margin:4px 6px;font-variant-numeric:tabular-nums;line-height:1.3;font-weight:400}
+.mx .mxc{padding:2px 8px;text-align:right;white-space:nowrap}
+.mx .mxb{align-self:stretch;width:6px;border:2px solid #000;margin:2px 0}
+.mx .mxb.l{border-right:0}.mx .mxb.r{border-left:0}
+.mx .mxn{padding-right:8px;white-space:nowrap}
+.mx .mxl{font-size:.82em;text-align:center;padding:0 6px;color:#333;white-space:nowrap}
+.mx .mxl.mxr{text-align:left}
+.mx .mxt{font-size:.82em;text-align:center;color:#333}
+.mx .mxs{align-self:stretch;display:flex;align-items:center;justify-content:center;font-size:.82em;color:#333;padding:0 3px}
+.mx .mxs span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.mxp{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;background:#f6f7fb;border-radius:8px;padding:8px;margin:6px 0 12px;overflow-x:auto}
+.mxp>.mxn{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2491,6 +2513,1322 @@ details.grp>.grid{padding:12px}
       ], "", 1, 3);
     },
   ];
+  /* =========================================================
+     DRAWING ANSWERS: Exam 2 parts answered on the graph
+     ("Draw the least squares line on the scatterplot above",
+     "Plot the residual by placing an X on the residual plot",
+     "Construct a boxplot on the grid below",
+     "Complete the histogram by adding the missing bars",
+     "Plot the value after n years on the graph").
+     Part kind "draw", with mode line | points | box | bars.
+     The student's answer is plain data:
+       line   { pts: [[x, y], [x, y]] }
+       points { pts: [[x, y], ...] }
+       box    { vals: [five values], outs: [outliers] }
+       bars   { h: { columnIndex: height } }
+     Every value the student can place is snapped to the grid step
+     (spec.x.sn, spec.y.sn), and every target is computed in code.
+     ========================================================= */
+  const PD = (prompt, mode, spec, target, sol, o = {}) => Object.assign({ kind: "draw", marks: 1, prompt, mode, spec, target, sol }, o);
+  const NAVY = "#1e2a4a", GOOD = "#1e7b4b", BAD = "#b3261e";
+  const snapTo = (v, st) => r(Math.round(v / st + 1e-9) * st, 6);
+  // axis with major step st, minor gridline step mi and snap step sn
+  function dAxis(lo, hi, maxT, o = {}) {
+    const t = axisTicks(lo, hi, maxT);
+    const st = t.st; const mi = o.mi || st / (o.div || 5); const sn = o.sn || mi / 2;
+    return { a: o.a !== undefined ? o.a : t.a, b: o.b !== undefined ? o.b : t.b, st, mi, sn };
+  }
+  function dFrame(sp) {
+    const W = 480;
+    if (sp.type === "box") {
+      const H = sp.H || 214, L = 24, R = 456, T = 12, B = H - 56;
+      const X = (v) => L + (v - sp.x.a) / (sp.x.b - sp.x.a) * (R - L);
+      const iX = (px) => sp.x.a + (px - L) / (R - L) * (sp.x.b - sp.x.a);
+      return { W, H, L, R, T, B, X, iX, Y: () => (T + B) / 2, iY: () => 0 };
+    }
+    const H = sp.H || 384, L = sp.L || 66, R = 466, T = 14, B = H - 58;
+    const X = (v) => L + (v - sp.x.a) / (sp.x.b - sp.x.a) * (R - L), Y = (v) => B - (v - sp.y.a) / (sp.y.b - sp.y.a) * (B - T);
+    const iX = (px) => sp.x.a + (px - L) / (R - L) * (sp.x.b - sp.x.a), iY = (py) => sp.y.a + (B - py) / (B - T) * (sp.y.b - sp.y.a);
+    return { W, H, L, R, T, B, X, Y, iX, iY };
+  }
+  const steps = (ax, st) => { const o = []; for (let v = ax.a; v <= ax.b + st * 1e-6; v += st) o.push(r(v, 6)); return o; };
+  const isMajor = (v, ax) => Math.abs(v / ax.st - Math.round(v / ax.st)) < 1e-6;
+  function dBase(sp, F) {
+    let s = "";
+    if (sp.type === "box") {
+      for (const v of steps(sp.x, sp.x.mi)) s += `<line x1="${F.X(v)}" y1="${F.T}" x2="${F.X(v)}" y2="${F.B}" stroke="${isMajor(v, sp.x) ? "#cfcfcf" : "#ececec"}"/>`;
+      for (const v of steps(sp.x, sp.x.st)) s += `<line x1="${F.X(v)}" y1="${F.B}" x2="${F.X(v)}" y2="${F.B + 6}" stroke="#000"/><text x="${F.X(v)}" y="${F.B + 23}" font-size="15" text-anchor="middle">${f(v)}</text>`;
+      s += `<line x1="${F.L}" y1="${F.B}" x2="${F.R}" y2="${F.B}" stroke="#000"/>`;
+      return s + `<text x="${(F.L + F.R) / 2}" y="${F.H - 8}" font-size="16" text-anchor="middle">${sp.xlab}</text>`;
+    }
+    for (const v of steps(sp.y, sp.y.mi)) s += `<line x1="${F.L}" y1="${F.Y(v)}" x2="${F.R}" y2="${F.Y(v)}" stroke="${isMajor(v, sp.y) ? "#cfcfcf" : "#efefef"}"/>`;
+    if (!sp.edges) for (const v of steps(sp.x, sp.x.mi)) s += `<line x1="${F.X(v)}" y1="${F.T}" x2="${F.X(v)}" y2="${F.B}" stroke="${isMajor(v, sp.x) ? "#cfcfcf" : "#efefef"}"/>`;
+    for (const v of steps(sp.y, sp.y.st)) s += `<text x="${F.L - 7}" y="${F.Y(v) + 5}" font-size="14.5" text-anchor="end">${f(v)}</text>`;
+    const xl = sp.edges || steps(sp.x, sp.x.st);
+    xl.forEach((v, i) => { s += `<line x1="${F.X(v)}" y1="${F.B}" x2="${F.X(v)}" y2="${F.B + 5}" stroke="#000"/>`; if (xl.length <= 13 || i % 2 === 0) s += `<text x="${F.X(v)}" y="${F.B + 21}" font-size="14.5" text-anchor="middle">${f(v)}</text>`; });
+    if (sp.bars) sp.bars.forEach((q, i) => { if (q !== null && q > 0) s += `<rect x="${F.X(sp.edges[i])}" y="${F.Y(q)}" width="${F.X(sp.edges[i + 1]) - F.X(sp.edges[i])}" height="${F.B - F.Y(q)}" fill="#c8c8c8" stroke="#000" stroke-width="1.4"/>`; });
+    if (sp.hline !== undefined) s += `<line x1="${F.L}" y1="${F.Y(sp.hline)}" x2="${F.R}" y2="${F.Y(sp.hline)}" stroke="#000" stroke-width="1.4"/>`;
+    s += `<line x1="${F.L}" y1="${F.B}" x2="${F.R}" y2="${F.B}" stroke="#000"/><line x1="${F.L}" y1="${F.T}" x2="${F.L}" y2="${F.B}" stroke="#000"/>`;
+    if (sp.join && sp.pts) s += `<polyline fill="none" stroke="#000" stroke-width="1.8" points="${sp.pts.map((p) => F.X(p[0]) + "," + F.Y(p[1])).join(" ")}"/>`;
+    if (sp.pts) sp.pts.forEach((p) => { s += `<circle cx="${F.X(p[0])}" cy="${F.Y(p[1])}" r="4.6" fill="#000"/>`; });
+    return s + `<text x="${(F.L + F.R) / 2}" y="${F.H - 8}" font-size="16" text-anchor="middle">${sp.xlab}</text><text transform="translate(${sp.L ? 14 : 16} ${(F.T + F.B) / 2}) rotate(-90)" font-size="16" text-anchor="middle">${sp.ylab}</text>`;
+  }
+  // the part of the line y = a + bx inside the plot window (Liang-Barsky clip)
+  function clipLine(sp, a, b) {
+    const x0 = sp.x.a, x1 = sp.x.b; let t0 = 0, t1 = 1; const dx = x1 - x0, y0 = a + b * x0, dy = b * dx;
+    const ps = [-dx, dx, -dy, dy], qs = [0, sp.x.b - x0, y0 - sp.y.a, sp.y.b - y0];
+    for (let i = 0; i < 4; i++) { if (ps[i] === 0) { if (qs[i] < 0) return null; continue; } const t = qs[i] / ps[i]; if (ps[i] < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t); }
+    if (t0 > t1) return null;
+    return [[x0 + t0 * dx, y0 + t0 * dy], [x0 + t1 * dx, y0 + t1 * dy]];
+  }
+  const lineThrough = (p, q) => { const b = (q[1] - p[1]) / (q[0] - p[0]); return [p[1] - b * p[0], b]; };
+  const cross = (F, x, y, col) => { const cx = F.X(x), cy = F.Y(y), d = 7; return `<path d="M${cx - d} ${cy - d}L${cx + d} ${cy + d}M${cx - d} ${cy + d}L${cx + d} ${cy - d}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`; };
+  function boxRow(F, b, y, col, dash) {
+    const h = 17, da = dash ? ` stroke-dasharray="6 4"` : "";
+    let s = `<line x1="${F.X(b[0])}" y1="${y}" x2="${F.X(b[1])}" y2="${y}" stroke="${col}" stroke-width="2.4"${da}/><line x1="${F.X(b[3])}" y1="${y}" x2="${F.X(b[4])}" y2="${y}" stroke="${col}" stroke-width="2.4"${da}/>`;
+    s += `<rect x="${F.X(b[1])}" y="${y - h}" width="${Math.max(0.5, F.X(b[3]) - F.X(b[1]))}" height="${2 * h}" fill="${dash ? "none" : "#fff"}" stroke="${col}" stroke-width="2.4"${da}/><line x1="${F.X(b[2])}" y1="${y - h}" x2="${F.X(b[2])}" y2="${y + h}" stroke="${col}" stroke-width="2.8"${da}/>`;
+    return s;
+  }
+  const sortN = (a) => a.slice().sort((x, y) => x - y);
+
+  /* ---- what the student has drawn (and, once marked, the answer) ---- */
+  function drawLayer(p, v, marked) {
+    const sp = p.spec, F = dFrame(sp), T = p.target; let s = "";
+    if (p.mode === "line") {
+      const pts = (v && v.pts) || []; const res = marked ? markDraw(p, v) : null;
+      if (marked) { const c = clipLine(sp, T.a, T.b); if (c) s += `<line x1="${F.X(c[0][0])}" y1="${F.Y(c[0][1])}" x2="${F.X(c[1][0])}" y2="${F.Y(c[1][1])}" stroke="${GOOD}" stroke-width="2.6" stroke-dasharray="8 5"/>`; }
+      if (pts.length === 2 && Math.abs(pts[0][0] - pts[1][0]) > 1e-9) { const [a, b] = lineThrough(pts[0], pts[1]); const c = clipLine(sp, a, b); if (c) s += `<line x1="${F.X(c[0][0])}" y1="${F.Y(c[0][1])}" x2="${F.X(c[1][0])}" y2="${F.Y(c[1][1])}" stroke="${marked ? (res.m === p.marks ? GOOD : BAD) : NAVY}" stroke-width="2.2"/>`; }
+      pts.forEach((q) => { s += `<circle cx="${F.X(q[0])}" cy="${F.Y(q[1])}" r="6.5" fill="${marked ? (res.m === p.marks ? GOOD : BAD) : NAVY}" stroke="#fff" stroke-width="1.5"/>`; });
+    } else if (p.mode === "points") {
+      const pts = (v && v.pts) || [];
+      if (marked) T.pts.forEach((q) => { s += `<circle cx="${F.X(q[0])}" cy="${F.Y(q[1])}" r="11" fill="none" stroke="${GOOD}" stroke-width="2.6" stroke-dasharray="4 3"/>`; });
+      pts.forEach((q) => { s += cross(F, q[0], q[1], marked ? (T.pts.some((t) => ptMatch(sp, T, q, t)) ? GOOD : BAD) : NAVY); });
+    } else if (p.mode === "box") {
+      const vals = sortN((v && v.vals) || []), outs = (v && v.outs) || []; const y1 = marked ? F.T + 34 : (F.T + F.B) / 2, y2 = F.B - 34;
+      if (marked) s += `<text x="${F.L + 2}" y="${y1 - 22}" font-size="13" fill="${NAVY}">Your boxplot</text><text x="${F.L + 2}" y="${y2 - 22}" font-size="13" fill="${GOOD}">Correct boxplot</text>`;
+      if (vals.length === 5) s += boxRow(F, vals, y1, NAVY, false);
+      else vals.forEach((x) => { s += `<line x1="${F.X(x)}" y1="${y1 - 14}" x2="${F.X(x)}" y2="${y1 + 14}" stroke="${NAVY}" stroke-width="3" stroke-linecap="round"/>`; });
+      outs.forEach((x) => { s += `<circle cx="${F.X(x)}" cy="${y1}" r="5.5" fill="#fff" stroke="${NAVY}" stroke-width="2.4"/>`; });
+      if (marked) { s += boxRow(F, T.vals, y2, GOOD, true); T.outs.forEach((x) => { s += `<circle cx="${F.X(x)}" cy="${y2}" r="5.5" fill="none" stroke="${GOOD}" stroke-width="2.4"/>`; }); }
+    } else if (p.mode === "bars") {
+      const h = (v && v.h) || {};
+      for (const k of Object.keys(h)) { const i = +k, q = h[k]; if (!(q > 0)) continue; const ok = Math.abs(q - (T.h[i] !== undefined ? T.h[i] : -1)) < 1e-9;
+        s += `<rect x="${F.X(sp.edges[i])}" y="${F.Y(q)}" width="${F.X(sp.edges[i + 1]) - F.X(sp.edges[i])}" height="${F.B - F.Y(q)}" fill="${marked ? (ok ? "#e5f4ec" : "#fbe9e7") : "#fff6d1"}" stroke="${marked ? (ok ? GOOD : BAD) : NAVY}" stroke-width="2"/>`; }
+      if (marked) for (const k of Object.keys(T.h)) { const i = +k; s += `<rect x="${F.X(sp.edges[i]) + 2}" y="${F.Y(T.h[k])}" width="${F.X(sp.edges[i + 1]) - F.X(sp.edges[i]) - 4}" height="${F.B - F.Y(T.h[k])}" fill="none" stroke="${GOOD}" stroke-width="2.4" stroke-dasharray="6 4"/>`; }
+    }
+    return s;
+  }
+  function drawSVG(p, v, marked) {
+    const F = dFrame(p.spec);
+    return `<svg viewBox="0 0 ${F.W} ${F.H}" class="fig dsvg${marked ? "" : " live"}" role="img" aria-label="${p.spec.label || "graph for your answer"}" ${FONT}>${dBase(p.spec, F)}<g class="dl">${drawLayer(p, v, marked)}</g></svg>`;
+  }
+  // SVG coordinates to snapped data values (null when outside the plot)
+  function drawPick(p, px, py) {
+    const sp = p.spec, F = dFrame(sp);
+    if (px < F.L - 12 || px > F.R + 12 || py < F.T - 12 || py > F.B + 12) return null;
+    const cl = (v, ax) => Math.min(ax.b, Math.max(ax.a, v));
+    if (sp.edges) { const raw = F.iX(px); const i = sp.edges.findIndex((e, j) => j < sp.edges.length - 1 && raw >= e && raw < sp.edges[j + 1]); return i < 0 ? null : [i, cl(snapTo(F.iY(py), sp.y.sn), sp.y)]; }
+    const x = cl(snapTo(F.iX(px), sp.x.sn), sp.x);
+    if (sp.type === "box") return [x, 0];
+    return [x, cl(snapTo(F.iY(py), sp.y.sn), sp.y)];
+  }
+  function drawPos(p, x, y) { const F = dFrame(p.spec); return [F.X(x), p.spec.type === "box" ? (F.T + F.B) / 2 : F.Y(y)]; }
+  const dpStep = (st) => dpOf(r(st, 6));
+  function drawRead(p, v) {
+    const sp = p.spec, fx = (x) => fmt(x, dpStep(sp.x.sn)), fy = (y) => fmt(y, dpStep(sp.y ? sp.y.sn : 1));
+    if (p.mode === "line" || p.mode === "points") { const pts = (v && v.pts) || []; return pts.length ? pts.map((q, i) => `${p.mode === "line" ? "Point " + (i + 1) + ": " : ""}(${fx(q[0])}, ${fy(q[1])})`).join(" &nbsp; ") : ""; }
+    if (p.mode === "box") { const vals = sortN((v && v.vals) || []), outs = sortN((v && v.outs) || []); return (vals.length ? "Box values: " + vals.map(fx).join(", ") : "") + (outs.length ? " &nbsp; Outliers: " + outs.map(fx).join(", ") : ""); }
+    return "";
+  }
+
+  /* ---------------- marking ---------------- */
+  const ptMatch = (sp, T, q, t) => Math.abs(q[0] - t[0]) <= sp.x.sn / 2 + 1e-9 && Math.abs(q[1] - t[1]) <= (T.tol !== undefined ? T.tol : sp.y.sn / 2) + 1e-9;
+  function markDraw(p, v) {
+    const sp = p.spec, T = p.target;
+    if (p.mode === "line") {
+      const pts = (v && v.pts) || [];
+      if (pts.length < 2) return { m: 0, msg: pts.length ? "Place a second point to draw your line." : "No answer" };
+      if (Math.abs(pts[0][0] - pts[1][0]) < 1e-9) return { m: 0, msg: "Your two points need different x values." };
+      const [a, b] = lineThrough(pts[0], pts[1]);
+      const e0 = Math.abs(a + b * T.x0 - (T.a + T.b * T.x0)), e1 = Math.abs(a + b * T.x1 - (T.a + T.b * T.x1));
+      if (Math.max(e0, e1) <= T.tol + 1e-9) return { m: p.marks, msg: "" };
+      return { m: 0, msg: `Your line is too far from the least squares line near x = ${f(e0 > e1 ? T.x0 : T.x1)}.` };
+    }
+    if (p.mode === "points") {
+      const pts = (v && v.pts) || []; if (!pts.length) return { m: 0, msg: "No answer" };
+      const hit = T.pts.filter((t) => pts.some((q) => ptMatch(sp, T, q, t))).length, extra = pts.filter((q) => !T.pts.some((t) => ptMatch(sp, T, q, t))).length;
+      if (hit === T.pts.length && !extra) return { m: p.marks, msg: "" };
+      return { m: 0, msg: extra ? `${extra} of your points ${extra === 1 ? "is" : "are"} not in the right place.` : `You have plotted ${hit} of the ${T.pts.length} points.` };
+    }
+    if (p.mode === "box") {
+      const vals = sortN((v && v.vals) || []), outs = sortN((v && v.outs) || []); if (!vals.length && !outs.length) return { m: 0, msg: "No answer" };
+      const eq = (x, y) => Math.abs(x - y) <= sp.x.sn / 2 + 1e-9;
+      const good = vals.length === 5 ? vals.filter((x, i) => eq(x, T.vals[i])).length : 0;
+      const outsOk = outs.length === T.outs.length && sortN(T.outs).every((x, i) => eq(x, outs[i]));
+      if (good === 5 && outsOk) return { m: p.marks, msg: "" };
+      if (vals.length !== 5) return { m: 0, msg: "A boxplot needs exactly five values: the two whisker ends, Q1, the median and Q3." };
+      if (p.marks > 1 && good >= 3) return { m: p.marks - 1, msg: `${good} of your five values are correct${outsOk ? "" : " and the outliers are not right"}.` };
+      return { m: 0, msg: `${good} of your five values are correct${outsOk ? "" : " and the outliers are not right"}.` };
+    }
+    if (p.mode === "bars") {
+      const h = (v && v.h) || {}; const keys = Object.keys(h).filter((k) => h[k] > 0); if (!keys.length) return { m: 0, msg: "No answer" };
+      const ok = Object.keys(T.h).every((k) => Math.abs((h[k] || 0) - T.h[k]) < 1e-9) && keys.every((k) => T.h[k] !== undefined);
+      return ok ? { m: p.marks, msg: "" } : { m: 0, msg: "At least one bar is the wrong height or in the wrong place." };
+    }
+    return { m: 0, msg: "" };
+  }
+  // a correct drawing (used by the teacher preview and the stress tests)
+  function drawAnswer(p) {
+    const T = p.target;
+    if (p.mode === "line") return { pts: [[T.x0, T.a + T.b * T.x0], [T.x1, T.a + T.b * T.x1]] };
+    if (p.mode === "points") return { pts: T.pts.map((q) => q.slice()) };
+    if (p.mode === "box") return { vals: T.vals.slice(), outs: T.outs.slice() };
+    return { h: Object.assign({}, T.h) };
+  }
+  // the best a student can do on the snapped grid (stress tests: must still be marked correct)
+  function drawSnapped(p) {
+    const sp = p.spec, T = p.target;
+    if (p.mode === "line") {
+      // two grid x values near the ends of the data, y from the equation, snapped
+      const xs = [Math.ceil(T.x0 / sp.x.st - 1e-9) * sp.x.st, Math.floor(T.x1 / sp.x.st + 1e-9) * sp.x.st];
+      if (xs[1] - xs[0] < sp.x.st) { xs[0] = snapTo(T.x0, sp.x.sn); xs[1] = snapTo(T.x1, sp.x.sn); }
+      return { pts: xs.map((x) => [r(x, 6), snapTo(T.a + T.b * x, sp.y.sn)]) };
+    }
+    if (p.mode === "points") return { pts: T.pts.map((q) => [snapTo(q[0], sp.x.sn), snapTo(q[1], sp.y.sn)]) };
+    if (p.mode === "box") return { vals: T.vals.map((x) => snapTo(x, sp.x.sn)), outs: T.outs.map((x) => snapTo(x, sp.x.sn)) };
+    return { h: Object.assign({}, T.h) };
+  }
+
+  /* =========================================================
+     DRAWING ITEMS, added to the existing Exam 2 lists
+     ========================================================= */
+  const eqTxt = (c, a, b, ad, bd) => `${c.y} = ${fmt(a, ad)} ${b < 0 ? MINUS : "+"} ${fmt(Math.abs(b), bd)} × ${c.x}`;
+  // two points far apart to plot the line through, at grid x values inside the window
+  function linePts(sp, a, b, x0, x1) {
+    const ok = (x) => { const y = a + b * x; return y >= sp.y.a && y <= sp.y.b; };
+    const cand = steps(sp.x, sp.x.st).filter(ok);
+    if (cand.length >= 2) return [cand[0], cand[cand.length - 1]];
+    return [x0, x1];
+  }
+
+  /* 3A–3B: draw the least squares line on the scatterplot */
+  E2_LS.push(function drawLine() {
+    const D = rawLS(); const fromTable = Math.random() < 0.5;
+    const a = fromTable ? sigfig(D.a, 4) : r(D.a, 1), b = fromTable ? sigfig(D.b, 4) : sigfig(D.b, 3);
+    const ad = fromTable ? sfDp(a, 4) : 1, bd = fromTable ? sfDp(b, 4) : sfDp(b, 3);
+    const x0 = Math.min(...D.xs), x1 = Math.max(...D.xs);
+    const xa = dAxis(x0, x1, 8, { div: 2, sn: 0.5 });
+    const ys = D.ys.concat([a + b * xa.a, a + b * xa.b]); const ya = dAxis(Math.min(...ys), Math.max(...ys), 7, { div: 5 });
+    const sp = { type: "xy", x: xa, y: ya, xlab: D.c.x, ylab: D.c.y, pts: D.xs.map((x, i) => [x, D.ys[i]]), label: "scatterplot" };
+    const tol = r(0.025 * (ya.b - ya.a), 6);
+    const [p0, p1] = linePts(sp, a, b, x0, x1);
+    const y0 = a + b * p0, y1 = a + b * p1;
+    const drawSol = `<p>Find two points on the line, as far apart as possible, using the equation.</p><p>When ${D.c.x} = ${f(p0)}: ${D.c.y} = ${fmt(a, ad)} ${b < 0 ? MINUS : "+"} ${fmt(Math.abs(b), bd)} × ${f(p0)} = ${f(r(y0, 3))}</p><p>When ${D.c.x} = ${f(p1)}: ${D.c.y} = ${fmt(a, ad)} ${b < 0 ? MINUS : "+"} ${fmt(Math.abs(b), bd)} × ${f(p1)} = ${f(r(y1, 3))}</p><p>Plot (${f(p0)}, ${f(r(y0, 2))}) and (${f(p1)}, ${f(r(y1, 2))}) and rule a straight line through them across the scatterplot.</p><p class="tip">Calculate the points. A line drawn by eye is rarely accurate enough for the mark.</p>`;
+    const draw = PD(`Draw the least squares line on the scatterplot below.`, "line", sp, { a, b, x0, x1, tol }, drawSol);
+    const xp = rnd(x0 + 1, x1 - 1); const pred = r(a + b * xp, 1);
+    const k = rnd(0, D.xs.length - 1); const res = r(D.ys[k] - (a + b * D.xs[k]), 1);
+    if (fromTable) {
+      return item([`<p>The table below shows the ${D.c.x} and the ${D.c.y} for a sample of ${D.xs.length} observations.</p>` + table([D.c.x, D.c.y], D.xs.map((x, i) => [String(x), String(D.ys[i])]), "vert") + `<p>A least squares line is to be fitted with ${D.c.x} as the explanatory variable.</p>`], [
+        PN(`Find the intercept of the least squares line. Round your answer to four significant figures.`, { v: a, dp: ad, sf: 4 }, `<p>Using CAS linear regression (x = ${D.c.x}, y = ${D.c.y}): intercept = ${f(r(D.a, 6))} ≈ <b>${fmt(a, ad)}</b></p>`),
+        PN(`Find the slope of the least squares line. Round your answer to four significant figures.`, { v: b, dp: bd, sf: 4 }, `<p>slope = ${f(r(D.b, 6))} ≈ <b>${fmt(b, bd)}</b></p><p class="eq">${eqTxt(D.c, a, b, ad, bd)}</p>`),
+        Object.assign(draw, { prompt: `Use your equation to draw the least squares line on the scatterplot below.` }),
+      ]);
+    }
+    return item([`<p>The scatterplot in part a shows the ${D.c.x} and the ${D.c.y} for a sample of ${D.xs.length} observations.</p><p>The equation of the least squares line for this data is</p><p class="eq">${eqTxt(D.c, a, b, ad, bd)}</p>`], [
+      draw,
+      PN(`Use the equation to predict the ${D.c.y} when the ${D.c.x} is ${xp}. Round your answer to one decimal place.`, { v: pred, dp: 1, alt: [r(D.a + D.b * xp, 1)] }, `<p>${D.c.y} = ${fmt(a, ad)} ${b < 0 ? MINUS : "+"} ${fmt(Math.abs(b), bd)} × ${xp} = <b>${fmt(pred, 1)}</b></p>`),
+      PN(`One observation has ${D.c.x} = ${D.xs[k]} and ${D.c.y} = ${D.ys[k]}. Calculate the residual for this observation. Round your answer to one decimal place.`, { v: res, dp: 1, alt: [r(D.ys[k] - (D.a + D.b * D.xs[k]), 1)] }, `<p>Predicted = ${fmt(a, ad)} ${b < 0 ? MINUS : "+"} ${fmt(Math.abs(b), bd)} × ${D.xs[k]} = ${f(r(a + b * D.xs[k], 3))}</p><p>Residual = actual ${MINUS} predicted = ${D.ys[k]} ${MINUS} ${f(r(a + b * D.xs[k], 3))} = <b>${fmt(res, 1)}</b></p>`),
+      PT(`Interpret the slope of the least squares line in terms of the variables ${D.c.x} and ${D.c.y}.`, `<p>On average, ${D.c.y} ${b < 0 ? "decreases" : "increases"} by ${fmt(Math.abs(b), bd)} ${D.c.yu} for each one-${D.c.xu} increase in ${D.c.x}.</p>`, { guide: "1 mark: 'on average', the correct direction and amount, and both variables in the right order." }),
+    ], "", 1, 3);
+  });
+
+  /* 3C: plot a residual by placing an X on the residual plot */
+  E2_RESID.push(function plotResidual() {
+    const D = rawLS(); const a = r(D.a, 2), b = sigfig(D.b, 3), bd = sfDp(b, 3);
+    const res = D.xs.map((x, i) => r(D.ys[i] - (a + b * x), 2));
+    const k = rnd(1, D.xs.length - 2); const rk = r(res[k], 1);
+    if (Math.abs(rk) < 0.3) throw new Error("tiny residual");
+    const xa = dAxis(Math.min(...D.xs), Math.max(...D.xs), 8, { div: 2, sn: 0.5 });
+    const m = Math.max(...res.map(Math.abs)) * 1.1; const ya = dAxis(-m, m, 6, { div: 5 });
+    const shown = D.xs.map((x, i) => [x, res[i]]).filter((_, i) => i !== k);
+    const sp = { type: "xy", x: xa, y: ya, xlab: D.c.x, ylab: "residual", pts: shown, hline: 0, label: "residual plot" };
+    const pr = r(a + b * D.xs[k], 3);
+    return item([`<p>The table below shows the ${D.c.x} and the ${D.c.y} for a sample of ${D.xs.length} observations.</p>` + table([D.c.x, D.c.y], D.xs.map((x, i) => [String(x), String(D.ys[i])]), "vert") + `<p>The equation of the least squares line is</p><p class="eq">${eqTxt(D.c, a, b, 2, bd)}</p>`], [
+      PN(`Calculate the residual for the observation with ${D.c.x} = ${D.xs[k]}. Round your answer to one decimal place.`, { v: rk, dp: 1, alt: [r(D.ys[k] - (D.a + D.b * D.xs[k]), 1)] }, `<p>Predicted = ${fmt(a, 2)} ${b < 0 ? MINUS : "+"} ${fmt(Math.abs(b), bd)} × ${D.xs[k]} = ${f(pr)}</p><p>Residual = ${D.ys[k]} ${MINUS} ${f(pr)} = <b>${fmt(rk, 1)}</b></p>`),
+      PD(`The residual plot below is missing the residual from part a. Plot this residual by placing an X on the residual plot.`, "points", sp, { pts: [[D.xs[k], rk]], tol: r(Math.max(ya.sn, 0.15), 6) },
+        `<p>Plot the point (${D.xs[k]}, ${fmt(rk, 1)}): across to ${D.c.x} = ${D.xs[k]}, then ${rk > 0 ? "up" : "down"} to a residual of ${fmt(rk, 1)}, ${rk > 0 ? "above" : "below"} the zero line.</p>`),
+      PS(`For this observation, does the least squares line over-predict or under-predict the ${D.c.y}?`, ["over-predict", "under-predict"], rk > 0 ? 1 : 0, `<p>The residual is ${rk > 0 ? "positive (actual > predicted), so the line <b>under-predicts</b>" : "negative (actual < predicted), so the line <b>over-predicts</b>"}.</p>`),
+    ]);
+  });
+
+  /* 1E: construct a boxplot on the grid */
+  const BOXDRAW_CTX = [
+    { d: "the number of goals scored by a netball team in each of its games", v: "number of goals", lo: 28, sp: 22, dec: 0 },
+    { d: "the time, in minutes, that each of a group of students spent on homework one night", v: "time (minutes)", lo: 10, sp: 40, dec: 0 },
+    { d: "the number of laps swum by each member of a squad in a training session", v: "number of laps", lo: 20, sp: 26, dec: 0 },
+    { d: "the length, in centimetres, of each fish caught on a fishing trip", v: "length (cm)", lo: 24, sp: 6, dec: 1 },
+    { d: "the mass, in kilograms, of each bag of potatoes in a sample", v: "mass (kg)", lo: 4, sp: 3, dec: 1 },
+  ];
+  E2_BOX.push(function constructBox() {
+    const c = pick(BOXDRAW_CTX); const n = pick([11, 12, 13, 14, 15]); const wantOut = Math.random() < 0.5;
+    const data = Array.from({ length: n - (wantOut ? 1 : 0) }, () => r(c.lo + Math.random() * c.sp, c.dec));
+    if (wantOut) { const Q0 = quart(data); data.push(r(Q0.q3 + (Q0.q3 - Q0.q1) * (2 + Math.random() * 1.2), c.dec)); }
+    data.sort((x, y) => x - y);
+    const Q = quart(data); const iqr = r(Q.q3 - Q.q1, 4); const uf = r(Q.q3 + 1.5 * iqr, 4), lf = r(Q.q1 - 1.5 * iqr, 4);
+    const outs = data.filter((x) => x > uf + 1e-9 || x < lf - 1e-9); if (wantOut !== outs.length > 0 || outs.length > 2 || iqr <= 0) throw new Error("retry");
+    const body = data.filter((x) => !outs.includes(x)); const vals = [body[0], Q.q1, Q.med, Q.q3, body[body.length - 1]];
+    const sn = c.dec ? 0.05 : 0.5;
+    const xa = dAxis(Math.min(...data), Math.max(...data), 9, { div: 5, sn });
+    if (!c.dec) xa.mi = xa.st >= 5 ? 1 : 0.5;
+    const sp = { type: "box", x: xa, xlab: c.v, label: "grid for your boxplot" };
+    const dp = c.dec ? 2 : 1; const F = (x) => f(r(x, dp));
+    return item([`<p>The data below shows ${c.d}. The values are in order.</p><p class="eq">${data.map(f).join(", ")}</p>`], [
+      PN(`Calculate the interquartile range (IQR) of this data.`, { v: r(iqr, dp), dp: dpOf(r(iqr, dp)) }, `<p>n = ${n}. Using the VCAA method (${n % 2 ? "the median is excluded from each half" : "split the data into two halves"}): Q<sub>1</sub> = ${F(Q.q1)} and Q<sub>3</sub> = ${F(Q.q3)}</p><p>IQR = ${F(Q.q3)} ${MINUS} ${F(Q.q1)} = <b>${F(iqr)}</b></p>`),
+      PN(`Calculate the upper fence. ${dpOf(r(uf, 4)) > dp ? `Round your answer to ${DPW[dp]}.` : ""}`.trim(), { v: r(uf, dp), dp: dpOf(r(uf, dp)), alt: [r(uf, 4)] }, `<p>Upper fence = Q<sub>3</sub> + 1.5 × IQR = ${F(Q.q3)} + 1.5 × ${F(iqr)} = <b>${f(r(uf, 4))}</b></p><p>${outs.length ? `${outs.map(f).join(" and ")} ${outs.length === 1 ? "is" : "are"} beyond a fence, so ${outs.length === 1 ? "it is an outlier" : "they are outliers"}.` : "No value is above the upper fence or below the lower fence (" + f(r(lf, 4)) + "), so there are no outliers."}</p>`),
+      PD(`Construct a boxplot of this data on the grid below${outs.length ? ", showing any outliers" : ""}.`, "box", sp, { vals, outs },
+        `<p>Five-number summary${outs.length ? " (with the outlier shown separately)" : ""}: whisker from ${F(vals[0])}, Q<sub>1</sub> = ${F(vals[1])}, median = ${F(vals[2])}, Q<sub>3</sub> = ${F(vals[3])}, whisker to ${F(vals[4])}.</p>${outs.length ? `<p>The whisker ends at the largest value that is not an outlier (${F(vals[4])}), and ${outs.map(F).join(" and ")} ${outs.length === 1 ? "is" : "are"} marked with a separate dot.</p>` : ""}<p class="tip">VCAA awards 1 of the 2 marks for a complete boxplot with at least three correct values.</p>`, { marks: 2 }),
+    ], "", 0, 3);
+  });
+
+  /* 1C–1F: complete a histogram by adding the missing bars */
+  E2_NUMD.push(function completeHist() {
+    const w = pick([2, 5, 10]); const start = w * rnd(0, 4); const nb = pick([6, 7]);
+    const shape = pick(["positive", "negative", "symm"]);
+    const base = { positive: [4, 11, 9, 6, 4, 2, 1], negative: [1, 2, 4, 6, 9, 11, 4], symm: [1, 4, 8, 11, 8, 4, 1] }[shape].slice(0, nb);
+    const freqs = base.map((x) => Math.max(1, x + rnd(-2, 2))); const n = freqs.reduce((a, b) => a + b, 0);
+    const edges = Array.from({ length: nb + 1 }, (_, i) => start + i * w);
+    const ctx = pick([["the time, in minutes, that each customer waited at a bank", "waiting time (minutes)"], ["the distance, in kilometres, that each runner in a club ran on the weekend", "distance (km)"], ["the age, in years, of each person at a community event", "age (years)"], ["the mass, in kilograms, of each suitcase checked in for a flight", "mass (kg)"]]);
+    let miss = shuffle(Array.from({ length: nb }, (_, i) => i)).slice(0, 2).sort((x, y) => x - y);
+    const bars = freqs.map((q, i) => (miss.includes(i) ? null : q));
+    const ya = dAxis(0, Math.max(...freqs) + 1, 7, { a: 0, mi: 1, sn: 1 }); if (ya.st < 1) throw new Error("ticks");
+    const xa = { a: edges[0], b: edges[nb], st: w, mi: w, sn: w };
+    const sp = { type: "xy", x: xa, y: ya, edges, bars, xlab: ctx[1], ylab: "frequency", label: "histogram" };
+    const T = {}; miss.forEach((i) => { T[i] = freqs[i]; });
+    const k = rnd(2, nb - 2); const atLeast = freqs.slice(k).reduce((a, b) => a + b, 0); const pct = r(atLeast / n * 100, 1);
+    const good = SHAPES[{ symm: 0, positive: 1, negative: 2 }[shape]];
+    return item([`<p>The frequency table below summarises ${ctx[0]}.</p>` + table([cap(ctx[1]), "Frequency"], freqs.map((q, i) => [`${edges[i]} to less than ${edges[i + 1]}`, String(q)]).concat([["Total", String(n)]]), "vert")], [
+      PD(`The histogram below has been started using the frequency table. Complete the histogram by adding the missing bars.`, "bars", sp, { h: T },
+        `<p>The missing intervals are ${miss.map((i) => `${edges[i]} to less than ${edges[i + 1]} (frequency ${freqs[i]})`).join(" and ")}.</p><p>Each bar spans its whole interval and its height is the frequency.</p>`),
+      PN(`What percentage of the values are ${edges[k]} or more? ${dpOf(r(atLeast / n * 100, 6)) > 1 ? "Round your answer to one decimal place." : ""}`.trim(), { v: pct, dp: dpOf(r(atLeast / n * 100, 6)) > 1 ? 1 : dpOf(pct), suf: "%" }, `<p>${freqs.slice(k).join(" + ")} = ${atLeast}</p><p>${atLeast} ÷ ${n} × 100 = <b>${f(pct)}%</b></p>`),
+      PS(`Describe the shape of the distribution.`, SHAPES, SHAPES.indexOf(good), `<p>The bars are ${shape === "positive" ? "bunched at the low end with a tail to the right" : shape === "negative" ? "bunched at the high end with a tail to the left" : "roughly balanced either side of the middle"}, so the distribution is <b>${good}</b>.</p>`),
+    ], "", 1, 3);
+  });
+
+  /* 5B and 5C: plot the next value on a depreciation graph */
+  function plotValueItem(kind) {
+    const nm = pick(NAMES); const item0 = pick(["delivery van", "tractor", "food truck", "photocopier", "coffee machine"]);
+    const V0 = kind === "rbd" ? rnd(5, 9) * 10000 : rnd(4, 9) * 10000; const rt = kind === "rbd" ? pick([10, 12, 15, 20]) : null; const R = kind === "rbd" ? 1 - rt / 100 : 1;
+    const d = kind === "flat" ? pick([2500, 3000, 4000, 4500, 5000, 6000]) : 0;
+    const val = (n) => (kind === "rbd" ? V0 * Math.pow(R, n) : V0 - d * n);
+    const shownN = rnd(3, 4); const k = shownN + 1; const vk = val(k); if (vk <= 0) throw new Error("negative");
+    const ya = dAxis(0, V0, 7, { a: 0, div: 5, sn: 1000 }); if (ya.mi < 1000) ya.mi = 1000;
+    const xa = { a: 0, b: k + 2, st: 1, mi: 1, sn: 1 };
+    const pts = Array.from({ length: shownN + 1 }, (_, n) => [n, val(n)]);
+    const sp = { type: "xy", x: xa, y: ya, xlab: "years (n)", ylab: "value ($)", pts, label: "graph of the value", H: 360, L: 84 };
+    const vkC = cents(vk);
+    const below = Math.round(V0 * (kind === "rbd" ? 0.4 : 0.35) / 1000) * 1000; let nb = 0; while (val(nb) >= below) nb++;
+    const how = kind === "rbd" ? `reducing balance depreciation at ${rt}% per annum` : `flat rate depreciation of ${$(d)} per year`;
+    return item([`<p>${nm} bought a ${item0} for ${$(V0)}. Its value is depreciated using ${how}.</p><p>The graph below shows the value of the ${item0}, in dollars, for the first ${shownN} years.</p>`], [
+      kind === "rbd"
+        ? PN(`Showing recursive calculations, determine the value of the ${item0} after ${k} years. Round your answer to the nearest cent.`, MONEYQ(vkC), `<p>R = 1 ${MINUS} ${rt}/100 = ${f(R)}</p><p>${Array.from({ length: k }, (_, i) => `V<sub>${i + 1}</sub> = ${f(R)} × ${$(cents(val(i)), 2)} = ${$(cents(val(i + 1)), 2)}`).join("<br>")}</p><p>Value after ${k} years = <b>${$(vkC, 2)}</b></p>`)
+        : PN(`Determine the value of the ${item0} after ${k} years.`, { v: vk, dp: 0, pre: "$" }, `<p>${$(V0)} ${MINUS} ${k} × ${$(d)} = <b>${$(vk)}</b></p>`),
+      PD(`Plot the value of the ${item0} after ${k} years on the graph below.`, "points", sp, { pts: [[k, vk]], tol: 750 },
+        `<p>Plot the point (${k}, ${f(Math.round(vk))}). Each small grid square is ${$(ya.mi)} high, so place it ${kind === "rbd" ? "as close to " + $(Math.round(vk)) + " as the grid allows" : "at " + $(vk)}.</p><p class="tip">${kind === "rbd" ? "Reducing balance values fall by a smaller amount each year, so the points curve." : "Flat rate values fall by the same amount each year, so the points lie on a straight line."}</p>`),
+      PN(`After how many years will the value of the ${item0} first be less than ${$(below)}?`, { v: nb, dp: 0 }, `<p>Value after ${nb - 1} year${nb - 1 === 1 ? "" : "s"} = ${$(cents(val(nb - 1)), 2)}; after ${nb} years = ${$(cents(val(nb)), 2)}</p><p>It first falls below ${$(below)} after <b>${nb}</b> years.</p>`),
+    ], "", 2, 3);
+  }
+  E2_RBD.push(function plotValue() { return plotValueItem("rbd"); });
+  E2_FLAT.push(function plotValueFlat() { return plotValueItem("flat"); });
+
+  const DRAW = { svg: drawSVG, layer: drawLayer, pick: drawPick, pos: drawPos, read: drawRead, mark: markDraw, answer: drawAnswer, snapped: drawSnapped };
+
+    /* =========================================================
+     UNIT 4 MATRICES (7A to 7I)
+     ========================================================= */
+
+  /* ---------- matrix arithmetic (arrays of rows) ---------- */
+  const cl = (x) => { const v = Math.round(x * 1e8) / 1e8; return v === 0 ? 0 : v; };   // clean floating point noise (and -0)
+  const M = {
+    dims: (A) => [A.length, A[0].length],
+    map: (A, fn) => A.map((row, i) => row.map((v, j) => cl(fn(v, i, j)))),
+    add: (A, B) => M.map(A, (v, i, j) => v + B[i][j]),
+    sub: (A, B) => M.map(A, (v, i, j) => v - B[i][j]),
+    scal: (k, A) => M.map(A, (v) => k * v),
+    mul(A, B) {
+      if (A[0].length !== B.length) throw new Error("undefined product");
+      return A.map((row) => B[0].map((_, j) => cl(row.reduce((s, v, k) => s + v * B[k][j], 0))));
+    },
+    T: (A) => A[0].map((_, j) => A.map((row) => row[j])),
+    I: (n) => Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))),
+    pow(A, n) {                                       // raw products, cleaned once at the end (no build-up of rounding)
+      let P = M.I(A.length); for (let k = 0; k < n; k++) P = A.map((row) => P[0].map((_, j) => row.reduce((s, v, q) => s + v * P[q][j], 0)));
+      return P.map((row) => row.map(cl));
+    },
+    det(A) {
+      const n = A.length; if (n === 1) return A[0][0];
+      if (n === 2) return cl(A[0][0] * A[1][1] - A[0][1] * A[1][0]);
+      let s = 0; for (let j = 0; j < n; j++) s += (j % 2 ? -1 : 1) * A[0][j] * M.det(A.slice(1).map((row) => row.filter((_, k) => k !== j)));
+      return cl(s);
+    },
+    inv(A) {                                          // Gauss-Jordan with partial pivoting
+      const n = A.length; const W = A.map((row, i) => row.concat(M.I(n)[i]));
+      for (let c = 0; c < n; c++) {
+        let p = c; for (let i = c + 1; i < n; i++) if (Math.abs(W[i][c]) > Math.abs(W[p][c])) p = i;
+        if (Math.abs(W[p][c]) < 1e-12) throw new Error("singular");
+        [W[c], W[p]] = [W[p], W[c]]; const d = W[c][c]; W[c] = W[c].map((v) => v / d);
+        for (let i = 0; i < n; i++) if (i !== c) { const k = W[i][c]; W[i] = W[i].map((v, j) => v - k * W[c][j]); }
+      }
+      return W.map((row) => row.slice(n).map(cl));
+    },
+    eq: (A, B) => A.length === B.length && A[0].length === B[0].length && A.every((row, i) => row.every((v, j) => Math.abs(v - B[i][j]) < 1e-9)),
+    col: (v) => v.map((x) => [x]),
+    flat: (A) => A.map((row) => row[0]),
+    rowSums: (A) => A.map((row) => cl(row.reduce((a, b) => a + b, 0))),
+    colSums: (A) => A[0].map((_, j) => cl(A.reduce((a, row) => a + row[j], 0))),
+  };
+  const ord = (A) => `${A.length} × ${A[0].length}`;
+  const rndM = (m, n, lo, hi) => Array.from({ length: m }, () => Array.from({ length: n }, () => rnd(lo, hi)));
+
+  /* ---------- bracketed matrix display (HTML grid, VCAA style) ----------
+     mx(A, { name, pre, cols, rows, top, side, rowPos: "left"|"right" })
+     name: "A" gives "A =" in front. pre: extra html in front (for example "1/2 ×").
+     cols / rows: labels above the columns / beside the rows. top / side: titles for those labels. */
+  const mxCell = (v) => (typeof v === "number" ? f(cl(v)) : v);
+  function mx(A, o = {}) {
+    const m = A.length, n = A[0].length, cell = [];
+    const hasC = !!o.cols, hasT = !!o.top, hasR = !!o.rows, right = o.rowPos === "right", hasS = !!o.side;
+    const r0 = 1 + (hasT ? 1 : 0) + (hasC ? 1 : 0);                 // first value row (grid lines are 1-based)
+    let c = 1; const cName = (o.name || o.pre) ? c++ : 0;
+    const cSideL = hasS && !right ? c++ : 0, cRowL = hasR && !right ? c++ : 0;
+    const cLB = c++, cV = c; c += n; const cRB = c++;
+    const cRowR = hasR && right ? c++ : 0, cSideR = hasS && right ? c++ : 0;
+    const at = (row, col, html, cls, span) => cell.push(`<span class="${cls}" style="grid-row:${row}${span ? " / span " + span : ""};grid-column:${col}">${html}</span>`);
+    if (cName) at(r0, cName, (o.pre || "") + (o.name ? `<i>${o.name}</i> =` : ""), "mxn", m);
+    if (hasT) cell.push(`<span class="mxt" style="grid-row:1;grid-column:${cV} / span ${n}">${o.top}</span>`);
+    if (hasC) o.cols.forEach((t, j) => at(r0 - 1, cV + j, t, "mxl"));
+    if (hasS) at(r0, right ? cSideR : cSideL, `<span>${o.side}</span>`, "mxs", m);
+    if (hasR) o.rows.forEach((t, i) => at(r0 + i, right ? cRowR : cRowL, t, "mxl mxr"));
+    at(r0, cLB, "", "mxb l", m); at(r0, cRB, "", "mxb r", m);
+    A.forEach((row, i) => row.forEach((v, j) => at(r0 + i, cV + j, mxCell(v), "mxc")));
+    return `<span class="mx" role="img" aria-label="${o.name ? "matrix " + o.name.replace(/<[^>]+>/g, "") : "matrix"}">${cell.join("")}</span>`;
+  }
+  const mxp = (...parts) => `<div class="mxp">${parts.join("")}</div>`;     // a row of matrices, centred
+  const el = (s, i, j) => `${s.toLowerCase()}<sub>${i}${j}</sub>`;          // element name, for example a<sub>23</sub>
+  const letters = (k) => "ABCDEFGH".slice(0, k).split("");
+
+  /* ---------- directed graph and transition diagram (SVG) ---------- */
+  function arrowHead(x, y, ang, sz = 11) {
+    const a1 = ang + Math.PI - 0.42, a2 = ang + Math.PI + 0.42;
+    return `<polygon points="${x},${y} ${x + sz * Math.cos(a1)},${y + sz * Math.sin(a1)} ${x + sz * Math.cos(a2)},${y + sz * Math.sin(a2)}" fill="#000"/>`;
+  }
+  function circlePos(k, cx, cy, R) {
+    const start = k === 4 ? -3 * Math.PI / 4 : -Math.PI / 2;
+    return Array.from({ length: k }, (_, i) => [cx + R * Math.cos(start + 2 * Math.PI * i / k), cy + R * Math.sin(start + 2 * Math.PI * i / k)]);
+  }
+  // communication or dominance diagram: A[i][j] = 1 means an arrow from i to j
+  function digraphSVG(names, A) {
+    const k = names.length, W = 480, H = 330, P = circlePos(k, 240, 168, 128), nr = 22;
+    let s = `<svg viewBox="0 0 ${W} ${H}" class="fig small" role="img" aria-label="network diagram" ${FONT}>`;
+    for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) {
+      const ij = A[i][j], ji = A[j][i]; if (!ij && !ji) continue;
+      const [x1, y1] = P[i], [x2, y2] = P[j], ang = Math.atan2(y2 - y1, x2 - x1);
+      const sx = x1 + nr * Math.cos(ang), sy = y1 + nr * Math.sin(ang), ex = x2 - nr * Math.cos(ang), ey = y2 - nr * Math.sin(ang);
+      s += `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#000" stroke-width="2"/>`;
+      if (ij) s += arrowHead(ex, ey, ang);
+      if (ji) s += arrowHead(sx, sy, ang + Math.PI);
+    }
+    P.forEach(([x, y], i) => { s += `<circle cx="${x}" cy="${y}" r="${nr}" fill="#fff" stroke="#000" stroke-width="2"/><text x="${x}" y="${y + 6}" font-size="17" font-weight="bold" text-anchor="middle">${names[i]}</text>`; });
+    return s + "</svg>";
+  }
+  // transition diagram for 2 or 3 states. T is column-to-row (T[to][from]).
+  function transSVG(names, T) {
+    const k = names.length, W = 480, H = k === 2 ? 230 : 380, nr = 30;
+    const P = k === 2 ? [[140, 135], [340, 135]] : [[240, 105], [370, 300], [110, 300]];
+    const cx = P.reduce((a, p) => a + p[0], 0) / k, cy = P.reduce((a, p) => a + p[1], 0) / k;
+    const pct = (v) => f(r(v * 100, 4)) + "%";
+    const lab = (x, y, t) => `<rect x="${x - 25}" y="${y - 12}" width="50" height="22" rx="4" fill="#fff"/><text x="${x}" y="${y + 5}" font-size="15" text-anchor="middle">${t}</text>`;
+    let s = `<svg viewBox="0 0 ${W} ${H}" class="fig small" role="img" aria-label="transition diagram" ${FONT}>`, labels = "";
+    for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) {
+      const v = T[j][i]; if (!v) continue;                          // from i to j
+      if (i === j) {                                                 // self loop, pointing away from the centre
+        const [x, y] = P[i]; const a = k === 2 ? (i === 0 ? Math.PI : 0) : Math.atan2(y - cy, x - cx);
+        const bx = x + nr * Math.cos(a - 0.45), by = y + nr * Math.sin(a - 0.45), ex = x + nr * Math.cos(a + 0.45), ey = y + nr * Math.sin(a + 0.45);
+        const c1x = x + 82 * Math.cos(a - 0.6), c1y = y + 82 * Math.sin(a - 0.6), c2x = x + 82 * Math.cos(a + 0.6), c2y = y + 82 * Math.sin(a + 0.6);
+        s += `<path d="M${bx},${by} C${c1x},${c1y} ${c2x},${c2y} ${ex},${ey}" fill="none" stroke="#000" stroke-width="2"/>`;
+        s += arrowHead(ex, ey, Math.atan2(ey - c2y, ex - c2x));
+        labels += lab(x + 80 * Math.cos(a), y + 80 * Math.sin(a) + (Math.abs(Math.cos(a)) > 0.9 ? 0 : 6 * Math.sign(Math.sin(a))), pct(v));
+        continue;
+      }
+      const [x1, y1] = P[i], [x2, y2] = P[j], d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d, nx = uy, ny = -ux; // normal to the left of travel
+      const off = 26, mx2 = (x1 + x2) / 2 + nx * off * 1.6, my2 = (y1 + y2) / 2 + ny * off * 1.6;
+      const sa = Math.atan2(my2 - y1, mx2 - x1), ea = Math.atan2(y2 - my2, x2 - mx2);
+      const sx = x1 + nr * Math.cos(sa), sy = y1 + nr * Math.sin(sa), ex = x2 - nr * Math.cos(ea), ey = y2 - nr * Math.sin(ea);
+      s += `<path d="M${sx},${sy} Q${mx2},${my2} ${ex},${ey}" fill="none" stroke="#000" stroke-width="2"/>` + arrowHead(ex, ey, ea);
+      labels += lab((x1 + x2) / 2 + nx * off * 0.8 + nx * 16, (y1 + y2) / 2 + ny * off * 0.8 + ny * 14, pct(v));
+    }
+    P.forEach(([x, y], i) => { s += `<circle cx="${x}" cy="${y}" r="${nr}" fill="#fff" stroke="#000" stroke-width="2"/><text x="${x}" y="${y + 6}" font-size="16" font-weight="bold" text-anchor="middle">${names[i]}</text>`; });
+    return s + labels + "</svg>";
+  }
+
+  /* ---------- 7A Introduction to matrices ---------- */
+  const INFO = [
+    { m: "tickets sold at three cinemas on one day", row: "cinema", rows: ["North", "South", "East"], col: "ticket type", cols: ["adult", "child", "concession"], lo: 20, hi: 160, desc: (rw, c) => `the number of ${c} tickets sold at the ${rw} cinema` },
+    { m: "number of trees planted by four volunteer groups", row: "group", rows: ["Red", "Blue", "Green", "Gold"], col: "tree type", cols: ["gum", "wattle", "banksia"], lo: 10, hi: 90, desc: (rw, c) => `the number of ${c} trees planted by the ${rw} group` },
+    { m: "number of books borrowed from a library by three year levels", row: "year level", rows: ["Year 10", "Year 11", "Year 12"], col: "book type", cols: ["fiction", "non-fiction", "graphic novel", "audiobook"], lo: 5, hi: 75, desc: (rw, c) => `the number of ${c} books borrowed by ${rw} students` },
+    { m: "number of pies sold at a bakery over three days", row: "day", rows: ["Friday", "Saturday", "Sunday"], col: "pie type", cols: ["beef", "chicken", "vegetable"], lo: 15, hi: 120, desc: (rw, c) => `the number of ${c} pies sold on ${rw}` },
+  ];
+  const infoSet = () => { const c = pick(INFO); const A = rndM(c.rows.length, c.cols.length, c.lo, c.hi); return { c, A }; };
+  const infoMx = (c, A, name = "N") => mx(A, { name, cols: c.cols, rows: c.rows });
+  const RULES = [
+    { t: "i + j", fn: (i, j) => i + j }, { t: "2i − j", fn: (i, j) => 2 * i - j }, { t: "i − 2j", fn: (i, j) => i - 2 * j }, { t: "3i − j", fn: (i, j) => 3 * i - j },
+    { t: "i × j", fn: (i, j) => i * j }, { t: "i + 2j", fn: (i, j) => i + 2 * j }, { t: "2i + j − 1", fn: (i, j) => 2 * i + j - 1 }, { t: "i<sup>2</sup> − j", fn: (i, j) => i * i - j },
+  ];
+  const fromRule = (m, n, fn) => Array.from({ length: m }, (_, i) => Array.from({ length: n }, (_, j) => fn(i + 1, j + 1)));
+  const isSq = (A) => A.length === A[0].length;
+  const PROPS = {
+    "a diagonal matrix": (A) => isSq(A) && A.every((row, i) => row.every((v, j) => i === j || v === 0)),
+    "a symmetric matrix": (A) => isSq(A) && M.eq(A, M.T(A)),
+    "an upper triangular matrix": (A) => isSq(A) && A.every((row, i) => row.every((v, j) => j >= i || v === 0)),
+    "a lower triangular matrix": (A) => isSq(A) && A.every((row, i) => row.every((v, j) => j <= i || v === 0)),
+    "an identity matrix": (A) => isSq(A) && M.eq(A, M.I(A.length)),
+    "a column matrix": (A) => A[0].length === 1 && A.length > 1,
+    "a row matrix": (A) => A.length === 1 && A[0].length > 1,
+  };
+  function sampleFor(name) {
+    const n = pick([2, 3, 3]); const nz = () => pick([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    if (name === "a diagonal matrix") return M.map(M.I(n), (v) => v * nz() + (v && Math.random() < 0.3 ? 1 : 0));
+    if (name === "a symmetric matrix") { const A = rndM(n, n, 0, 9); for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) A[i][j] = A[j][i]; return A; }
+    if (name === "an upper triangular matrix") return fromRule(n, n, (i, j) => (j >= i ? nz() : 0));
+    if (name === "a lower triangular matrix") return fromRule(n, n, (i, j) => (j <= i ? nz() : 0));
+    if (name === "an identity matrix") return M.I(n);
+    if (name === "a column matrix") return M.col(Array.from({ length: rnd(2, 4) }, nz));
+    if (name === "a row matrix") return [Array.from({ length: rnd(2, 4) }, nz)];
+    return rndM(n, n, 1, 9);
+  }
+  const MINTRO = [
+    { id: "order", mcOnly: true, gen() {
+      let m, n; do { m = rnd(1, 4); n = rnd(1, 4); } while (m === n || m * n === 1);
+      const A = rndM(m, n, -9, 20); const good = `${m} × ${n}`;
+      const opts = [good, `${n} × ${m}`, `${m * n} × 1`, `${Math.max(m, n)} × ${Math.max(m, n)}`];
+      return Q({ stem: `<p>Consider the matrix A below.</p>${mxp(mx(A, { name: "A" }))}<p>The order of matrix A is</p>`, mcOnly: true, textOpts: opts, ans: { text: good },
+        sol: `<p>The order is (number of rows) × (number of columns).</p><p>A has ${m} row${m === 1 ? "" : "s"} and ${n} column${n === 1 ? "" : "s"}, so its order is <b>${good}</b>.</p>` });
+    } },
+    { id: "element", gen() {
+      const m = rnd(2, 4), n = rnd(2, 4); const A = rndM(m, n, -5, 30); const i = rnd(1, m), j = rnd(1, n);
+      const dist = [A[i - 1][n - j] , A[m - i][j - 1]]; if (j <= m && i <= n) dist.push(A[j - 1][i - 1]);
+      return Q({ stem: `<p>Consider the matrix A below.</p>${mxp(mx(A, { name: "A" }))}<p>The element ${el("A", i, j)} is</p>`,
+        ans: { v: A[i - 1][j - 1], dp: 0 }, dist: dist.concat([A[i - 1][j - 1] + 1, A[(i % m)][j - 1]]),
+        sol: `<p>${el("A", i, j)} is the element in row ${i}, column ${j}. (Row first, then column.)</p><p>${el("A", i, j)} = <b>${f(A[i - 1][j - 1])}</b></p>` });
+    } },
+    { id: "rule", mcOnly: true, gen() {
+      const R = pick(RULES); let m, n; do { m = rnd(2, 3); n = rnd(2, 3); } while (m * n < 4);
+      const good = fromRule(m, n, R.fn), swap = fromRule(m, n, (i, j) => R.fn(j, i)), zero = fromRule(m, n, (i, j) => R.fn(i - 1, j - 1)), wrongOrd = fromRule(n, m, R.fn);
+      const alt = M.map(good, (v, i, j) => (i === 0 && j === n - 1 ? v + 1 : v));
+      const pool = [swap, zero, wrongOrd, alt].map((B) => mx(B)); const g = mx(good);
+      return Q({ stem: `<p>The elements of the ${m} × ${n} matrix A are determined by the rule</p><p class="eq">a<sub>ij</sub> = ${R.t}</p><p>where i is the row number and j is the column number.</p><p>Matrix A is</p>`, mcOnly: true,
+        textOpts: [g, ...[...new Set(pool)].filter((x) => x !== g)], ans: { text: g },
+        sol: `<p>Substitute each row number i and column number j into a<sub>ij</sub> = ${R.t}. For example a<sub>11</sub> = ${f(R.fn(1, 1))} and a<sub>${m}${n}</sub> = ${f(R.fn(m, n))}.</p>${mxp(mx(good, { name: "A" }))}<p class="tip">A ${m} × ${n} matrix has ${m} rows and ${n} columns. Check the order before you check the numbers.</p>` });
+    } },
+    { id: "type", mcOnly: true, gen() {
+      const names = Object.keys(PROPS); const want = pick(names); const good = sampleFor(want);
+      if (want === "a diagonal matrix" && PROPS["an identity matrix"](good)) return MINTRO[3].gen();
+      const others = []; let guard = 0;
+      while (others.length < 3 && guard++ < 200) {
+        const B = sampleFor(pick(names.filter((x) => x !== want)));
+        if (!PROPS[want](B) && !others.some((o) => M.eq(o, B) || false)) others.push(B);
+      }
+      const g = mx(good);
+      return Q({ stem: `<p>Which one of the following is ${want}?</p>`, mcOnly: true, textOpts: [g, ...others.map((B) => mx(B))], ans: { text: g },
+        sol: `<p>${{ "a diagonal matrix": "A diagonal matrix is square, and every element off the leading diagonal is zero.", "a symmetric matrix": "A symmetric matrix is square and is unchanged when its rows and columns are swapped (a<sub>ij</sub> = a<sub>ji</sub>).", "an upper triangular matrix": "An upper triangular matrix is square, and every element below the leading diagonal is zero.", "a lower triangular matrix": "A lower triangular matrix is square, and every element above the leading diagonal is zero.", "an identity matrix": "An identity matrix is square, with 1s on the leading diagonal and 0s everywhere else.", "a column matrix": "A column matrix has only one column.", "a row matrix": "A row matrix has only one row." }[want]}</p>${mxp(g)}<p>This is <b>${want}</b>.</p>` });
+    } },
+    { id: "represent", mcOnly: true, gen() {
+      const { c, A } = infoSet(); const i = rnd(1, c.rows.length), j = rnd(1, c.cols.length);
+      const good = c.desc(c.rows[i - 1], c.cols[j - 1]);
+      const ij = j <= c.rows.length && i <= c.cols.length && (i !== j) ? c.desc(c.rows[j - 1], c.cols[i - 1]) : c.desc(c.rows[i % c.rows.length], c.cols[j - 1]);
+      const opts = [good, ij, c.desc(c.rows[i - 1], c.cols[j % c.cols.length]), `the total number for ${c.row === "day" ? "" : "the "}${c.rows[i - 1]}${c.row === "day" ? "" : " " + c.row}`, c.desc(c.rows[(i + 1) % c.rows.length], c.cols[(j + 1) % c.cols.length])];
+      return Q({ stem: `<p>The matrix N shows the ${c.m}.</p>${mxp(infoMx(c, A))}<p>The element ${el("N", i, j)} represents</p>`, mcOnly: true,
+        textOpts: [good, ...[...new Set(opts.slice(1))].filter((x) => x !== good)], ans: { text: good },
+        sol: `<p>${el("N", i, j)} is in row ${i} (${c.rows[i - 1]}) and column ${j} (${c.cols[j - 1]}), so ${el("N", i, j)} = ${f(A[i - 1][j - 1])} is <b>${good}</b>.</p>` });
+    } },
+    { id: "elements", gen() {
+      let m, n; do { m = rnd(1, 5); n = rnd(1, 5); } while (m === n || m * n < 4);
+      return Q({ stem: `<p>Matrix P has ${m} row${m === 1 ? "" : "s"} and ${n} column${n === 1 ? "" : "s"}.</p><p>The number of elements in matrix P is</p>`,
+        ans: { v: m * n, dp: 0 }, dist: [m + n, 2 * (m + n), m * n + 1, Math.max(m, n) * Math.max(m, n)],
+        sol: `<p>A ${m} × ${n} matrix has ${m} × ${n} = <b>${m * n}</b> elements.</p>` });
+    } },
+  ];
+  const E2_MINTRO = [
+    function info() {
+      const { c, A } = infoSet(); const m = c.rows.length, n = c.cols.length; const i = rnd(1, m), j = rnd(1, n); let i2, j2; do { i2 = rnd(1, m); j2 = rnd(1, n); } while (i2 === i && j2 === j);
+      const jj = rnd(1, n); const colTot = A.reduce((s, row) => s + row[jj - 1], 0);
+      const elOpts = shuffle([[i2, j2], [j2, i2], [i2, (j2 % n) + 1], [(i2 % m) + 1, j2]].filter(([a, b]) => a <= m && b <= n).map(([a, b]) => el("N", a, b)));
+      const elU = [...new Set([el("N", i2, j2), ...elOpts])].slice(0, 4); const elSh = shuffle(elU);
+      return item([`<p>The matrix N shows the ${c.m}.</p>`, mxp(infoMx(c, A))], [
+        PS(`What is the order of matrix N?`, shuffle([`${m} × ${n}`, ...[`${n} × ${m}`, `${m * n} × 1`, `1 × ${m * n}`, `${m + 1} × ${n}`].filter((x) => x !== `${m} × ${n}`)].filter((x, k, a) => a.indexOf(x) === k).slice(0, 4)), -1, `<p>N has ${m} rows and ${n} columns, so its order is <b>${m} × ${n}</b>.</p>`, { good: `${m} × ${n}` }),
+        PN(`Write down the value of the element ${el("N", i, j)}.`, { v: A[i - 1][j - 1], dp: 0 }, `<p>Row ${i}, column ${j}: ${el("N", i, j)} = <b>${A[i - 1][j - 1]}</b></p>`),
+        PT(`Explain what the element ${el("N", i, j)} represents.`, `<p>${el("N", i, j)} = ${A[i - 1][j - 1]} is ${c.desc(c.rows[i - 1], c.cols[j - 1])}.</p>`, { guide: "1 mark: both the row and the column are described in context." }),
+        PS(`Which element of N shows ${c.desc(c.rows[i2 - 1], c.cols[j2 - 1])}?`, elSh, elSh.indexOf(el("N", i2, j2)), `<p>Row ${i2} is ${c.rows[i2 - 1]} and column ${j2} is ${c.cols[j2 - 1]}, so the element is <b>${el("N", i2, j2)}</b>.</p>`),
+        PN(`Calculate the sum of the elements in column ${jj} of N (the ${c.cols[jj - 1]} column).`, { v: colTot, dp: 0 },
+          `<p>Add column ${jj}: ${A.map((row) => row[jj - 1]).join(" + ")} = <b>${colTot}</b></p>`),
+      ].map(fixSel), "", 2, 4);
+    },
+  ];
+  // PS parts written with { good } get their correct index set after shuffling
+  function fixSel(p) { if (p.kind === "sel" && p.good !== undefined) { p.correct = p.opts.indexOf(p.good); delete p.good; } return p; }
+
+  /* ---------- 7B Matrix operations: addition, subtraction, scalar multiples ---------- */
+  const kTxt = (k, s) => (k === 1 ? s : k === -1 ? MINUS + s : f(k) + s);
+  const combTxt = (p, q) => `${kTxt(p, "A")} ${q < 0 ? MINUS : "+"} ${kTxt(Math.abs(q), "B")}`;
+  const comb = (p, A, q, B) => M.add(M.scal(p, A), M.scal(q, B));
+  const STOCK = [
+    { what: "number of cars sold by three dealers", rows: ["Ace", "Best", "City"], cols: ["sedan", "SUV", "ute"], lo: 4, hi: 40, m1: "March", m2: "April" },
+    { what: "number of plants sold at two nurseries", rows: ["Hillside", "Bayview"], cols: ["roses", "ferns", "herbs"], lo: 20, hi: 95, m1: "May", m2: "June" },
+    { what: "number of drinks sold at three school canteens", rows: ["Junior", "Middle", "Senior"], cols: ["water", "juice", "milk"], lo: 30, hi: 150, m1: "Term 1", m2: "Term 2" },
+  ];
+  const MOPS = [
+    { id: "comb", mcOnly: true, gen() {
+      const m = pick([2, 2, 3]), n = pick([2, 3]); const A = rndM(m, n, -4, 9), B = rndM(m, n, -4, 9);
+      const [p, q] = pick([[1, -2], [2, 1], [3, -1], [2, -3], [1, 3], [-1, 2]]);
+      const good = comb(p, A, q, B);
+      const ds = [comb(q, A, p, B), comb(p, A, -q, B), comb(p, A, q > 0 ? 1 : -1, B), M.map(good, (v, i, j) => (i === m - 1 && j === 0 ? v + (q < 0 ? 2 * Math.abs(q) * B[i][j] || 2 : 1) : v))];
+      const g = mx(good); const opts = [...new Set(ds.map((D) => mx(D)))].filter((x) => x !== g);
+      return Q({ stem: `<p>Matrices A and B are shown below.</p>${mxp(mx(A, { name: "A" }), mx(B, { name: "B" }))}<p>The matrix ${combTxt(p, q)} is</p>`, mcOnly: true, textOpts: [g, ...opts], ans: { text: g },
+        sol: `<p>Multiply every element by its scalar, then ${q < 0 ? "subtract" : "add"} matching elements.</p>${mxp(mx(M.scal(p, A), { name: kTxt(p, "A") }), mx(M.scal(Math.abs(q), B), { name: kTxt(Math.abs(q), "B") }))}<p>${combTxt(p, q)} =</p>${mxp(mx(good))}` });
+    } },
+    { id: "elem", gen() {
+      const m = rnd(2, 3), n = rnd(2, 3); const A = rndM(m, n, -3, 12), B = rndM(m, n, -3, 12); const [p, q] = pick([[2, 1], [3, -1], [2, -1], [1, -2], [3, 2], [4, -3]]);
+      const i = rnd(1, m), j = rnd(1, n), a = A[i - 1][j - 1], b = B[i - 1][j - 1], v = p * a + q * b;
+      return Q({ stem: `<p>Matrices A and B are shown below.</p>${mxp(mx(A, { name: "A" }), mx(B, { name: "B" }))}<p>The element in row ${i}, column ${j} of the matrix ${combTxt(p, q)} is</p>`,
+        ans: { v, dp: 0 }, dist: [p * a - q * b, a + q * b, p * a + b * (q < 0 ? -1 : 1), q * a + p * b, p * (a + b), p * A[j - 1 < m ? j - 1 : 0][i - 1 < n ? i - 1 : 0] + q * b],
+        sol: `<p>Row ${i}, column ${j}: a<sub>${i}${j}</sub> = ${f(a)} and b<sub>${i}${j}</sub> = ${f(b)}.</p><p>${p === 1 ? f(a) : f(p) + " × " + neg(a)} ${q < 0 ? MINUS : "+"} ${Math.abs(q) === 1 ? neg(b) : f(Math.abs(q)) + " × " + neg(b)} = <b>${f(v)}</b></p>` });
+    } },
+    { id: "unknown", gen() {
+      const k = pick([2, 3, 4, 5]); const x = rnd(-6, 12); const A = rndM(2, 2, -5, 9); A[0][1] = x; const B = rndM(2, 2, -6, 10); const C = M.add(M.scal(k, A), B);
+      const Ax = A.map((row, i) => row.map((v, j) => (i === 0 && j === 1 ? "<i>x</i>" : v)));
+      const c = C[0][1], b = B[0][1];
+      return Q({ stem: `<p>Consider the matrix equation</p>${mxp(`<span class="mxn">${k}</span>`, mx(Ax), `<span class="mxn">+</span>`, mx(B), `<span class="mxn">=</span>`, mx(C))}<p>The value of <i>x</i> is</p>`,
+        ans: { v: x, dp: 0 }, dist: [r((c + b) / k, 2), c - b, r(c / k - b, 2), (c - b) * k, r(c / k, 2)],
+        sol: `<p>Look at row 1, column 2: ${k}<i>x</i> + ${neg(b)} = ${f(c)}</p><p>${k}<i>x</i> = ${f(c)} ${MINUS} ${neg(b)} = ${f(c - b)}, so <i>x</i> = ${f(c - b)} ÷ ${k} = <b>${f(x)}</b></p>` });
+    } },
+    { id: "defined", mcOnly: true, gen() {
+      const ords = shuffle([[2, 3], [3, 2], [2, 2], [3, 3], [1, 3], [3, 1]]).slice(0, 3); const nm = ["A", "B", "C"];
+      const same = (a, b) => ords[a][0] === ords[b][0] && ords[a][1] === ords[b][1];
+      ords[1] = ords[0].slice();                                      // A and B have the same order, C does not
+      const exprs = [["A + B", 0, 1], ["B " + MINUS + " A", 1, 0], ["2A + 3B", 0, 1], ["A + C", 0, 2], ["C " + MINUS + " B", 2, 1], ["3C + A", 2, 0], ["B + 2C", 1, 2]];
+      const ok = exprs.filter((e) => same(e[1], e[2])), bad = exprs.filter((e) => !same(e[1], e[2]));
+      const good = pick(ok)[0];
+      return Q({ stem: `<p>Matrix A has order ${ords[0][0]} × ${ords[0][1]}, matrix B has order ${ords[1][0]} × ${ords[1][1]} and matrix C has order ${ords[2][0]} × ${ords[2][1]}.</p><p>Which one of the following matrix expressions is defined?</p>`, mcOnly: true,
+        textOpts: [good, ...shuffle(bad).slice(0, 3).map((e) => e[0])], ans: { text: good },
+        sol: `<p>Matrices can only be added or subtracted when they have the same order. Multiplying by a number does not change the order.</p><p>Only A and B have the same order (${ords[0][0]} × ${ords[0][1]}), so <b>${good}</b> is defined.</p>` });
+    } },
+    { id: "context", gen() {
+      const c = pick(STOCK); const m = c.rows.length, n = c.cols.length; const A = rndM(m, n, c.lo, c.hi), B = rndM(m, n, c.lo, c.hi);
+      const i = rnd(1, m), j = rnd(1, n); const a = A[i - 1][j - 1], b = B[i - 1][j - 1];
+      if (Math.random() < 0.5) {
+        const v = b - a;
+        return Q({ stem: `<p>The ${c.what} in ${c.m1} is shown in matrix X, and in ${c.m2} in matrix Y.</p>${mxp(mx(A, { name: "X", cols: c.cols, rows: c.rows }), mx(B, { name: "Y", cols: c.cols, rows: c.rows }))}<p>The matrix Y ${MINUS} X is calculated. The element in row ${i}, column ${j} of Y ${MINUS} X is</p>`,
+          ans: { v, dp: 0 }, dist: [a - b, a + b, b, a, B[j - 1 < m ? j - 1 : 0][i - 1 < n ? i - 1 : 0] - a],
+          sol: `<p>Row ${i}, column ${j} (${c.rows[i - 1]}, ${c.cols[j - 1]}): ${b} ${MINUS} ${a} = <b>${f(v)}</b></p><p>This is the change in the number of ${c.cols[j - 1]} sold at ${c.rows[i - 1]} from ${c.m1} to ${c.m2}.</p>` });
+      }
+      const v = a + b;
+      return Q({ stem: `<p>The ${c.what} in ${c.m1} is shown in matrix X, and in ${c.m2} in matrix Y.</p>${mxp(mx(A, { name: "X", cols: c.cols, rows: c.rows }), mx(B, { name: "Y", cols: c.cols, rows: c.rows }))}<p>The total number of ${c.cols[j - 1]} sold at ${c.rows[i - 1]} over the two ${c.m1.startsWith("Term") ? "terms" : "months"} is an element of the matrix X + Y. This total is</p>`,
+        ans: { v, dp: 0 }, dist: [Math.abs(a - b), 2 * a, 2 * b, a + B[(i) % m][j - 1], a + B[i - 1][j % n]],
+        sol: `<p>X + Y adds matching elements. Row ${i}, column ${j}: ${a} + ${b} = <b>${v}</b></p>` });
+    } },
+  ];
+  const E2_MOPS = [
+    function sales() {
+      const c = pick(STOCK); const m = c.rows.length, n = c.cols.length; const A = rndM(m, n, c.lo, c.hi), B = rndM(m, n, c.lo, c.hi);
+      const i = rnd(1, m), j = rnd(1, n); const i2 = rnd(1, m), j2 = rnd(1, n); const k = pick([1.1, 1.2, 1.25, 1.5]); const pc = r((k - 1) * 100, 6);
+      const D = M.sub(B, A); const kv = cl(k * B[i2 - 1][j2 - 1]);
+      const exprs = ["X + Y", "Y " + MINUS + " X", "2Y", "XY"];
+      return item([`<p>The ${c.what} in ${c.m1} is shown in matrix X, and in ${c.m2} in matrix Y.</p>`, mxp(mx(A, { name: "X", cols: c.cols, rows: c.rows }), mx(B, { name: "Y", cols: c.cols, rows: c.rows }))], [
+        PS(`Which matrix expression gives the total numbers sold over the two ${c.m1.startsWith("Term") ? "terms" : "months"}?`, exprs, 0, `<p>Totals come from adding matching elements: <b>X + Y</b>.</p>`),
+        PN(`Calculate the total number of ${c.cols[j - 1]} sold at ${c.rows[i - 1]} over the two ${c.m1.startsWith("Term") ? "terms" : "months"}.`, { v: A[i - 1][j - 1] + B[i - 1][j - 1], dp: 0 }, `<p>${A[i - 1][j - 1]} + ${B[i - 1][j - 1]} = <b>${A[i - 1][j - 1] + B[i - 1][j - 1]}</b></p>`),
+        PT(`Write down the matrix Y ${MINUS} X.`, mxp(mx(D, { name: "Y " + MINUS + " X" })), { guide: "1 mark: every element correct, including negative values." }),
+        PN(`In ${c.m2} next year, sales are expected to be ${pc}% higher than this ${c.m2}. The expected sales are given by the matrix ${f(k)}Y. Calculate the expected number of ${c.cols[j2 - 1]} sold at ${c.rows[i2 - 1]}. Round your answer to the nearest whole number.`, { v: Math.round(kv), dp: 0 },
+          `<p>${f(k)} × ${B[i2 - 1][j2 - 1]} = ${f(kv)} ≈ <b>${Math.round(kv)}</b></p>`, { alt: [] }),
+      ], "", 1, 4);
+    },
+  ];
+
+  /* ---------- 7C Matrix multiplication ---------- */
+  const SHOP = [
+    { who: ["Ava", "Ben", "Chloe"], items: ["coffee", "muffin", "juice"], prices: [4.5, 3.8, 5.2, 4, 3.5, 6, 2.5], lo: 1, hi: 6, ctx: "buys drinks and food at a cafe over one week" },
+    { who: ["Year 7", "Year 8", "Year 9"], items: ["adult", "student", "child"], prices: [24, 15, 12, 18, 10, 9, 20], lo: 10, hi: 60, ctx: "buys tickets for a school production" },
+    { who: ["Store 1", "Store 2"], items: ["shirts", "shorts", "hats"], prices: [35, 28, 22, 40, 18, 15], lo: 10, hi: 50, ctx: "sells sports clothing on one day" },
+  ];
+  const MMULT = [
+    { id: "defined", mcOnly: true, gen() {
+      for (;;) {
+        const dims = [[rnd(1, 3), rnd(1, 3)], [rnd(1, 3), rnd(1, 3)], [rnd(1, 3), rnd(1, 3)]]; const nm = ["A", "B", "C"]; if (dims.some((d) => d[0] * d[1] === 1)) continue;
+        const cand = [];
+        for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) cand.push([a === b ? nm[a] + "<sup>2</sup>" : nm[a] + nm[b], dims[a][1] === dims[b][0]]);
+        const ok = cand.filter((c) => c[1]), bad = cand.filter((c) => !c[1]);
+        if (!ok.length || bad.length < 3) continue;
+        const good = pick(ok)[0];
+        return Q({ stem: `<p>Matrix A has order ${dims[0][0]} × ${dims[0][1]}, matrix B has order ${dims[1][0]} × ${dims[1][1]} and matrix C has order ${dims[2][0]} × ${dims[2][1]}.</p><p>Which one of the following matrix products is defined?</p>`, mcOnly: true,
+          textOpts: [good, ...shuffle(bad).slice(0, 3).map((c) => c[0])], ans: { text: good },
+          sol: `<p>A product XY is defined only when the number of columns of X equals the number of rows of Y.</p><p>${ok.map((c) => c[0]).join(", ")} ${ok.length === 1 ? "is" : "are"} defined here, so the answer is <b>${good}</b>.</p>` });
+      }
+    } },
+    { id: "order", mcOnly: true, gen() {
+      let m, n, p; do { m = rnd(1, 4); n = rnd(1, 4); p = rnd(1, 4); } while (new Set([m, n, p]).size < 3);
+      const good = `${m} × ${p}`;
+      return Q({ stem: `<p>Matrix A has order ${m} × ${n} and matrix B has order ${n} × ${p}.</p><p>The order of the matrix AB is</p>`, mcOnly: true,
+        textOpts: [good, `${p} × ${m}`, `${n} × ${n}`, `${m} × ${n}`, `${n} × ${p}`], ans: { text: good },
+        sol: `<p>(${m} × <u>${n}</u>) × (<u>${n}</u> × ${p}): the inner numbers match, so AB is defined, and the outer numbers give its order: <b>${good}</b>.</p>` });
+    } },
+    { id: "elem", gen() {
+      const m = rnd(2, 3), n = rnd(2, 3), p = rnd(2, 3); const A = rndM(m, n, -3, 8), B = rndM(n, p, -3, 8); const P = M.mul(A, B);
+      const i = rnd(1, m), j = rnd(1, p); const row = A[i - 1], colB = B.map((x) => x[j - 1]);
+      const dist = [P[i - 1][(j % p)], P[(i % m)][j - 1], row.reduce((s, v) => s + v, 0) + colB.reduce((s, v) => s + v, 0)];
+      if (m === p && n === m) dist.push(M.mul(B, A)[i - 1][j - 1]);
+      if (i <= n && j <= n) dist.push(A[i - 1][j - 1] * B[i - 1][j - 1]);
+      return Q({ stem: `<p>Matrices A and B are shown below.</p>${mxp(mx(A, { name: "A" }), mx(B, { name: "B" }))}<p>The element in row ${i}, column ${j} of the matrix AB is</p>`,
+        ans: { v: P[i - 1][j - 1], dp: 0 }, dist,
+        sol: `<p>Multiply row ${i} of A by column ${j} of B, element by element, and add.</p><p>${row.map((v, k) => `${neg(v)} × ${neg(colB[k])}`).join(" + ")} = <b>${f(P[i - 1][j - 1])}</b></p>` });
+    } },
+    { id: "product", mcOnly: true, gen() {
+      const A = rndM(2, 2, -3, 6), B = rndM(2, 2, -3, 6); const P = M.mul(A, B);
+      const ds = [M.mul(B, A), M.map(A, (v, i, j) => v * B[i][j]), M.mul(A, M.T(B)), M.mul(M.T(A), B)];
+      const g = mx(P); const opts = [...new Set(ds.map((D) => mx(D)))].filter((x) => x !== g);
+      return Q({ stem: `<p>Matrices A and B are shown below.</p>${mxp(mx(A, { name: "A" }), mx(B, { name: "B" }))}<p>The matrix product AB is</p>`, mcOnly: true, textOpts: [g, ...opts], ans: { text: g },
+        sol: `<p>Each element is a row of A times a column of B.</p><p>Row 1 × column 1: ${neg(A[0][0])} × ${neg(B[0][0])} + ${neg(A[0][1])} × ${neg(B[1][0])} = ${f(P[0][0])}<br>Row 1 × column 2: ${neg(A[0][0])} × ${neg(B[0][1])} + ${neg(A[0][1])} × ${neg(B[1][1])} = ${f(P[0][1])}<br>Row 2 × column 1: ${neg(A[1][0])} × ${neg(B[0][0])} + ${neg(A[1][1])} × ${neg(B[1][0])} = ${f(P[1][0])}<br>Row 2 × column 2: ${neg(A[1][0])} × ${neg(B[0][1])} + ${neg(A[1][1])} × ${neg(B[1][1])} = ${f(P[1][1])}</p>${mxp(mx(P, { name: "AB" }))}<p class="tip">AB and BA are usually different. Multiplying matching elements is not matrix multiplication.</p>` });
+    } },
+    { id: "power", gen() {
+      const n = pick([2, 3]); const A = rndM(n, n, -2, 5); const P = M.mul(A, A); const i = rnd(1, n), j = rnd(1, n);
+      return Q({ stem: `<p>Consider the matrix A below.</p>${mxp(mx(A, { name: "A" }))}<p>The element in row ${i}, column ${j} of A<sup>2</sup> is</p>`,
+        ans: { v: P[i - 1][j - 1], dp: 0 }, dist: [A[i - 1][j - 1] * A[i - 1][j - 1], 2 * A[i - 1][j - 1], P[j - 1][i - 1], P[i - 1][j % n]],
+        sol: `<p>A<sup>2</sup> = A × A. Row ${i} of A times column ${j} of A:</p><p>${A[i - 1].map((v, k) => `${neg(v)} × ${neg(A[k][j - 1])}`).join(" + ")} = <b>${f(P[i - 1][j - 1])}</b></p><p class="tip">A<sup>2</sup> is not found by squaring each element.</p>` });
+    } },
+    { id: "cost", gen() {
+      const c = pick(SHOP); const m = c.who.length, n = c.items.length; const Qm = rndM(m, n, c.lo, c.hi); const pr = shuffle(c.prices).slice(0, n); const P = M.col(pr); const QP = M.mul(Qm, P);
+      const i = rnd(1, m); const tot = QP[i - 1][0]; const money = (v) => $(v, dpOf(r(v, 6)) ? 2 : 0);
+      const pc = Math.abs(tot - Math.round(tot)) > 1e-9 ? 2 : 0;
+      return Q({ stem: `<p>Each of ${c.who.join(", ").replace(/, ([^,]*)$/, " and $1")} ${c.ctx}. Matrix Q shows the quantity of each item and matrix P shows the price of each item, in dollars.</p>${mxp(mx(Qm, { name: "Q", cols: c.items, rows: c.who }), mx(P, { name: "P", rows: c.items, rowPos: "right" }))}<p>The matrix product QP gives the total cost for each. The total cost for ${c.who[i - 1]} is</p>`,
+        ans: { v: tot, dp: pc, pre: "$" }, dist: [Qm[i - 1].reduce((a, b) => a + b, 0) * pr.reduce((a, b) => a + b, 0) / n, QP[i % m][0], cl(Qm[i - 1].reduce((s, v, k) => s + v * pr[(k + 1) % n], 0)), cl(Qm.reduce((s, row) => s + row[i - 1 < n ? i - 1 : 0], 0) * pr[0])],
+        sol: `<p>Row ${i} of Q times the column P:</p><p>${Qm[i - 1].map((v, k) => `${v} × ${money(pr[k])}`).join(" + ")} = <b>${$(tot, pc)}</b></p>` });
+    } },
+    { id: "summing", mcOnly: true, gen() {
+      const c = pick(SHOP); const m = c.who.length, n = c.items.length; const Qm = rndM(m, n, c.lo, c.hi);
+      const rowsWanted = Math.random() < 0.5;   // totals for each row (each person) or for each column (each item)
+      const oneR = (k) => mx([Array(k).fill(1)]), oneC = (k) => mx(M.col(Array(k).fill(1)));
+      const good = rowsWanted ? `Q × ${oneC(n)}` : `${oneR(m)} × Q`;
+      const opts = [good, rowsWanted ? `${oneR(m)} × Q` : `Q × ${oneC(n)}`, `Q × ${oneR(n)}`, `${oneC(m)} × Q`, `Q + ${oneC(n)}`];
+      return Q({ stem: `<p>Each of ${c.who.join(", ").replace(/, ([^,]*)$/, " and $1")} ${c.ctx}. Matrix Q shows the quantity of each item.</p>${mxp(mx(Qm, { name: "Q", cols: c.items, rows: c.who }))}<p>Which matrix product gives the total number of items for each ${rowsWanted ? (c.who[0].startsWith("Store") ? "store" : c.who[0].startsWith("Year") ? "year level" : "person") : "item"}?</p>`, mcOnly: true,
+        textOpts: opts, ans: { text: good },
+        sol: rowsWanted ? `<p>Each row total is the row times a column of 1s. Q is ${m} × ${n}, so it must be multiplied on the right by a ${n} × 1 column of 1s: <b>Q × [${n} × 1 column of 1s]</b>, giving a ${m} × 1 matrix of totals.</p>` : `<p>Each column total is a row of 1s times the column. Q is ${m} × ${n}, so it must be multiplied on the left by a 1 × ${m} row of 1s, giving a 1 × ${n} matrix of totals.</p>` });
+    } },
+  ];
+  const E2_MMULT = [
+    function shop() {
+      const c = pick(SHOP); const m = c.who.length, n = c.items.length; const Qm = rndM(m, n, c.lo, c.hi); const pr = shuffle(c.prices).slice(0, n); const P = M.col(pr); const QP = M.mul(Qm, P);
+      const i = rnd(1, m); const tot = M.rowSums(QP)[0] !== undefined ? QP.reduce((s, x) => s + x[0], 0) : 0; const dpM = (v) => (Math.abs(v - Math.round(v)) > 1e-9 ? 2 : 0);
+      const ordOpts = [`${m} × 1`, `1 × ${m}`, `${n} × 1`, `${m} × ${n}`].filter((x, k, a) => a.indexOf(x) === k);
+      return item([`<p>Each of ${c.who.join(", ").replace(/, ([^,]*)$/, " and $1")} ${c.ctx}. Matrix Q shows the quantity of each item and matrix P shows the price of each item, in dollars.</p>`, mxp(mx(Qm, { name: "Q", cols: c.items, rows: c.who }), mx(P, { name: "P", rows: c.items, rowPos: "right" }))], [
+        PS(`What is the order of the matrix QP?`, ordOpts, 0, `<p>(${m} × <u>${n}</u>)(<u>${n}</u> × 1) gives a <b>${m} × 1</b> matrix.</p>`),
+        PN(`Calculate the element in row ${i} of QP.`, { v: QP[i - 1][0], dp: dpM(QP[i - 1][0]), pre: "$" }, `<p>${Qm[i - 1].map((v, k) => `${v} × ${$(pr[k], dpM(pr[k]))}`).join(" + ")} = <b>${$(QP[i - 1][0], dpM(QP[i - 1][0]))}</b></p>`),
+        PT(`Explain what the element in row ${i} of QP represents.`, `<p>The total cost, in dollars, of the items for ${c.who[i - 1]} (${$(QP[i - 1][0], dpM(QP[i - 1][0]))}).</p>`, { guide: "1 mark: total cost, linked to the correct row in context." }),
+        PN(`The matrix product ${mx([Array(m).fill(1)])} × QP is calculated. Find its value.`, { v: tot, dp: dpM(tot), pre: "$" }, `<p>This adds the elements of QP: ${QP.map((x) => $(x[0], dpM(x[0]))).join(" + ")} = <b>${$(tot, dpM(tot))}</b>, the total cost for everyone.</p>`),
+        PS(`Which one of these matrix products is <b>not</b> defined?`, ["PQ", "QP", `${mx([Array(m).fill(1)])} × Q`, `Q × ${mx(M.col(Array(n).fill(1)))}`], 0, `<p>P is ${n} × 1 and Q is ${m} × ${n}. For PQ the columns of P (1) must equal the rows of Q (${m}), which they do not, so <b>PQ</b> is not defined.</p>`),
+      ], "", 1, 4);
+    },
+  ];
+
+  /* ---------- 7D Determinants, inverses and simultaneous equations ---------- */
+  function niceInv() {
+    for (;;) { const A = rndM(2, 2, -6, 9); const d = M.det(A); if ([1, -1, 2, -2, 4, -4, 5, -5].includes(d) && A.flat().every((v) => v !== 0)) return { A, d }; }
+  }
+  const MINV = [
+    { id: "det", gen() {
+      const A = rndM(2, 2, -6, 9); const [a, b] = A[0], [c, d] = A[1]; const D = a * d - b * c;
+      if (D === 0) return MINV[0].gen();
+      return Q({ stem: `<p>Consider the matrix A below.</p>${mxp(mx(A, { name: "A" }))}<p>The determinant of A is</p>`,
+        ans: { v: D, dp: 0 }, dist: [a * d + b * c, b * c - a * d, a * b - c * d, a * c - b * d],
+        sol: `<p>det A = ad ${MINUS} bc = ${neg(a)} × ${neg(d)} ${MINUS} ${neg(b)} × ${neg(c)} = ${f(a * d)} ${MINUS} ${neg(b * c)} = <b>${f(D)}</b></p>` });
+    } },
+    { id: "inverse", mcOnly: true, gen() {
+      const { A, d } = niceInv(); const [[a, b], [c, e]] = A; const k = 1 / d;
+      const good = M.inv(A);
+      const ds = [M.scal(k, [[a, -b], [-c, e]]), M.scal(k, [[e, b], [c, a]]), [[e, -b], [-c, a]], M.scal(-k, [[e, -b], [-c, a]])];
+      const g = mx(good); const opts = [...new Set(ds.map((D) => mx(D)))].filter((x) => x !== g);
+      return Q({ stem: `<p>Consider the matrix A below.</p>${mxp(mx(A, { name: "A" }))}<p>The inverse matrix, A<sup>${MINUS}1</sup>, is</p>`, mcOnly: true, textOpts: [g, ...opts], ans: { text: g },
+        sol: `<p>det A = ${neg(a)} × ${neg(e)} ${MINUS} ${neg(b)} × ${neg(c)} = ${f(d)}</p><p>Swap a and d, change the signs of b and c, then multiply by 1 ÷ det A:</p>${mxp(mx([[e, -b], [-c, a]], { name: "A<sup>" + MINUS + "1</sup>", pre: `<span class="fr"><span>1</span><span>${f(d)}</span></span> ` }), `<span class="mxn">=</span>`, mx(good))}<p class="tip">Check: A × A<sup>${MINUS}1</sup> should give the identity matrix.</p>` });
+    } },
+    { id: "singular", gen() {
+      for (;;) {
+        const b = rnd(-8, 12), c = rnd(-6, 9), d = pick([1, 2, 3, 4, -2, 5]); if (!b || !c) continue; if ((b * c) % d) continue; const x = b * c / d; if (!x || Math.abs(x) > 40) continue;
+        const A = [["<i>x</i>", b], [c, d]];
+        return Q({ stem: `<p>The matrix below does not have an inverse.</p>${mxp(mx(A))}<p>The value of <i>x</i> is</p>`,
+          ans: { v: x, dp: 0 }, dist: [-x, r(d * c / b, 2), r(b * d / c, 2), b + c - d, b * c],
+          sol: `<p>A matrix has no inverse when its determinant is zero.</p><p>${f(d)}<i>x</i> ${MINUS} ${neg(b)} × ${neg(c)} = 0, so ${f(d)}<i>x</i> = ${f(b * c)} and <i>x</i> = <b>${f(x)}</b></p>` });
+      }
+    } },
+    { id: "which", mcOnly: true, gen() {
+      const has = Math.random() < 0.5;        // ask which has no inverse, or which does have one
+      const sing = () => { const a = rnd(1, 6), b = rnd(-5, 8), k = pick([2, 3, -1, -2]); return Math.random() < 0.5 ? [[a, b], [k * a, k * b]] : [[a, k * a], [b, k * b]]; };
+      const nons = () => { for (;;) { const A = rndM(2, 2, -5, 9); if (M.det(A) !== 0) return A; } };
+      const good = has ? nons() : sing(); const others = [0, 1, 2].map(() => (has ? sing() : nons()));
+      const g = mx(good);
+      return Q({ stem: `<p>Which one of the following matrices ${has ? "has" : "does <b>not</b> have"} an inverse?</p>`, mcOnly: true, textOpts: [g, ...[...new Set(others.map((B) => mx(B)))].filter((x) => x !== g)], ans: { text: g },
+        sol: `<p>A matrix has an inverse only if its determinant is not zero.</p><p>${[good, ...others].map((B) => `${mx(B)} det = ${f(M.det(B))}`).join("<br>")}</p><p>The answer is the matrix with determinant ${has ? f(M.det(good)) + " (not zero)" : "0"}.</p>` });
+    } },
+  ];
+  const E2_MINV = [
+    function inverseItem() {
+      const { A, d } = niceInv(); const [[a, b], [c, e]] = A; const k = 1 / d; const good = M.inv(A);
+      const ds = [M.scal(k, [[a, -b], [-c, e]]), M.scal(k, [[e, b], [c, a]]), [[e, -b], [-c, a]], M.scal(-k, [[e, -b], [-c, a]])];
+      const g = mx(good); const opts = shuffle([g, ...[...new Set(ds.map((D) => mx(D)))].filter((x) => x !== g)].slice(0, 4));
+      let kb, kc, kd, kx; for (;;) { kb = rnd(-6, 9); kc = rnd(-5, 8); kd = pick([1, 2, 3, 4, -2]); if (kb && kc && !((kb * kc) % kd) && kb * kc / kd !== 0) { kx = kb * kc / kd; break; } }
+      return item([`<p>Matrices E and K are shown below.</p>`, mxp(mx(A, { name: "E" }), mx([["<i>k</i>", kb], [kc, kd]], { name: "K" }))], [
+        PN(`Calculate the determinant of E.`, { v: d, dp: 0 }, `<p>det E = ${neg(a)} × ${neg(e)} ${MINUS} ${neg(b)} × ${neg(c)} = <b>${f(d)}</b></p>`),
+        PS(`Matrix F is such that EF = I, where I is the identity matrix. Which matrix is F?`, opts, opts.indexOf(g), `<p>EF = I means F = E<sup>${MINUS}1</sup>.</p>${mxp(mx([[e, -b], [-c, a]], { name: "F", pre: `<span class="fr"><span>1</span><span>${f(d)}</span></span> ` }), `<span class="mxn">=</span>`, g)}`),
+        PN(`Find the value of <i>k</i> for which matrix K does not have an inverse.`, { v: kx, dp: 0 }, `<p>No inverse when det K = 0: ${f(kd)}<i>k</i> ${MINUS} ${neg(kb)} × ${neg(kc)} = 0, so <i>k</i> = ${f(kb * kc)} ÷ ${f(kd)} = <b>${f(kx)}</b></p>`),
+        PT(`Explain why a matrix of order 2 × 3 cannot have an inverse.`, `<p>Only square matrices have inverses (and determinants). A 2 × 3 matrix is not square.</p>`, { guide: "1 mark: refers to the matrix not being square." }),
+      ], "", 1, 4);
+    },
+  ];
+
+  /* ---------- 7E Binary and permutation matrices ---------- */
+  const WORDS4 = ["MATH", "CODE", "LAMP", "FISH", "DUST", "WOLF", "GRIP", "JUMP", "BIRD", "SNOW"];
+  const WORDS5 = ["PLANT", "CHAIR", "BREAD", "STONE", "MOUSE", "GHOST", "TRAIN", "CLOUD", "BRICK", "FLAME"];
+  const permMat = (p) => p.map((c) => p.map((_, j) => (j === c ? 1 : 0)));      // row i has its 1 in column p[i]
+  const randPerm = (n) => { for (;;) { const p = shuffle([...Array(n).keys()]); if (p.some((v, i) => v !== i)) return p; } };
+  const applyP = (P, v) => P.map((row) => v[row.indexOf(1)]);
+  const lettersCol = (w) => mx(M.col(w.split("")));
+  const MBIN = [
+    { id: "permword", mcOnly: true, gen() {
+      const w = pick(Math.random() < 0.5 ? WORDS4 : WORDS5); const n = w.length; let p; do { p = randPerm(n); } while (p.every((v, i) => p[v] === i));   // not its own inverse
+      const P = permMat(p); const L = w.split(""); const good = applyP(P, L).join(""), inv = applyP(M.T(P), L).join(""), rev = L.slice().reverse().join("");
+      const opts = [good, inv, w, rev, applyP(permMat(randPerm(n)), L).join("")].map((x) => lettersCol(x));
+      return Q({ stem: `<p>Consider the permutation matrix P and the column matrix W below.</p>${mxp(mx(P, { name: "P" }), mx(M.col(L), { name: "W" }))}<p>The matrix product PW is</p>`, mcOnly: true,
+        textOpts: [opts[0], ...[...new Set(opts.slice(1))].filter((x) => x !== opts[0])], ans: { text: opts[0] },
+        sol: `<p>Each row of P has a single 1. Its column tells you which letter of W moves into that row.</p><p>${P.map((row, i) => `Row ${i + 1}: 1 in column ${row.indexOf(1) + 1}, so ${L[row.indexOf(1)]}`).join("<br>")}</p>${mxp(mx(M.col(good.split("")), { name: "PW" }))}` });
+    } },
+    { id: "isperm", mcOnly: true, gen() {
+      const n = pick([3, 4]); const good = permMat(randPerm(n));
+      const twoInRow = () => { const A = permMat(randPerm(n)); const i = rnd(0, n - 1); const j = A[i].indexOf(0); A[i][j] = 1; return A; };
+      const zeroCol = () => { const A = permMat(randPerm(n)); const i = rnd(0, n - 1); const k = (i + 1) % n; A[k] = A[i].slice(); return A; };
+      const twoVal = () => { const A = permMat(randPerm(n)); const i = rnd(0, n - 1); A[i][A[i].indexOf(1)] = 2; return A; };
+      const g = mx(good);
+      return Q({ stem: `<p>Which one of the following is a permutation matrix?</p>`, mcOnly: true, textOpts: [g, mx(twoInRow()), mx(zeroCol()), mx(twoVal())], ans: { text: g },
+        sol: `<p>A permutation matrix is a square binary matrix with exactly one 1 in each row and exactly one 1 in each column.</p>${mxp(g)}<p>The others have a row with two 1s, a column with no 1s, or an element that is not 0 or 1.</p>` });
+    } },
+    { id: "findp", mcOnly: true, gen() {
+      const n = pick([3, 4]); let p; do { p = randPerm(n); } while (p.every((v, i) => p[v] === i));
+      const L = letters(n); const P = permMat(p); const out = applyP(P, L);
+      const opts = [P, M.T(P), permMat(randPerm(n)), permMat(randPerm(n)), M.I(n)].map((x) => mx(x));
+      return Q({ stem: `<p>The permutation matrix P rearranges the letters as shown.</p>${mxp(`<span class="mxn"><i>P</i></span>`, mx(M.col(L)), `<span class="mxn">=</span>`, mx(M.col(out)))}<p>Matrix P is</p>`, mcOnly: true,
+        textOpts: [opts[0], ...[...new Set(opts.slice(1))].filter((x) => x !== opts[0])], ans: { text: opts[0] },
+        sol: `<p>Row i of P needs a 1 in the column of the letter that ends up in row i.</p><p>${out.map((x, i) => `Row ${i + 1} gets ${x}, which is in row ${L.indexOf(x) + 1} of the original, so the 1 goes in column ${L.indexOf(x) + 1}`).join("<br>")}</p>${mxp(mx(P, { name: "P" }))}` });
+    } },
+    { id: "binary", gen() {
+      const n = 5; const nm = shuffle(NAMES).slice(0, n).map((x) => x); const ini = nm.map((x) => x[0]);
+      if (new Set(ini).size < n) return MBIN[3].gen();
+      const A = M.I(n).map((row) => row.map(() => 0)); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (Math.random() < 0.5) A[i][j] = A[j][i] = 1;
+      const tot = A.flat().reduce((a, b) => a + b, 0) / 2; if (tot < 3) return MBIN[3].gen();
+      const k = rnd(0, n - 1); const rs = M.rowSums(A);
+      if (Math.random() < 0.5)
+        return Q({ stem: `<p>The binary matrix F shows the friendships among five students, ${nm.join(", ").replace(/, ([^,]*)$/, " and $1")}. A 1 shows that the two students are friends; a 0 shows they are not.</p>${mxp(mx(A, { name: "F", cols: ini, rows: ini }))}<p>The number of friends that ${nm[k]} has is</p>`,
+          ans: { v: rs[k], dp: 0 }, dist: [rs[k] + 1, tot, n - rs[k], rs[(k + 1) % n] === rs[k] ? rs[k] + 2 : rs[(k + 1) % n]].filter((x) => x > 0),
+          sol: `<p>Add the 1s in ${nm[k]}'s row (${ini[k]}): ${A[k].join(" + ")} = <b>${rs[k]}</b></p>` });
+      return Q({ stem: `<p>The binary matrix F shows the friendships among five students, ${nm.join(", ").replace(/, ([^,]*)$/, " and $1")}. A 1 shows that the two students are friends; a 0 shows they are not.</p>${mxp(mx(A, { name: "F", cols: ini, rows: ini }))}<p>The total number of pairs of friends in this group is</p>`,
+        ans: { v: tot, dp: 0 }, dist: [2 * tot, tot + 1, tot - 1, n * (n - 1) / 2],
+        sol: `<p>Each friendship appears twice in F (row ${ini[0]}, column ${ini[1]} and row ${ini[1]}, column ${ini[0]}), because F is symmetric.</p><p>Number of 1s = ${2 * tot}, so the number of pairs = ${2 * tot} ÷ 2 = <b>${tot}</b></p>` });
+    } },
+  ];
+  const permOrder = (p) => { let q = p.slice(), k = 1; while (q.some((v, i) => v !== i)) { q = q.map((v) => p[v]); k++; } return k; };
+  const E2_MBIN = [
+    function code() {
+      const w = pick(WORDS5); const n = 5; let p; do { p = randPerm(n); } while (permOrder(p) < 3);
+      const P = permMat(p); const L = w.split(""); const scr = applyP(M.T(P), L);   // P × scrambled gives the word
+      const wrong = [applyP(M.T(P), scr).join(""), scr.join(""), L.slice().reverse().join("")];
+      const opts = shuffle([w, ...[...new Set(wrong)].filter((x) => x !== w)]).slice(0, 4); if (!opts.includes(w)) opts[0] = w;
+      return item([`<p>A secret word is coded as the column matrix C. It is decoded by calculating PC, where P is the permutation matrix below.</p>`, mxp(mx(P, { name: "P" }), mx(M.col(scr), { name: "C" }))], [
+        PT(`Explain why P is a permutation matrix.`, `<p>P is a square binary matrix with exactly one 1 in each row and exactly one 1 in each column.</p>`, { guide: "1 mark: one 1 in each row and each column (square, binary)." }),
+        PS(`Decode the word by calculating PC.`, opts, opts.indexOf(w), `<p>Row i of P picks the letter in the column where row i has its 1.</p>${mxp(mx(M.col(L), { name: "PC" }))}<p>The word is <b>${w}</b>.</p>`),
+        PN(`Find the smallest whole number n, greater than 1, for which P<sup>n</sup> is the identity matrix.`, { v: permOrder(p), dp: 0 }, `<p>Use CAS to calculate P<sup>2</sup>, P<sup>3</sup>, ... until the identity matrix appears. P<sup>${permOrder(p)}</sup> = I, so n = <b>${permOrder(p)}</b>.</p>`),
+      ]);
+    },
+  ];
+
+  /* ---------- 7F Communication and dominance matrices ---------- */
+  function commMat(n) {
+    for (;;) {
+      const A = M.I(n).map((row) => row.map(() => 0)); for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j && Math.random() < 0.4) A[i][j] = 1;
+      const e = A.flat().reduce((a, b) => a + b, 0); if (e >= n + 1 && e <= 2 * n + 1 && M.rowSums(A).every((v) => v > 0) && M.colSums(A).every((v) => v > 0)) return A;
+    }
+  }
+  function tourney(n) {            // round robin, no draws: D[i][j] = 1 if i beat j
+    const D = M.I(n).map((row) => row.map(() => 0)); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { if (Math.random() < 0.5) D[i][j] = 1; else D[j][i] = 1; }
+    return D;
+  }
+  const PEOPLE = () => { for (;;) { const nm = shuffle(NAMES).slice(0, 5); if (new Set(nm.map((x) => x[0])).size === 5) return nm; } };
+  const commIntro = (n) => `<p>The communication matrix C shows the direct communication links among ${n} people, A to ${"ABCDE"[n - 1]}. A 1 in row i, column j means person i can send a message directly to person j.</p>`;
+  const MCOMM = [
+    { id: "twostep", gen() {
+      const n = pick([4, 5]); const C = commMat(n); const C2 = M.mul(C, C); const L = letters(n);
+      let pairs = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j && C2[i][j] > 0) pairs.push([i, j]); if (!pairs.length) return MCOMM[0].gen();
+      const [i, j] = pick(pairs); const via = L.filter((_, k) => C[i][k] && C[k][j]);
+      return Q({ stem: commIntro(n) + `${mxp(mx(C, { name: "C", cols: L, rows: L, top: "receiver", side: "sender" }))}<p>The number of ways that ${L[i]} can send a message to ${L[j]} through exactly one other person is</p>`,
+        ans: { v: C2[i][j], dp: 0 }, dist: [C[i][j], C[i][j] + C2[i][j], C2[j][i], C2[i][j] + 1, M.rowSums(C)[i]],
+        sol: `<p>Two-step links are counted by C<sup>2</sup>. The element in row ${L[i]}, column ${L[j]} of C<sup>2</sup> is ${C2[i][j]}.</p><p>${via.map((k) => `${L[i]} → ${k} → ${L[j]}`).join("<br>")}</p><p>Number of ways = <b>${C2[i][j]}</b></p>` });
+    } },
+    { id: "total", gen() {
+      const n = pick([4, 5]); const C = commMat(n); const C2 = M.mul(C, C); const S = M.add(C, C2); const L = letters(n); const i = rnd(0, n - 1); let j; do { j = rnd(0, n - 1); } while (j === i);
+      return Q({ stem: commIntro(n) + `${mxp(mx(C, { name: "C", cols: L, rows: L, top: "receiver", side: "sender" }))}<p>The total number of one-step and two-step communication links from ${L[i]} to ${L[j]} is</p>`,
+        ans: { v: S[i][j], dp: 0 }, dist: [C2[i][j], C[i][j], S[j][i], S[i][j] + 1, M.rowSums(S)[i]],
+        sol: `<p>One-step and two-step links together are given by C + C<sup>2</sup>.</p><p>One-step (C): ${C[i][j]}. Two-step (C<sup>2</sup>): ${C2[i][j]}.</p><p>Total = ${C[i][j]} + ${C2[i][j]} = <b>${S[i][j]}</b></p>` });
+    } },
+    { id: "diagram", mcOnly: true, gen() {
+      const n = pick([4, 5]); const C = commMat(n); const L = letters(n); if (M.eq(C, M.T(C))) return MCOMM[2].gen();
+      const lab = { cols: L, rows: L };
+      const miss = M.map(C, (v, i, j) => v); const ones = []; C.forEach((row, i) => row.forEach((v, j) => v && ones.push([i, j]))); const [mi, mj] = pick(ones); miss[mi][mj] = 0;
+      const extra = M.map(C, (v) => v); const zs = []; C.forEach((row, i) => row.forEach((v, j) => !v && i !== j && zs.push([i, j]))); if (zs.length) { const [a, b] = pick(zs); extra[a][b] = 1; } else extra[0][0] = 1;
+      const opts = [C, M.T(C), miss, extra].map((A) => mx(A, lab));
+      if (new Set(opts).size < 4) return MCOMM[2].gen();
+      return Q({ stem: `<p>The diagram shows the direct communication links among ${n} people. An arrow from one person to another means the first person can send a message directly to the second.</p><p>Which matrix shows this information, with senders as rows and receivers as columns?</p>`, fig: digraphSVG(L, C), mcOnly: true, textOpts: opts, ans: { text: opts[0] },
+        sol: `<p>Put a 1 in row i, column j for each arrow from i to j. A double-headed arrow gives a 1 in both directions.</p>${mxp(opts[0])}<p class="tip">Swapping rows and columns reverses every arrow.</p>` });
+    } },
+    { id: "domscore", gen() {
+      const nm = PEOPLE(); const n = 5; const D = tourney(n); const D2 = M.mul(D, D); const one = M.rowSums(D), two = M.rowSums(D2), tot = one.map((v, k) => v + two[k]); const k = rnd(0, n - 1); const ini = nm.map((x) => x[0]);
+      const kind = pick(["one", "two", "total"]); const v = { one: one[k], two: two[k], total: tot[k] }[kind];
+      return Q({ stem: `<p>Five players, ${nm.join(", ").replace(/, ([^,]*)$/, " and $1")}, played each other once in a tennis competition. There were no draws. In the dominance matrix D, a 1 in row i, column j means player i defeated player j.</p>${mxp(mx(D, { name: "D", cols: ini, rows: ini, top: "loser", side: "winner" }))}<p>The ${kind === "one" ? "one-step" : kind === "two" ? "two-step" : "total (one-step plus two-step)"} dominance score for ${nm[k]} is</p>`,
+        ans: { v, dp: 0 }, dist: [one[k], two[k], tot[k], M.colSums(D)[k], M.colSums(D2)[k], v + 1].filter((x) => x !== v),
+        sol: `<p>One-step score = row ${ini[k]} total of D = ${one[k]}.</p><p>Two-step score = row ${ini[k]} total of D<sup>2</sup> = ${two[k]}.</p>${mxp(mx(D2, { name: "D<sup>2</sup>", cols: ini, rows: ini }))}<p>${kind === "total" ? `Total dominance score = ${one[k]} + ${two[k]} = ` : "Answer: "}<b>${v}</b></p>` });
+    } },
+    { id: "rank", mcOnly: true, gen() {
+      const nm = PEOPLE(); const n = 5; const D = tourney(n); const S = M.add(D, M.mul(D, D)); const sc = M.rowSums(S); const one = M.rowSums(D);
+      const order = [...Array(n).keys()].sort((a, b) => sc[b] - sc[a]); if (sc[order[0]] === sc[order[1]]) return MCOMM[4].gen();
+      const top1 = Math.max(...one); if (one.filter((x) => x === top1).length < 2 && Math.random() < 0.7) return MCOMM[4].gen();     // mostly ask when one-step scores tie
+      const ini = nm.map((x) => x[0]); const good = nm[order[0]];
+      return Q({ stem: `<p>Five players, ${nm.join(", ").replace(/, ([^,]*)$/, " and $1")}, played each other once in a competition. There were no draws. In the dominance matrix D, a 1 in row i, column j means player i defeated player j.</p>${mxp(mx(D, { name: "D", cols: ini, rows: ini, top: "loser", side: "winner" }))}<p>The players are ranked using the sum of their one-step and two-step dominances. The player ranked first is</p>`, mcOnly: true,
+        textOpts: [good, ...order.slice(1).map((k) => nm[k])], ans: { text: good },
+        sol: `<p>Calculate D + D<sup>2</sup> and add each row.</p>${mxp(mx(S, { name: "D + D<sup>2</sup>", cols: ini, rows: ini }))}<p>${nm.map((x, k) => `${x}: ${sc[k]}`).join(", ")}</p><p>The highest total is <b>${good}</b> (${sc[order[0]]}).</p>` });
+    } },
+  ];
+  const E2_MCOMM = [
+    function tennis() {
+      const nm = PEOPLE(); const n = 5; let D, S, sc, order;
+      for (;;) { D = tourney(n); S = M.add(D, M.mul(D, D)); sc = M.rowSums(S); order = [...Array(n).keys()].sort((a, b) => sc[b] - sc[a]); if (sc[order[0]] !== sc[order[1]]) break; }
+      const D2 = M.mul(D, D); const ini = nm.map((x) => x[0]); const k = rnd(0, n - 1);
+      let pairs = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j && D2[i][j] > 0) pairs.push([i, j]); const [a, b] = pick(pairs);
+      const routes = [...Array(n).keys()].filter((m) => D[a][m] && D[m][b]).map((m) => `${nm[a]} defeated ${nm[m]}, who defeated ${nm[b]}`);
+      const ch = shuffle(order.slice(0, 4).map((x) => nm[x]));
+      return item([`<p>Five players, ${nm.join(", ").replace(/, ([^,]*)$/, " and $1")}, played each other once in a chess competition. There were no draws.</p><p>In the dominance matrix D, a 1 in row i, column j means player i defeated player j.</p>`, mxp(mx(D, { name: "D", cols: ini, rows: ini, top: "loser", side: "winner" }))], [
+        PN(`How many games did ${nm[k]} win?`, { v: M.rowSums(D)[k], dp: 0 }, `<p>Add row ${ini[k]}: ${D[k].join(" + ")} = <b>${M.rowSums(D)[k]}</b></p>`),
+        PN(`Calculate the number of two-step dominances that ${nm[a]} has over ${nm[b]}.`, { v: D2[a][b], dp: 0 }, `<p>Row ${ini[a]}, column ${ini[b]} of D<sup>2</sup> = <b>${D2[a][b]}</b></p>`),
+        PT(`Write down one two-step dominance that ${nm[a]} has over ${nm[b]}.`, `<p>${routes.join("<br>or ")}</p>`, { guide: "1 mark: a correct chain through one other player." }),
+        PN(`The players are ranked using the sum of their one-step and two-step dominances. Calculate this sum for ${nm[k]}.`, { v: sc[k], dp: 0 }, `${mxp(mx(S, { name: "D + D<sup>2</sup>", cols: ini, rows: ini }))}<p>Row ${ini[k]} total = <b>${sc[k]}</b></p>`),
+        PS(`Which player is ranked first?`, ch, ch.indexOf(nm[order[0]]), `<p>Row totals of D + D<sup>2</sup>: ${nm.map((x, i) => `${x} ${sc[i]}`).join(", ")}. <b>${nm[order[0]]}</b> is ranked first.</p>`),
+      ], "", 1, 4);
+    },
+  ];
+
+  /* ---------- 7G Transition matrices ---------- */
+  const TCTX = [
+    { what: "customers", where: "supermarkets", place: "supermarket", states: ["Aldridge", "Bellmart", "Cornerstore"], short: ["A", "B", "C"], per: "week", verb: "shop at", at: "at", tot: [1000, 2000] },
+    { what: "members", where: "gyms", place: "gym", states: ["Active", "Body Fit", "Core"], short: ["A", "B", "C"], per: "month", verb: "train at", at: "at", tot: [600, 1500] },
+    { what: "hire cars", where: "depots", place: "depot", states: ["Airport", "Beach", "City"], short: ["A", "B", "C"], per: "day", verb: "are at", at: "at", tot: [300, 800] },
+    { what: "students", where: "lunchtime activities", place: "activity", states: ["Library", "Oval", "Gym hall"], short: ["L", "O", "G"], per: "week", verb: "go to", at: "at the", tot: [400, 900] },
+    { what: "commuters", where: "ways of travelling to work", place: "way of travelling", states: ["Bus", "Car", "Walking"], short: ["B", "C", "W"], per: "year", verb: "use", at: "using", tot: [2000, 5000] },
+  ];
+  const nextOf = { week: "next week", month: "next month", day: "tomorrow", year: "next year" }, thisOf = { week: "this week", month: "this month", day: "today", year: "this year" };
+  const inP = (c, n) => `${c.per === "day" ? "on" : "in"} ${c.per} ${n}`;            // "on day 2", "in week 2"
+  const atS = (c, st) => `${c.at} ${st}`;                                             // "at Airport", "using Bus"
+  const NUMW = ["zero", "one", "two", "three", "four", "five"];
+  function tcol(k, stayLo = 50) {         // one column of a transition matrix, multiples of 0.05, summing to 1
+    for (;;) { const st = 5 * rnd(stayLo / 5, 18); const rest = 100 - st; if (k === 2) return [st, rest]; const a = 5 * rnd(0, rest / 5); return [st, a, rest - a]; }
+  }
+  function makeT(k) {
+    for (;;) {
+      const T = M.I(k).map((row) => row.map(() => 0));
+      for (let j = 0; j < k; j++) { const c = tcol(k); T[j][j] = c[0] / 100; let o = 1; for (let i = 0; i < k; i++) if (i !== j) T[i][j] = c[o++] / 100; }
+      if (!M.eq(T, M.T(T)) && Math.abs(M.det(T)) > 0.02) return T;
+    }
+  }
+  function tset(k) {
+    const c = pick(TCTX); const kk = k || pick([2, 3, 3]); const T = makeT(kk); const tot = 100 * rnd(c.tot[0] / 100, c.tot[1] / 100);
+    let S0; do { S0 = []; let left = tot; for (let i = 0; i < kk - 1; i++) { const v = 100 * rnd(1, Math.max(1, Math.floor(left / 100) - (kk - 1 - i))); S0.push(v); left -= v; } S0.push(left); } while (S0.some((v) => v <= 0));
+    return { c, k: kk, T, S0: M.col(S0), st: c.states.slice(0, kk), sh: c.short.slice(0, kk), tot };
+  }
+  const tMx = (s, name = "T") => mx(s.T, { name, cols: s.sh, rows: s.sh, top: thisOf[s.c.per], side: nextOf[s.c.per], rowPos: "right" });
+  const sMx = (s, S, name) => mx(S, { name, rows: s.sh, rowPos: "right" });
+  const tIntro = (s) => `<p>Each ${s.c.per}, ${s.c.what} ${s.c.verb} one of ${NUMW[s.k]} ${s.c.where}: ${s.st.map((x, i) => `${x} (${s.sh[i]})`).join(", ").replace(/, ([^,]*)$/, " and $1")}. The transition matrix T shows how the ${s.c.what} change from ${thisOf[s.c.per]} to ${nextOf[s.c.per]}.</p>`;
+  const Sn = (s, n) => M.mul(M.pow(s.T, n), s.S0);
+  const pc = (v) => f(r(v * 100, 4));
+  const TMAT = [
+    { id: "read", gen() {
+      const s = tset(); const i = rnd(0, s.k - 1); let j; do { j = rnd(0, s.k - 1); } while (j === i);   // from j to i
+      const v = r(s.T[i][j] * 100, 4);
+      return Q({ stem: tIntro(s) + mxp(tMx(s)) + `<p>The percentage of ${s.c.what} ${atS(s.c, s.st[j])} ${thisOf[s.c.per]} who will be ${atS(s.c, s.st[i])} ${nextOf[s.c.per]} is</p>`,
+        ans: { v, dp: 0, suf: "%" }, dist: [r(s.T[j][i] * 100, 4), r(100 - v, 4), r(s.T[i][i] * 100, 4), r(s.T[j][j] * 100, 4)],
+        sol: `<p>Columns show where ${s.c.what} are ${thisOf[s.c.per]}; rows show where they are ${nextOf[s.c.per]}.</p><p>Column ${s.sh[j]}, row ${s.sh[i]}: ${f(s.T[i][j])}, so <b>${f(v)}%</b>.</p><p class="tip">Each column of a transition matrix adds to 1.</p>` });
+    } },
+    { id: "count", gen() {
+      const s = tset(); const j = rnd(0, s.k - 1); let i; do { i = rnd(0, s.k - 1); } while (i === j || !s.T[i][j]); const n0 = s.S0[j][0]; const v = cl(s.T[i][j] * n0);
+      return Q({ stem: tIntro(s) + mxp(tMx(s)) + `<p>${thisOf[s.c.per][0].toUpperCase() + thisOf[s.c.per].slice(1)}, ${n0} ${s.c.what} ${s.c.verb} ${s.st[j]}. Of these, the number expected to be ${atS(s.c, s.st[i])} ${nextOf[s.c.per]} is</p>`,
+        ans: { v, dp: 0 }, dist: [cl(s.T[j][i] * n0), cl(s.T[j][j] * n0), cl(s.T[i][i] * n0), cl((1 - s.T[i][j]) * n0)],
+        sol: `<p>Column ${s.sh[j]}, row ${s.sh[i]} of T is ${f(s.T[i][j])}.</p><p>${f(s.T[i][j])} × ${n0} = <b>${f(v)}</b></p>` });
+    } },
+    { id: "s1", gen() {
+      const s = tset(); const n = pick([1, 1, 2]); const i = rnd(0, s.k - 1); const S = Sn(s, n); const v = S[i][0]; const dp = Math.abs(v - Math.round(v)) > 1e-9 ? 0 : 0;
+      const wrong = M.mul(n === 1 ? M.T(s.T) : M.pow(M.T(s.T), 2), s.S0)[i][0];
+      return Q({ stem: tIntro(s) + `<p>The state matrix S<sub>0</sub> shows the number of ${s.c.what} ${(s.c.at === "using" ? "using each " : "at each ") + s.c.place} ${inP(s.c, 0)}. S<sub>n+1</sub> = TS<sub>n</sub>.</p>` + mxp(tMx(s), sMx(s, s.S0, "S<sub>0</sub>")) + `<p>The number of ${s.c.what} ${atS(s.c, s.st[i])} ${inP(s.c, n)}${Math.abs(v - Math.round(v)) > 1e-9 ? ", correct to the nearest whole number," : ""} is</p>`, round: Math.abs(v - Math.round(v)) > 1e-9 ? roundTxt(0) : "",
+        ans: { v: Math.round(v), dp }, dist: [Math.round(wrong), Math.round(Sn(s, n === 1 ? 2 : 1)[i][0]), s.S0[i][0], Math.round(Sn(s, n + 2)[i][0]), Math.round(s.T[i][i] * s.S0[i][0])],
+        sol: `<p>S<sub>1</sub> = TS<sub>0</sub>${n === 2 ? ", S<sub>2</sub> = TS<sub>1</sub> = T<sup>2</sup>S<sub>0</sub>" : ""}.</p><p>Row ${s.sh[i]} of T times S<sub>0</sub>: ${s.T[i].map((t, k) => `${f(t)} × ${s.S0[k][0]}`).join(" + ")} = ${f(Sn(s, 1)[i][0])}</p>${n === 2 ? mxp(sMx(s, M.map(Sn(s, 1), (x) => x), "S<sub>1</sub>"), sMx(s, M.map(S, (x) => r(x, 2)), "S<sub>2</sub>")) : ""}<p>Answer: <b>${f(Math.round(v))}</b></p>` });
+    } },
+    { id: "diagram", mcOnly: true, gen() {
+      const s = tset(pick([2, 3])); const lab = { cols: s.sh, rows: s.sh };
+      const sw = s.k === 3 ? [s.T[0], s.T[2], s.T[1]] : [s.T[1], s.T[0]];
+      const opts = [s.T, M.T(s.T), sw, M.T(sw)].map((A) => mx(A, lab)); if (new Set(opts).size < 4) return TMAT[3].gen();
+      return Q({ stem: `<p>The transition diagram shows how ${s.c.what} move between ${s.c.where} from one ${s.c.per} to the next.</p><p>Which transition matrix matches the diagram? (Columns are ${thisOf[s.c.per]}, rows are ${nextOf[s.c.per]}.)</p>`, fig: transSVG(s.sh, s.T), mcOnly: true,
+        textOpts: opts, ans: { text: opts[0] },
+        sol: `<p>The arrows leaving each state give that state's column. Each column must add to 1.</p>${mxp(mx(s.T, { name: "T", cols: s.sh, rows: s.sh }))}<p class="tip">Rows can add to anything. If your rows add to 1 but your columns do not, you have swapped rows and columns.</p>` });
+    } },
+    { id: "back", gen() {
+      const s = tset(); const S1 = Sn(s, 1); const i = rnd(0, s.k - 1); const S0b = M.mul(M.inv(s.T), S1); if (Math.abs(S0b[i][0] - s.S0[i][0]) > 1e-6) return TMAT[4].gen();
+      return Q({ stem: tIntro(s) + mxp(tMx(s)) + `<p>${inP(s.c, 1)[0].toUpperCase() + inP(s.c, 1).slice(1)}, the state matrix is S<sub>1</sub>, where S<sub>1</sub> = TS<sub>0</sub>.</p>${mxp(sMx(s, S1, "S<sub>1</sub>"))}<p>The number of ${s.c.what} ${atS(s.c, s.st[i])} ${inP(s.c, 0)} was</p>`,
+        ans: { v: s.S0[i][0], dp: 0 }, dist: [Math.round(Sn(s, 2)[i][0]), Math.round(M.mul(s.T, S1)[i][0]) === s.S0[i][0] ? S1[i][0] + 10 : Math.round(M.mul(s.T, S1)[i][0]), S1[i][0], Math.round(M.mul(M.T(M.inv(s.T)), S1)[i][0])],
+        sol: `<p>S<sub>0</sub> = T<sup>${MINUS}1</sup>S<sub>1</sub>. Using CAS:</p>${mxp(sMx(s, s.S0, "S<sub>0</sub>"))}<p>${s.st[i]}: <b>${s.S0[i][0]}</b></p><p class="tip">Going back one step uses the inverse of T, not T again.</p>` });
+    } },
+  ];
+  const E2_TMAT = [
+    function gyms() {
+      const s = tset(3); const j = rnd(0, 2); let i; do { i = rnd(0, 2); } while (i === j); const S1 = Sn(s, 1), S2 = Sn(s, 2); const a = rnd(0, 2), b = rnd(0, 2);
+      return item([tIntro(s) + `<p>The state matrix S<sub>0</sub> shows the number of ${s.c.what} ${(s.c.at === "using" ? "using each " : "at each ") + s.c.place} ${inP(s.c, 0)}. S<sub>n+1</sub> = TS<sub>n</sub>.</p>`, mxp(tMx(s), sMx(s, s.S0, "S<sub>0</sub>"))], [
+        PT(`Interpret the element ${f(s.T[i][j])} in row ${i + 1}, column ${j + 1} of T in context.`, `<p>${pc(s.T[i][j])}% of the ${s.c.what} ${atS(s.c, s.st[j])} ${thisOf[s.c.per]} will be ${atS(s.c, s.st[i])} ${nextOf[s.c.per]}.</p>`, { guide: "1 mark: the percentage, the starting state (column) and the next state (row)." }),
+        PN(`Of the ${s.c.what} ${atS(s.c, s.st[j])} ${inP(s.c, 0)}, how many will be ${atS(s.c, s.st[i])} ${inP(s.c, 1)}?`, { v: cl(s.T[i][j] * s.S0[j][0]), dp: 0 }, `<p>${f(s.T[i][j])} × ${s.S0[j][0]} = <b>${f(cl(s.T[i][j] * s.S0[j][0]))}</b></p>`),
+        PN(`Calculate the number of ${s.c.what} ${atS(s.c, s.st[a])} ${inP(s.c, 1)}.`, { v: S1[a][0], dp: 0 }, `<p>${s.T[a].map((t, k) => `${f(t)} × ${s.S0[k][0]}`).join(" + ")} = <b>${f(S1[a][0])}</b></p>${mxp(sMx(s, S1, "S<sub>1</sub>"))}`),
+        PN(`Calculate the number of ${s.c.what} ${atS(s.c, s.st[b])} ${inP(s.c, 2)}. Round your answer to the nearest whole number.`, { v: Math.round(S2[b][0]), dp: 0 }, `<p>S<sub>2</sub> = T<sup>2</sup>S<sub>0</sub>:</p>${mxp(sMx(s, M.map(S2, (x) => r(x, 2)), "S<sub>2</sub>"))}<p>${s.st[b]}: ${f(r(S2[b][0], 2))} ≈ <b>${Math.round(S2[b][0])}</b></p>`),
+      ]);
+    },
+  ];
+
+  /* ---------- 7H The equilibrium (steady) state ---------- */
+  const steady = (s) => Sn(s, 400);
+  const MEQUIL = [
+    { id: "long", gen() {
+      const s = tset(); const i = rnd(0, s.k - 1); const E = steady(s); const v = Math.round(E[i][0]);
+      return Q({ stem: tIntro(s) + `<p>The state matrix S<sub>0</sub> shows the number of ${s.c.what} ${(s.c.at === "using" ? "using each " : "at each ") + s.c.place} ${inP(s.c, 0)}. S<sub>n+1</sub> = TS<sub>n</sub>.</p>` + mxp(tMx(s), sMx(s, s.S0, "S<sub>0</sub>")) + `<p>In the long term, the number of ${s.c.what} ${atS(s.c, s.st[i])}, correct to the nearest whole number, is</p>`, round: roundTxt(0),
+        ans: { v, dp: 0 }, dist: [Math.round(Sn(s, 1)[i][0]), Math.round(Sn(s, 3)[i][0]), s.S0[i][0], Math.round(steady({ T: M.T(M.T(s.T)).map((row) => row), S0: s.S0 })[(i + 1) % s.k][0]), Math.round(s.tot / s.k)],
+        sol: `<p>Calculate S<sub>n</sub> = T<sup>n</sup>S<sub>0</sub> for a large n (for example n = 50) until the values stop changing.</p>${mxp(sMx(s, M.map(Sn(s, 50), (x) => r(x, 1)), "S<sub>50</sub>"))}<p>${s.st[i]}: about <b>${v}</b></p>` });
+    } },
+    { id: "pct", gen() {
+      const s = tset(); const i = rnd(0, s.k - 1); const E = steady(s); const v = r(E[i][0] / s.tot * 100, 1);
+      return Q({ stem: tIntro(s) + mxp(tMx(s)) + `<p>In the long term, the percentage of ${s.c.what} ${atS(s.c, s.st[i])}, correct to one decimal place, is</p>`, round: roundTxt(1),
+        ans: { v, dp: 1, suf: "%" }, dist: [r(s.T[i][i] * 100, 1), r(100 / s.k, 1), r(E[(i + 1) % s.k][0] / s.tot * 100, 1), r(M.rowSums(s.T)[i] / s.k * 100, 1)],
+        sol: `<p>The long-term proportions do not depend on the starting numbers. Use any starting state (for example 100 in each), and calculate T<sup>n</sup>S<sub>0</sub> for a large n.</p><p>Proportions: ${s.st.map((x, k) => `${x} ${fmt(r(E[k][0] / s.tot * 100, 1), 1)}%`).join(", ")}</p><p>${s.st[i]}: <b>${fmt(v, 1)}%</b></p>` });
+    } },
+    { id: "first", gen() {
+      const s = tset(); const E = steady(s); const i = rnd(0, s.k - 1); const s0 = s.S0[i][0], e = E[i][0]; if (Math.abs(e - s0) < 60) return MEQUIL[2].gen();
+      const up = e > s0; const K = 10 * Math.round((s0 + (e - s0) * (0.75 + Math.random() * 0.15)) / 10);
+      let n = 0; while (n < 60 && !(up ? Sn(s, n)[i][0] > K : Sn(s, n)[i][0] < K)) n++;
+      if (n < 2 || n > 20) return MEQUIL[2].gen();
+      for (let m = n; m < n + 15; m++) if (up ? Sn(s, m)[i][0] <= K : Sn(s, m)[i][0] >= K) return MEQUIL[2].gen();   // must stay past K
+      return Q({ stem: tIntro(s) + `<p>The state matrix S<sub>0</sub> shows the number of ${s.c.what} ${(s.c.at === "using" ? "using each " : "at each ") + s.c.place} ${inP(s.c, 0)}. S<sub>n+1</sub> = TS<sub>n</sub>.</p>` + mxp(tMx(s), sMx(s, s.S0, "S<sub>0</sub>")) + `<p>The number of ${s.c.what} ${atS(s.c, s.st[i])} will first be ${up ? "more" : "less"} than ${K} ${s.c.per === "day" ? "on" : "in"} ${s.c.per}</p>`,
+        ans: { v: n, dp: 0 }, dist: [n - 1, n + 1, n + 2, n - 2].filter((x) => x > 0),
+        sol: `<p>Calculate S<sub>n</sub> = T<sup>n</sup>S<sub>0</sub> for each ${s.c.per} and look at ${s.st[i]}:</p><p>${[n - 2, n - 1, n].filter((x) => x >= 0).map((m) => `${s.c.per} ${m}: ${f(r(Sn(s, m)[i][0], 1))}`).join("<br>")}</p><p>It is first ${up ? "more" : "less"} than ${K} in ${s.c.per} <b>${n}</b>.</p>` });
+    } },
+    { id: "two", gen() {
+      for (;;) {
+        const c = pick(TCTX); const a = 5 * rnd(1, 8), b = 5 * rnd(1, 8); const tot = 100 * rnd(5, 40); const v = tot * b / (a + b); if (Math.abs(v - Math.round(v)) > 1e-9) continue;
+        const T = [[1 - a / 100, b / 100], [a / 100, 1 - b / 100]].map((row) => row.map(cl)); const s = { c, k: 2, T, sh: c.short.slice(0, 2), st: c.states.slice(0, 2), tot };
+        return Q({ stem: `<p>A total of ${tot} ${s.c.what} each ${s.c.per} ${s.c.verb} either ${s.st[0]} (${s.sh[0]}) or ${s.st[1]} (${s.sh[1]}). The transition matrix T shows how they change from ${thisOf[s.c.per]} to ${nextOf[s.c.per]}.</p>` + mxp(tMx(s)) + `<p>In the long term, the number of ${s.c.what} ${atS(s.c, s.st[0])} is</p>`,
+          ans: { v, dp: 0 }, dist: [tot * a / (a + b), tot / 2, tot * (1 - a / 100), tot * b / 100],
+          sol: `<p>In the steady state, the number leaving ${s.st[0]} equals the number arriving: ${f(a / 100)} × S<sub>${s.sh[0]}</sub> = ${f(b / 100)} × S<sub>${s.sh[1]}</sub>.</p><p>So ${s.st[0]} holds ${b} ÷ (${a} + ${b}) of the total: ${tot} × ${b} ÷ ${a + b} = <b>${f(v)}</b></p><p class="tip">On CAS, T<sup>n</sup>S<sub>0</sub> for a large n gives the same answer.</p>` });
+      }
+    } },
+  ];
+  const E2_MEQUIL = [
+    function longTerm() {
+      for (;;) {
+        const s = tset(3); const E = steady(s); const i = rnd(0, 2); const s0 = s.S0[i][0], e = E[i][0]; if (Math.abs(e - s0) < 60) continue;
+        const up = e > s0; const K = 10 * Math.round((s0 + (e - s0) * 0.8) / 10); let n = 0; while (n < 60 && !(up ? Sn(s, n)[i][0] > K : Sn(s, n)[i][0] < K)) n++;
+        if (n < 2 || n > 20) continue; let ok = true; for (let m = n; m < n + 15; m++) if (up ? Sn(s, m)[i][0] <= K : Sn(s, m)[i][0] >= K) ok = false; if (!ok) continue;
+        const j = rnd(0, 2);
+        return item([tIntro(s) + `<p>The state matrix S<sub>0</sub> shows the number of ${s.c.what} ${(s.c.at === "using" ? "using each " : "at each ") + s.c.place} ${inP(s.c, 0)}. S<sub>n+1</sub> = TS<sub>n</sub>.</p>`, mxp(tMx(s), sMx(s, s.S0, "S<sub>0</sub>"))], [
+          PN(`Calculate the number of ${s.c.what} ${atS(s.c, s.st[j])} ${inP(s.c, 1)}.`, { v: Sn(s, 1)[j][0], dp: 0 }, `<p>${s.T[j].map((t, k) => `${f(t)} × ${s.S0[k][0]}`).join(" + ")} = <b>${f(Sn(s, 1)[j][0])}</b></p>`),
+          PN(`In which ${s.c.per} will the number of ${s.c.what} ${atS(s.c, s.st[i])} first be ${up ? "more" : "less"} than ${K}?`, { v: n, dp: 0 }, `<p>${[n - 1, n].map((m) => `${s.c.per} ${m}: ${f(r(Sn(s, m)[i][0], 1))}`).join("<br>")}</p><p>${s.c.per[0].toUpperCase() + s.c.per.slice(1)} <b>${n}</b></p>`),
+          PN(`In the long term, how many ${s.c.what} will be ${atS(s.c, s.st[i])}? Round your answer to the nearest whole number.`, { v: Math.round(e), dp: 0 }, `<p>T<sup>n</sup>S<sub>0</sub> for a large n (for example n = 50):</p>${mxp(sMx(s, M.map(Sn(s, 50), (x) => r(x, 1)), "S<sub>50</sub>"))}<p>${s.st[i]}: about <b>${Math.round(e)}</b></p>`),
+          PT(`Explain what happens to the number of ${s.c.what} at each ${s.c.where.replace(/s$/, "").replace(/ie$/, "y")} in the long term.`, `<p>The numbers settle to a steady state: about ${s.st.map((x, k) => `${Math.round(E[k][0])} at ${x}`).join(", ")}. After that, the numbers stay the same from one ${s.c.per} to the next, even though individual ${s.c.what} keep moving.</p>`, { guide: "1 mark: the numbers approach fixed (steady-state) values." }),
+        ], "", 3, 4);
+      }
+    },
+  ];
+
+  /* ---------- 7I Applications: Leslie matrices and S(n+1) = TS(n) + B ---------- */
+  const LCTX = [["possums", "year"], ["kangaroos", "year"], ["rabbits", "six months"], ["native fish", "year"], ["wombats", "two years"]];
+  const LUNIT = { year: { len: "one year", n: (k) => (k === 1 ? "one year" : `${k} years`), age: (i) => `${i}–${i + 1} years` }, "six months": { len: "six months", n: (k) => `${6 * k} months`, age: (i) => `${6 * i}–${6 * i + 6} months` }, "two years": { len: "two years", n: (k) => `${2 * k} years`, age: (i) => `${2 * i}–${2 * i + 2} years` } };
+  function leslie() {
+    const [an, per] = pick(LCTX); const k = pick([3, 3, 4]);
+    const b = [0].concat(Array.from({ length: k - 1 }, () => r(rnd(2, 16) / 10, 1))); if (Math.random() < 0.5) b[0] = r(rnd(1, 4) / 10, 1);
+    const s = Array.from({ length: k - 1 }, () => r(5 * rnd(6, 18) / 100, 2));
+    const L = M.I(k).map((row) => row.map(() => 0)); L[0] = b; s.forEach((v, i) => (L[i + 1][i] = v));
+    const S0 = M.col(Array.from({ length: k }, () => 20 * rnd(3, 25)));
+    const U = LUNIT[per]; const ages = Array.from({ length: k }, (_, i) => U.age(i));
+    return { an, per, k, L, S0, ages, b, s, U };
+  }
+  const lesMx = (l, name = "L") => mx(l.L, { name });
+  const lesIntro = (l) => `<p>A population of female ${l.an} is divided into ${NUMW[l.k]} age groups, each ${l.U.len} long: ${l.ages.map((a, i) => `group ${i + 1} (${a})`).join(", ")}. The Leslie matrix L and initial state matrix S<sub>0</sub> are shown. S<sub>n+1</sub> = LS<sub>n</sub>.</p>`;
+  const MAPPLY = [
+    { id: "lread", gen() {
+      const l = leslie(); const kind = Math.random() < 0.5 ? "s" : "b";
+      if (kind === "s") { const i = rnd(0, l.k - 2); const v = r(l.s[i] * 100, 4);
+        return Q({ stem: lesIntro(l) + mxp(lesMx(l), mx(l.S0, { name: "S<sub>0</sub>" })) + `<p>The percentage of females in group ${i + 1} that survive to group ${i + 2} is</p>`,
+          ans: { v, dp: 0, suf: "%" }, dist: [r(100 - v, 4), r(l.s[(i + 1) % (l.k - 1)] * 100, 4), r(l.b[i + 1] * 100, 4), r(l.b[i] * 100, 4)],
+          sol: `<p>Survival rates sit just below the leading diagonal. Row ${i + 2}, column ${i + 1}: ${f(l.s[i])}, so <b>${f(v)}%</b>.</p>` }); }
+      const i = rnd(1, l.k - 1);
+      return Q({ stem: lesIntro(l) + mxp(lesMx(l), mx(l.S0, { name: "S<sub>0</sub>" })) + `<p>On average, the number of female offspring born to each female in group ${i + 1} in one ${l.U.len === "six months" ? "six-month period" : l.U.len === "two years" ? "two-year period" : "year"} is</p>`,
+        ans: { v: l.b[i], dp: 1 }, dist: [l.s[i - 1], l.b[(i % (l.k - 1)) + 1], l.b[0], l.s[Math.min(i, l.k - 2)], r(l.b[i] + 0.1, 1)].filter((x) => x > 0),
+        sol: `<p>Birth rates are in the first row. Row 1, column ${i + 1}: <b>${f(l.b[i])}</b></p>` });
+    } },
+    { id: "lstep", gen() {
+      const l = leslie(); const n = pick([1, 2]); const i = rnd(0, l.k - 1); const S = M.mul(M.pow(l.L, n), l.S0); const v = Math.round(S[i][0]);
+      const wrong = M.mul(M.pow(M.T(l.L), n), l.S0)[i][0];
+      return Q({ stem: lesIntro(l) + mxp(lesMx(l), mx(l.S0, { name: "S<sub>0</sub>" })) + `<p>After ${l.U.n(n)}, the number of females in group ${i + 1}${Math.abs(S[i][0] - v) > 1e-9 ? ", correct to the nearest whole number," : ""} is</p>`, round: Math.abs(S[i][0] - v) > 1e-9 ? roundTxt(0) : "",
+        ans: { v, dp: 0 }, dist: [Math.round(wrong), Math.round(M.mul(M.pow(l.L, n === 1 ? 2 : 1), l.S0)[i][0]), l.S0[i][0], Math.round(S[(i + 1) % l.k][0])],
+        sol: `<p>S<sub>${n}</sub> = L${n > 1 ? "<sup>" + n + "</sup>" : ""}S<sub>0</sub>:</p>${mxp(mx(M.map(S, (x) => r(x, 2)), { name: "S<sub>" + n + "</sub>" }))}<p>Group ${i + 1}: ${Math.abs(S[i][0] - v) > 1e-9 ? f(r(S[i][0], 2)) + " ≈ " : ""}<b>${v}</b></p>${i === 0 ? `<p class="tip">Group 1 is the newborns: ${l.b.map((b, k) => `${f(b)} × ${n === 1 ? l.S0[k][0] : "..."}`).join(" + ")}.</p>` : ""}` });
+    } },
+    { id: "ltotal", gen() {
+      const l = leslie(); const n = rnd(2, 4); const S = M.mul(M.pow(l.L, n), l.S0); const tot = S.reduce((a, x) => a + x[0], 0); const v = Math.round(tot);
+      return Q({ stem: lesIntro(l) + mxp(lesMx(l), mx(l.S0, { name: "S<sub>0</sub>" })) + `<p>After ${l.U.n(n)}, the total number of females, correct to the nearest whole number, is</p>`, round: roundTxt(0),
+        ans: { v, dp: 0 }, dist: [Math.round(M.mul(M.pow(l.L, n - 1), l.S0).reduce((a, x) => a + x[0], 0)), Math.round(M.mul(M.pow(l.L, n + 1), l.S0).reduce((a, x) => a + x[0], 0)), Math.round(S[0][0]), Math.round(M.mul(M.pow(M.T(l.L), n), l.S0).reduce((a, x) => a + x[0], 0))],
+        sol: `<p>S<sub>${n}</sub> = L<sup>${n}</sup>S<sub>0</sub>:</p>${mxp(mx(M.map(S, (x) => r(x, 2)), { name: "S<sub>" + n + "</sub>" }))}<p>Total = ${S.map((x) => f(r(x[0], 2))).join(" + ")} = ${f(r(tot, 2))} ≈ <b>${v}</b></p>` });
+    } },
+    { id: "lform", mcOnly: true, gen() {
+      const l = leslie(); const g = mx(l.L);
+      const tr = M.T(l.L); const wrongRow = l.L.map((row) => row.slice()); wrongRow[0] = [0].concat(l.s).slice(0, l.k); for (let i = 1; i < l.k; i++) wrongRow[i] = row0(i);
+      function row0(i) { const z = Array(l.k).fill(0); z[i - 1] = l.b[i]; return z; }
+      const diag = M.I(l.k).map((row) => row.map(() => 0)); diag[0] = l.b.slice(); l.s.forEach((v, i) => (diag[i + 1][i + 1] = v));
+      const opts = [g, mx(tr), mx(wrongRow), mx(diag)]; if (new Set(opts).size < 4) return MAPPLY[3].gen();
+      return Q({ stem: `<p>A population of female ${l.an} is divided into ${NUMW[l.k]} age groups, each ${l.U.len} long.</p><p>The average number of female offspring per female in each group is ${l.b.map((b, i) => `group ${i + 1}: ${f(b)}`).join(", ")}.</p><p>The proportion of females that survive to the next group is ${l.s.map((s, i) => `group ${i + 1}: ${f(s)}`).join(", ")}.</p><p>The Leslie matrix for this population is</p>`, mcOnly: true,
+        textOpts: opts, ans: { text: g },
+        sol: `<p>The birth rates go across the first row. The survival rates go just below the leading diagonal (row i + 1, column i).</p>${mxp(mx(l.L, { name: "L" }))}` });
+    } },
+    { id: "tsb", gen() {
+      const s = tset(); const add = 10 * rnd(2, 8); const j = rnd(0, s.k - 1); const Bv = Array(s.k).fill(0); Bv[j] = Math.random() < 0.75 ? add : -add; const B = M.col(Bv);
+      const n = pick([1, 2]); let S = s.S0; for (let t = 0; t < n; t++) S = M.add(M.mul(s.T, S), B); const i = rnd(0, s.k - 1); const v = S[i][0];
+      let Sw = s.S0; for (let t = 0; t < n; t++) Sw = M.mul(s.T, M.add(Sw, B));
+      return Q({ stem: tIntro(s).replace("</p>", ` Each ${s.c.per}, ${add} ${s.c.what} ${Bv[j] > 0 ? "join" : "leave"} ${s.st[j]}${Bv[j] > 0 ? "" : " permanently"}, so S<sub>n+1</sub> = TS<sub>n</sub> + B.</p>`) + mxp(tMx(s), sMx(s, s.S0, "S<sub>0</sub>"), sMx(s, B, "B")) + `<p>The number of ${s.c.what} ${atS(s.c, s.st[i])} ${inP(s.c, n)}${Math.abs(v - Math.round(v)) > 1e-9 ? ", correct to the nearest whole number," : ""} is</p>`, round: Math.abs(v - Math.round(v)) > 1e-9 ? roundTxt(0) : "",
+        ans: { v: Math.round(v), dp: 0 }, dist: [Math.round(Sn(s, n)[i][0]), Math.round(Sw[i][0]), Math.round(Sn(s, n)[i][0] + n * Bv[i]), s.S0[i][0] + Bv[i]],
+        sol: `<p>Apply S<sub>n+1</sub> = TS<sub>n</sub> + B one step at a time.</p>${(() => { let h = "", X = s.S0; for (let t = 1; t <= n; t++) { X = M.add(M.mul(s.T, X), B); h += mxp(sMx(s, M.map(X, (x) => r(x, 2)), `S<sub>${t}</sub>`)); } return h; })()}<p>${s.st[i]}: <b>${f(Math.round(v))}</b></p><p class="tip">Multiply by T first, then add B. T(S<sub>n</sub> + B) is a different model.</p>` });
+    } },
+    { id: "tsbmean", mcOnly: true, gen() {
+      const s = tset(3); const add = 10 * rnd(2, 9); const j = rnd(0, 2); const sign = Math.random() < 0.6 ? 1 : -1; const Bv = [0, 0, 0]; Bv[j] = sign * add;
+      const good = `${add} ${s.c.what} ${sign > 0 ? "join" : "leave"} ${s.st[j]} each ${s.c.per}`;
+      const opts = [good, `${add} ${s.c.what} ${sign > 0 ? "leave" : "join"} ${s.st[j]} each ${s.c.per}`, `${add}% of ${s.c.what} move to ${s.st[j]} each ${s.c.per}`, `${add} ${s.c.what} ${sign > 0 ? "join" : "leave"} ${s.st[(j + 1) % 3]} each ${s.c.per}`, `the number ${atS(s.c, s.st[j])} stays at ${add}`];
+      return Q({ stem: tIntro(s).replace("</p>", ` The numbers ${inP(s.c, "n + 1")} are given by S<sub>n+1</sub> = TS<sub>n</sub> + B, where</p>`) + mxp(sMx(s, M.col(Bv), "B")) + `<p>Matrix B shows that</p>`, mcOnly: true,
+        textOpts: opts, ans: { text: good },
+        sol: `<p>B is added after the transitions each ${s.c.per}. A ${sign > 0 ? "positive" : "negative"} element ${sign > 0 ? "adds" : "removes"} that many ${s.c.what} at that state.</p><p><b>${good}</b></p>` });
+    } },
+  ];
+  const E2_MAPPLY = [
+    function les() {
+      const l = leslie(); const i = rnd(0, l.k - 2); const S1 = M.mul(l.L, l.S0), S2 = M.mul(l.L, S1); const g = rnd(0, l.k - 1); const t2 = S2.reduce((a, x) => a + x[0], 0);
+      return item([lesIntro(l), mxp(lesMx(l), mx(l.S0, { name: "S<sub>0</sub>" }))], [
+        PT(`Interpret the element ${f(l.s[i])} in row ${i + 2}, column ${i + 1} of L in context.`, `<p>${pc(l.s[i])}% of the females in group ${i + 1} (aged ${l.ages[i]}) survive to group ${i + 2} (aged ${l.ages[i + 1]}).</p>`, { guide: "1 mark: survival percentage between the correct age groups." }),
+        PN(`Calculate the number of females in group 1 after ${l.U.n(1)}.${Math.abs(S1[0][0] - Math.round(S1[0][0])) > 1e-9 ? " Round your answer to the nearest whole number." : ""}`, { v: Math.round(S1[0][0]), dp: 0 }, `<p>Row 1 of L times S<sub>0</sub>: ${l.b.map((b, k) => `${f(b)} × ${l.S0[k][0]}`).join(" + ")} = ${f(r(S1[0][0], 2))}${Math.abs(S1[0][0] - Math.round(S1[0][0])) > 1e-9 ? " ≈ " : " = "}<b>${Math.round(S1[0][0])}</b></p>`),
+        PN(`Calculate the number of females in group ${g + 1} after ${l.U.n(2)}. Round your answer to the nearest whole number.`, { v: Math.round(S2[g][0]), dp: 0 }, `${mxp(mx(M.map(S2, (x) => r(x, 2)), { name: "S<sub>2</sub>" }))}<p>Group ${g + 1}: <b>${Math.round(S2[g][0])}</b></p>`),
+        PN(`Calculate the total number of females after ${l.U.n(2)}. Round your answer to the nearest whole number.`, { v: Math.round(t2), dp: 0 }, `<p>Total = ${S2.map((x) => f(r(x[0], 2))).join(" + ")} = ${f(r(t2, 2))} ≈ <b>${Math.round(t2)}</b></p>`),
+      ], "", 0, 3);
+    },
+    function plusB() {
+      const s = tset(3); const add = 10 * rnd(2, 8); const j = rnd(0, 2); const Bv = [0, 0, 0]; Bv[j] = add; const B = M.col(Bv);
+      const S1 = M.add(M.mul(s.T, s.S0), B), S2 = M.add(M.mul(s.T, S1), B); const a = rnd(0, 2), b = rnd(0, 2);
+      return item([tIntro(s).replace("</p>", ` Each ${s.c.per}, ${add} new ${s.c.what} start ${atS(s.c, s.st[j])}, so S<sub>n+1</sub> = TS<sub>n</sub> + B.</p>`), mxp(tMx(s), sMx(s, s.S0, "S<sub>0</sub>"), sMx(s, B, "B"))], [
+        PN(`Calculate the number of ${s.c.what} ${atS(s.c, s.st[a])} ${inP(s.c, 1)}.`, { v: Math.round(S1[a][0]), dp: 0 }, `<p>${s.T[a].map((t, k) => `${f(t)} × ${s.S0[k][0]}`).join(" + ")} + ${Bv[a]} = <b>${f(Math.round(S1[a][0]))}</b></p>`),
+        PN(`Calculate the number of ${s.c.what} ${atS(s.c, s.st[b])} ${inP(s.c, 2)}.${Math.abs(S2[b][0] - Math.round(S2[b][0])) > 1e-9 ? " Round your answer to the nearest whole number." : ""}`, { v: Math.round(S2[b][0]), dp: 0 }, `${mxp(sMx(s, S1, "S<sub>1</sub>"), sMx(s, M.map(S2, (x) => r(x, 2)), "S<sub>2</sub>"))}<p>${s.st[b]}: <b>${Math.round(S2[b][0])}</b></p>`),
+        PN(`Calculate the total number of ${s.c.what} ${inP(s.c, 2)}.`, { v: Math.round(S2.reduce((x, y) => x + y[0], 0)), dp: 0 }, `<p>The transitions keep the total the same, and B adds ${add} each ${s.c.per}: ${s.tot} + 2 × ${add} = <b>${s.tot + 2 * add}</b></p>`),
+      ]);
+    },
+  ];
+
+  /* ---------- extra types modelled on the 2023 to 2026 papers ---------- */
+  MINTRO.push(
+    { id: "negcount", gen() {
+      const R = pick([{ t: "i<sup>2</sup> − j", fn: (i, j) => i * i - j }, { t: "i − 2j", fn: (i, j) => i - 2 * j }, { t: "2i − 3j", fn: (i, j) => 2 * i - 3 * j }, { t: "j − i<sup>2</sup> + 1", fn: (i, j) => j - i * i + 1 }, { t: "3i − 2j − 1", fn: (i, j) => 3 * i - 2 * j - 1 }]);
+      const m = rnd(3, 4), n = rnd(3, 4); const A = fromRule(m, n, R.fn); const neg0 = A.flat().filter((v) => v < 0).length, zero = A.flat().filter((v) => v === 0).length;
+      if (!neg0 || neg0 === m * n) return MINTRO.find((g) => g.id === "negcount").gen();
+      return Q({ stem: `<p>The elements of the ${m} × ${n} matrix A are determined by the rule</p><p class="eq">a<sub>ij</sub> = ${R.t}</p><p>where i is the row number and j is the column number.</p><p>The number of elements of A that are negative is</p>`,
+        ans: { v: neg0, dp: 0 }, dist: [neg0 + zero, m * n - neg0, m * n - neg0 - zero, neg0 + 1, neg0 - 1].filter((x) => x > 0),
+        sol: `<p>Work out every element:</p>${mxp(mx(A, { name: "A" }))}<p>Negative elements: <b>${neg0}</b>${zero ? ` (zero is neither positive nor negative, so the ${zero} zero${zero === 1 ? "" : "s"} do${zero === 1 ? "es" : ""} not count)` : ""}.</p>` });
+    } },
+    { id: "symfill", gen() {
+      const n = pick([3, 4]); const A = rndM(n, n, 0, 12); for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) A[i][j] = A[j][i];
+      const i = rnd(1, n - 1), j = rnd(0, i - 1); const v = A[i][j]; const show = A.map((row, a) => row.map((x, b) => (a === i && b === j ? "<i>x</i>" : x)));
+      return Q({ stem: `<p>Matrix A, shown below, is a symmetric matrix.</p>${mxp(mx(show, { name: "A" }))}<p>The value of <i>x</i> is</p>`,
+        ans: { v, dp: 0 }, dist: [A[i][i], A[j][j], A[i][(j + 1) % n] === v ? v + 2 : A[i][(j + 1) % n], A[(i + 1) % n][j]],
+        sol: `<p>A symmetric matrix is a mirror image across the leading diagonal, so a<sub>${i + 1}${j + 1}</sub> = a<sub>${j + 1}${i + 1}</sub>.</p><p><i>x</i> = a<sub>${j + 1}${i + 1}</sub> = <b>${v}</b></p>` });
+    } },
+  );
+  MOPS.push(
+    { id: "scalar", mcOnly: true, gen() {
+      const kind = pick(["down", "up", "avg"]); const c = pick(SHOP);
+      if (kind === "avg") { const g = pick([12, 16, 20, 25]);
+        const good = `<span class="fr"><span>1</span><span>${g}</span></span>`;
+        return Q({ stem: `<p>Matrix T shows the total number of points scored by each player over a season of ${g} games. Matrix V = kT shows the average number of points per game for each player.</p><p>The value of k is</p>`, mcOnly: true,
+          textOpts: [good, f(g), f(r(g / 100, 4)), `<span class="fr"><span>1</span><span>${g - 1}</span></span>`], ans: { text: good },
+          sol: `<p>Average per game = total ÷ ${g}, so every element is multiplied by <b>1/${g}</b>.</p>` }); }
+      const pcv = pick([5, 8, 12, 15, 20, 25, 30]); const k = kind === "down" ? r(1 - pcv / 100, 4) : r(1 + pcv / 100, 4);
+      const good = f(k);
+      return Q({ stem: `<p>Matrix C shows the prices, in dollars, of items at a shop. The prices are all to be ${kind === "down" ? "reduced" : "increased"} by ${pcv}%. The new prices are given by the matrix kC.</p><p>The value of k is</p>`, mcOnly: true,
+        textOpts: [good, f(r(pcv / 100, 4)), f(kind === "down" ? r(1 + pcv / 100, 4) : r(1 - pcv / 100, 4)), f(kind === "down" ? 100 - pcv : 100 + pcv)], ans: { text: good },
+        sol: `<p>${kind === "down" ? "Reducing" : "Increasing"} by ${pcv}% leaves ${kind === "down" ? 100 - pcv : 100 + pcv}% of each price, so k = <b>${good}</b>.</p><p class="tip">k = ${f(r(pcv / 100, 4))} would give only the ${kind === "down" ? "discount" : "increase"}, not the new price.</p>` });
+    } },
+  );
+  // orders of expressions that use transposes, sums and products
+  function ordOf(e, D) {
+    const t = (o) => [o[1], o[0]];
+    const term = (x) => (x.endsWith("T") ? t(D[x[0]]) : D[x[0]]);
+    if (e.op === "+") { const a = ordOf(e.a, D), b = ordOf(e.b, D); return a && b && a[0] === b[0] && a[1] === b[1] ? a : null; }
+    if (e.op === "*") { const a = ordOf(e.a, D), b = ordOf(e.b, D); return a && b && a[1] === b[0] ? [a[0], b[1]] : null; }
+    return term(e);
+  }
+  const eTxt = (e) => (typeof e === "string" ? e[0] + (e.endsWith("T") ? "<sup>T</sup>" : "") : e.op === "*" && e.a === e.b && typeof e.a === "string" && !e.a.endsWith("T") ? e.a + "<sup>2</sup>" : e.op === "+" ? `${eTxt(e.a)} + ${eTxt(e.b)}` : `${e.a.op === "+" ? "(" + eTxt(e.a) + ")" : eTxt(e.a)}${e.b.op === "+" ? "(" + eTxt(e.b) + ")" : eTxt(e.b)}`);
+  MMULT.push(
+    { id: "condition", mcOnly: true, gen() {
+      const good = "p = s";
+      return Q({ stem: `<p>Matrix A has order m × p and matrix B has order s × t.</p><p>For the matrix product AB to be defined, it must be true that</p>`, mcOnly: true,
+        textOpts: [good, "m = t", "m = s", "p = t"], ans: { text: good },
+        sol: `<p>(m × <u>p</u>)(<u>s</u> × t): the number of columns of A must equal the number of rows of B, so <b>p = s</b>. The product AB then has order m × t.</p>` });
+    } },
+    { id: "ordsum", mcOnly: true, gen() {
+      let a, b, c; do { a = rnd(1, 4); b = rnd(1, 4); c = rnd(1, 4); } while (new Set([a, b, c]).size < 3);
+      const good = `${a} × ${c}`;
+      return Q({ stem: `<p>Matrix J has order ${a} × ${b} and matrix K has order ${b} × ${c}. Matrix L is added to the matrix product JK.</p><p>The order of matrix L must be</p>`, mcOnly: true,
+        textOpts: [good, `${c} × ${a}`, `${b} × ${b}`, `${a} × ${b}`, `${b} × ${c}`], ans: { text: good },
+        sol: `<p>JK has order ${a} × ${c}. Matrices can only be added when they have the same order, so L must be <b>${good}</b>.</p>` });
+    } },
+    { id: "tdefined", mcOnly: true, gen() {
+      for (let g = 0; g < 200; g++) {
+        const D = { A: [rnd(1, 3), rnd(2, 3)], B: [rnd(1, 3), rnd(1, 3)], C: [rnd(1, 3), rnd(1, 3)] };
+        const X = () => pick(["A", "B", "C"]) + (Math.random() < 0.45 ? "T" : "");
+        const mk = () => { const k = rnd(0, 3); const a = X(), b = X(), c = X(); if (k === 0) return { op: "*", a, b }; if (k === 1) return { op: "+", a: { op: "*", a, b }, b: c }; if (k === 2) return { op: "*", a: { op: "+", a, b }, b: c }; return { op: "+", a, b }; };
+        const cand = Array.from({ length: 12 }, mk).filter((e) => !(typeof e.a === "string" && typeof e.b === "string" && e.a === e.b));
+        const ok = cand.filter((e) => ordOf(e, D)), bad = cand.filter((e) => !ordOf(e, D));
+        const okT = [...new Set(ok.map(eTxt))], badT = [...new Set(bad.map(eTxt))].filter((x) => !okT.includes(x));
+        if (!okT.length || badT.length < 3) continue;
+        const good = okT[0]; const e = ok.find((x) => eTxt(x) === good); const o = ordOf(e, D);
+        return Q({ stem: `<p>Matrix A has order ${D.A[0]} × ${D.A[1]}, matrix B has order ${D.B[0]} × ${D.B[1]} and matrix C has order ${D.C[0]} × ${D.C[1]}.</p><p>Which one of the following matrix expressions is defined?</p>`, mcOnly: true,
+          textOpts: [good, ...badT.slice(0, 3)], ans: { text: good },
+          sol: `<p>A transpose swaps the order (a ${D.A[0]} × ${D.A[1]} matrix A gives a ${D.A[1]} × ${D.A[0]} matrix A<sup>T</sup>). Products need inner numbers to match; sums need identical orders.</p><p><b>${good}</b> is defined, with order ${o[0]} × ${o[1]}. Each of the others fails at one step.</p>` });
+      }
+      return MMULT[0].gen();
+    } },
+  );
+  const INV_STMT = [
+    ["A matrix with a determinant of zero does not have an inverse.", true], ["The identity matrix has an inverse.", true], ["If A has an inverse, then A × A<sup>" + MINUS + "1</sup> is the identity matrix.", true],
+    ["The inverse of a permutation matrix is equal to its transpose.", true], ["Only square matrices can have an inverse.", true],
+    ["Every square matrix has an inverse.", false], ["A 2 × 3 matrix can have an inverse.", false], ["The inverse of a matrix is found by taking the reciprocal of each element.", false],
+    ["If det A = 1, then A must be the identity matrix.", false], ["The inverse of any matrix is equal to its transpose.", false],
+  ];
+  MINV.push(
+    { id: "statements", mcOnly: true, gen() {
+      let ss; do { ss = shuffle(INV_STMT).slice(0, 4); } while (ss.filter((x) => x[1]).length === 0 || ss.filter((x) => x[1]).length === 4);
+      const v = ss.filter((x) => x[1]).length;
+      return Q({ stem: `<p>Consider the following four statements.</p><ul>${ss.map((x) => `<li>${x[0]}</li>`).join("")}</ul><p>How many of these statements are true?</p>`, mcOnly: true,
+        ans: { v, dp: 0 }, dist: [0, 1, 2, 3, 4].filter((x) => x !== v),
+        sol: `<ul>${ss.map((x) => `<li>${x[0]} <b>${x[1] ? "True" : "False"}</b></li>`).join("")}</ul><p>Number of true statements: <b>${v}</b></p>` });
+    } },
+    { id: "inv3", mcOnly: true, gen() {
+      for (;;) {
+        let E = M.I(3); for (let k = 0; k < 3; k++) { const a = rnd(0, 2), b = (a + rnd(1, 2)) % 3, c = pick([-2, -1, 1, 2]); const Ek = M.I(3); Ek[a][b] = c; E = M.mul(Ek, E); }
+        if (E.flat().filter((v) => v === 0).length > 4 || E.flat().some((v) => Math.abs(v) > 9)) continue;
+        const F = M.inv(E); if (!F.flat().every((v) => Number.isInteger(v))) continue;
+        const opts = [F, M.T(E), M.scal(-1, F), M.T(F)].map((X) => mx(X)); if (new Set(opts).size < 4) continue;
+        return Q({ stem: `<p>Matrices E and F are such that EF = I, where I is the 3 × 3 identity matrix.</p>${mxp(mx(E, { name: "E" }))}<p>Matrix F is</p>`, mcOnly: true, textOpts: opts, ans: { text: opts[0] },
+          sol: `<p>EF = I means F = E<sup>${MINUS}1</sup>. Use CAS to find the inverse of E:</p>${mxp(mx(F, { name: "F" }))}<p class="tip">Check with CAS that E × F gives the identity matrix.</p>` });
+      }
+    } },
+  );
+  const applyRow = (P, g) => g.map((_, j) => g[P.findIndex((row) => row[j] === 1)]);    // (gP)_j
+  const TEAMS = ["Rovers", "Sharks", "Tigers", "Eagles", "Comets"];
+  MBIN.push(
+    { id: "fixed", gen() {
+      const w = pick(WORDS5.concat(["PLANET", "GARDEN", "SILVER", "MAGNET", "FROZEN"])); const n = w.length; const p = randPerm(n); const P = permMat(p);
+      const fx = p.filter((v, i) => v === i).length; if (fx === 0 && Math.random() < 0.5) return MBIN.find((g) => g.id === "fixed").gen();
+      return Q({ stem: `<p>The permutation matrix P is used to rearrange the letters in the column matrix W.</p>${mxp(mx(P, { name: "P" }), mx(M.col(w.split("")), { name: "W" }))}<p>When the product PW is calculated, the number of letters that stay in the same position is</p>`,
+        ans: { v: fx, dp: 0 }, dist: [n - fx, fx + 1, fx + 2, n].filter((x) => x >= 0),
+        sol: `<p>A letter stays in place when there is a 1 on the leading diagonal of P in its row.</p><p>Leading diagonal: ${P.map((row, i) => row[i]).join(", ")}, so <b>${fx}</b> letter${fx === 1 ? "" : "s"} stay${fx === 1 ? "s" : ""} in place.</p>${mxp(mx(M.col(applyP(P, w.split(""))), { name: "PW" }))}` });
+    } },
+    { id: "rotate", mcOnly: true, gen() {
+      const n = 4; const tm = shuffle(TEAMS).slice(0, n); let p; do { p = randPerm(n); } while (permOrder(p) < 3); const P = permMat(p); const wk = rnd(3, 5);
+      let G = tm.slice(); for (let k = 1; k < wk; k++) G = applyRow(P, G);
+      const good = G[0]; const G2 = (() => { let H = tm.slice(); for (let k = 1; k < wk - 1; k++) H = applyRow(P, H); return H[0]; })(); const Gt = (() => { let H = tm.slice(); for (let k = 1; k < wk; k++) H = applyP(P, H); return H[0]; })();
+      const opts = [good, ...[...new Set([G2, Gt, ...tm])].filter((x) => x !== good)];
+      return Q({ stem: `<p>Four teams play in a competition. Each week, the team in position 1 has a bye. The order of the teams in week n is given by the row matrix G<sub>n</sub>, where G<sub>n+1</sub> = G<sub>n</sub>P.</p>${mxp(mx([tm], { name: "G<sub>1</sub>" }), mx(P, { name: "P" }))}<p>The team that has a bye in week ${wk} is</p>`, mcOnly: true,
+        textOpts: opts, ans: { text: good },
+        sol: `<p>G<sub>${wk}</sub> = G<sub>1</sub>P<sup>${wk - 1}</sup>. Working one week at a time:</p><p>${(() => { let H = tm.slice(), h = `Week 1: ${H.join(", ")}`; for (let k = 2; k <= wk; k++) { H = applyRow(P, H); h += `<br>Week ${k}: ${H.join(", ")}`; } return h; })()}</p><p>Week ${wk}: <b>${good}</b> has the bye.</p><p class="tip">A row matrix is multiplied on the left of P: column j of G<sub>n</sub>P takes the team in the row where column j of P has its 1.</p>` });
+    } },
+  );
+  const ACTS = ["art", "cooking", "dance", "music", "sport", "drama"];
+  E2_MBIN.push(function rotation() {
+    const n = 5; let p; do { p = randPerm(n); } while (permOrder(p) < 2 || permOrder(p) > 6); const P = permMat(p); const X = shuffle(ACTS).slice(0, n); const fx = p.filter((v, i) => v === i).length;
+    const X3 = applyP(P, applyP(P, X)); const ord = permOrder(p); const days = ord * rnd(4, 8);
+    const cand = [applyP(P, X), applyP(M.T(P), applyP(M.T(P), X)), X.slice().reverse(), X, applyP(P, applyP(P, applyP(P, X))), shuffle(X), shuffle(X)].map((x) => x.join(", "));
+    const opts = shuffle([X3.join(", "), ...[...new Set(cand)].filter((x) => x !== X3.join(", ")).slice(0, 3)]);
+    return item([`<p>Each day, five groups at a holiday program do the activities in the column matrix X<sub>n</sub>. Row 1 is group 1's activity, row 2 is group 2's, and so on. X<sub>n+1</sub> = PX<sub>n</sub>, where X<sub>1</sub> is the order on day 1.</p>`, mxp(mx(P, { name: "P" }), mx(M.col(X), { name: "X<sub>1</sub>" }))], [
+      PN(`How many groups do the same activity every day?`, { v: fx, dp: 0 }, `<p>Count the 1s on the leading diagonal of P: <b>${fx}</b></p>`),
+      PS(`What is the order of activities on day 3 (groups 1 to 5)?`, opts, opts.indexOf(X3.join(", ")), `<p>X<sub>3</sub> = P<sup>2</sup>X<sub>1</sub>:</p>${mxp(mx(M.col(X3), { name: "X<sub>3</sub>" }))}`),
+      PN(`P<sup>${ord}</sup> is the identity matrix. Over ${days} days, how many times will the day 1 order of activities occur?`, { v: days / ord, dp: 0 }, `<p>P<sup>${ord}</sup> = I, so the order repeats every ${ord} days: days 1, ${1 + ord}, ${1 + 2 * ord}, ...</p><p>${days} ÷ ${ord} = <b>${days / ord}</b></p>`),
+      PT(`Explain what P<sup>${ord}</sup> = I tells you about the activities.`, `<p>After ${ord} days every group is back to its day 1 activity, so the pattern of activities repeats every ${ord} days.</p>`, { guide: "1 mark: the order returns to the original after " + ord + " days (a repeating cycle)." }),
+    ], "", 1, 4);
+  });
+  MCOMM.push(
+    { id: "path", mcOnly: true, gen() {
+      for (let g = 0; g < 100; g++) {
+        const n = 5; const C = commMat(n); const L = letters(n); const valid = (seq) => seq.every((x, k) => k === 0 || C[seq[k - 1]][x] === 1) && new Set(seq).size === seq.length;
+        if (C[0][4]) continue;
+        const paths = []; const dfs = (seq) => { const u = seq[seq.length - 1]; if (u === 4) { paths.push(seq); return; } if (seq.length > 4) return; for (let v = 0; v < n; v++) if (C[u][v] && !seq.includes(v)) dfs(seq.concat(v)); };
+        dfs([0]); if (!paths.length) continue;
+        const good = pick(paths); const txt = (q) => q.map((k) => L[k]).join(" → ");
+        const bad = []; for (let t = 0; t < 60 && bad.length < 3; t++) { const mid = shuffle([1, 2, 3]).slice(0, rnd(1, 3)); const q = [0, ...mid, 4]; if (!valid(q) && !bad.includes(txt(q))) bad.push(txt(q)); }
+        if (bad.length < 3) continue;
+        return Q({ stem: commIntro(n) + `${mxp(mx(C, { name: "C", cols: L, rows: L, top: "receiver", side: "sender" }))}<p>A message is to be sent from A to E. Which sequence of direct links could be used?</p>`, mcOnly: true,
+          textOpts: [txt(good), ...bad], ans: { text: txt(good) },
+          sol: `<p>Each step X → Y needs a 1 in row X, column Y.</p><p>${good.slice(1).map((k, i) => `${L[good[i]]} → ${L[k]}: row ${L[good[i]]}, column ${L[k]} is 1`).join("<br>")}</p><p><b>${txt(good)}</b> works. Each of the others uses a link that is 0 in C.</p>` });
+      }
+      return MCOMM[0].gen();
+    } },
+  );
+  TMAT.push(
+    { id: "stay", gen() {
+      const s = tset(); const i = rnd(0, s.k - 1); const k = rnd(2, 3); const t = s.T[i][i]; const v = r(Math.pow(t, k) * 100, 2); const dp = dpOf(v) > 1 ? 1 : dpOf(v);
+      const vv = r(Math.pow(t, k) * 100, dp);
+      return Q({ stem: tIntro(s) + mxp(tMx(s)) + `<p>The percentage of ${s.c.what} ${atS(s.c, s.st[i])} ${thisOf[s.c.per]} who will stay ${atS(s.c, s.st[i])} for each of the next ${k} ${s.c.per}s is${dp < dpOf(v) ? " closest to" : ""}</p>`,
+        ans: { v: vv, dp, suf: "%" }, round: dp < dpOf(v) ? roundTxt(dp) : "", dist: [r(M.pow(s.T, k)[i][i] * 100, dp), r(t * 100, dp), r(Math.pow(t, k - 1) * 100, dp), r(Math.pow(t, k + 1) * 100, dp), r((1 - t) * 100, dp)],
+        sol: `<p>Staying ${atS(s.c, s.st[i])} every ${s.c.per} means taking the ${f(t)} path ${k} times in a row:</p><p>${Array(k).fill(f(t)).join(" × ")} = ${f(r(Math.pow(t, k), 6))}, so <b>${f(vv)}%</b></p><p class="tip">The element of T<sup>${k}</sup> is not the answer: it also counts ${s.c.what} who leave and come back.</p>` });
+    } },
+    { id: "cond", gen() {
+      const s = tset(); const i = rnd(0, s.k - 1); const S1 = Sn(s, 1), S2 = Sn(s, 2); const v = r(s.T[i][i] * S1[i][0] / S2[i][0] * 100, 0);
+      return Q({ stem: tIntro(s) + `<p>The state matrix S<sub>0</sub> shows the number of ${s.c.what} ${(s.c.at === "using" ? "using each " : "at each ") + s.c.place} ${inP(s.c, 0)}. S<sub>n+1</sub> = TS<sub>n</sub>.</p>` + mxp(tMx(s), sMx(s, s.S0, "S<sub>0</sub>")) + `<p>Of the ${s.c.what} ${atS(s.c, s.st[i])} ${inP(s.c, 2)}, the percentage who were also ${atS(s.c, s.st[i])} ${inP(s.c, 1)}, correct to the nearest whole number, is</p>`, round: roundTxt(0),
+        ans: { v, dp: 0, suf: "%" }, dist: [r(s.T[i][i] * 100, 0), r(S1[i][0] / S2[i][0] * 100, 0), r(s.T[i][i] * s.S0[i][0] / S1[i][0] * 100, 0), r(M.pow(s.T, 2)[i][i] * 100, 0)],
+        sol: `<p>${s.c.per[0].toUpperCase() + s.c.per.slice(1)} 1 ${atS(s.c, s.st[i])}: ${f(S1[i][0])}. Of these, ${f(s.T[i][i])} × ${f(S1[i][0])} = ${f(r(s.T[i][i] * S1[i][0], 2))} stay for ${s.c.per} 2.</p><p>${s.c.per[0].toUpperCase() + s.c.per.slice(1)} 2 ${atS(s.c, s.st[i])}: ${f(r(S2[i][0], 2))}.</p><p>${f(r(s.T[i][i] * S1[i][0], 2))} ÷ ${f(r(S2[i][0], 2))} × 100 ≈ <b>${v}%</b></p><p class="tip">The answer is not ${f(r(s.T[i][i] * 100, 0))}%. That is the percentage of ${s.st[i]}'s ${s.c.per} 1 ${s.c.what} who stay, not the share of ${s.c.per} 2's ${s.c.what}.</p>` });
+    } },
+  );
+  MEQUIL.push(
+    { id: "absorb", mcOnly: true, gen() {
+      const c = pick(TCTX.filter((x) => x.what !== "hire cars" && !x.short.includes("L"))); const a = 5 * rnd(10, 16), b = 5 * rnd(2, 6), lv = 5 * rnd(1, 4), lv2 = 5 * rnd(1, 4);
+      const T = [[a / 100, b / 100, 0], [1 - a / 100 - lv / 100, 1 - b / 100 - lv2 / 100, 0], [lv / 100, lv2 / 100, 1]].map((row) => row.map(cl));
+      if (T.flat().some((v) => v < 0)) return MEQUIL.find((g) => g.id === "absorb").gen();
+      const s = { c, k: 3, T, sh: [c.short[0], c.short[1], "L"], st: [c.states[0], c.states[1], "Left"] };
+      const good = `all of the ${c.what} will eventually be in Left (L)`;
+      return Q({ stem: `<p>Each ${c.per}, ${c.what} are at ${c.states[0]} (${c.short[0]}) or ${c.states[1]} (${c.short[1]}), or have left altogether (L). The transition matrix T shows how they change from ${thisOf[c.per]} to ${nextOf[c.per]}.</p>${mxp(tMx(s))}<p>Which statement about the long term is true?</p>`, mcOnly: true,
+        textOpts: [good, `the numbers at ${c.states[0]} and ${c.states[1]} will settle to fixed, non-zero values`, `the number at ${c.states[0]} will keep increasing`, `about ${a}% of the ${c.what} will be at ${c.states[0]}`], ans: { text: good },
+        sol: `<p>Column L is 0, 0, 1: once ${c.what} are in L they stay there (L is an absorbing state). Every ${c.per} some ${c.what} move from ${c.short[0]} and ${c.short[1]} into L, and none come back.</p><p>So in the long term, <b>${good}</b>. On CAS, T<sup>n</sup>S<sub>0</sub> for a large n shows 0, 0 and the total.</p>` });
+    } },
+  );
+  MAPPLY.push(
+    { id: "tsbback", gen() {
+      const s = tset(); const add = 10 * rnd(2, 8); const j = rnd(0, s.k - 1); const Bv = Array(s.k).fill(0); Bv[j] = add; const B = M.col(Bv);
+      const S1 = M.add(M.mul(s.T, s.S0), B); const i = rnd(0, s.k - 1); const back = M.mul(M.inv(s.T), M.sub(S1, B)); if (Math.abs(back[i][0] - s.S0[i][0]) > 1e-6) return MAPPLY.find((g) => g.id === "tsbback").gen();
+      return Q({ stem: tIntro(s).replace("</p>", ` Each ${s.c.per}, ${add} new ${s.c.what} start ${atS(s.c, s.st[j])}, so S<sub>n+1</sub> = TS<sub>n</sub> + B.</p>`) + mxp(tMx(s), sMx(s, B, "B")) + `<p>${inP(s.c, 1)[0].toUpperCase() + inP(s.c, 1).slice(1)}, the state matrix is</p>${mxp(sMx(s, S1, "S<sub>1</sub>"))}<p>The number of ${s.c.what} ${atS(s.c, s.st[i])} ${inP(s.c, 0)} was</p>`,
+        ans: { v: s.S0[i][0], dp: 0 }, dist: [Math.round(M.mul(M.inv(s.T), S1)[i][0]), Math.round(M.mul(M.inv(s.T), S1)[i][0] - Bv[i]), S1[i][0] - Bv[i], Math.round(M.sub(M.mul(s.T, S1), B)[i][0])],
+        sol: `<p>Rearrange S<sub>1</sub> = TS<sub>0</sub> + B: subtract B first, then multiply by the inverse.</p><p>S<sub>0</sub> = T<sup>${MINUS}1</sup>(S<sub>1</sub> ${MINUS} B)</p>${mxp(sMx(s, M.sub(S1, B), "S<sub>1</sub> " + MINUS + " B"), sMx(s, s.S0, "S<sub>0</sub>"))}<p>${s.st[i]}: <b>${s.S0[i][0]}</b></p><p class="tip">T<sup>${MINUS}1</sup>S<sub>1</sub> ${MINUS} B is a common error: B must come off before you undo T.</p>` });
+    } },
+  );
 
 
   const SKILLS = [
@@ -2523,9 +3861,18 @@ details.grp>.grid{padding:12px}
     { id: "ann", area: "fin", grp: 7, code: "6D", name: "Amortising annuities", blurb: "Payments received, how long it lasts and interest earned", gens: ANN, e2: E2_ANN },
     { id: "perp", area: "fin", grp: 7, code: "6E", name: "Perpetuities", blurb: "Payments, amount to invest and the recurrence relation", gens: PERP, e2: E2_PERP },
     { id: "inv", area: "fin", grp: 7, code: "6F", name: "Annuity investments", blurb: "Regular additions, future value and interest earned", gens: INV, e2: E2_INV },
+    { id: "mintro", area: "mat", grp: 8, code: "7A", name: "Introduction to matrices", blurb: "Order, elements, rules for elements and types of matrices", gens: MINTRO, e2: E2_MINTRO },
+    { id: "mops", area: "mat", grp: 8, code: "7B", name: "Matrix operations", blurb: "Adding, subtracting and multiplying by a number", gens: MOPS, e2: E2_MOPS },
+    { id: "mmult", area: "mat", grp: 8, code: "7C", name: "Matrix multiplication", blurb: "When products are defined, their order, powers and summing matrices", gens: MMULT, e2: E2_MMULT },
+    { id: "minv", area: "mat", grp: 8, code: "7D", name: "Determinants and inverses", blurb: "Determinants, inverses and when an inverse exists", gens: MINV, e2: E2_MINV },
+    { id: "mbin", area: "mat", grp: 9, code: "7E", name: "Binary and permutation matrices", blurb: "Binary relationships, permutation matrices and coded messages", gens: MBIN, e2: E2_MBIN },
+    { id: "mcomm", area: "mat", grp: 9, code: "7F", name: "Communication and dominance", blurb: "One-step and two-step links, dominance scores and rankings", gens: MCOMM, e2: E2_MCOMM },
+    { id: "tmat", area: "mat", grp: 10, code: "7G", name: "Transition matrices", blurb: "Reading transition matrices and diagrams, and state matrices", gens: TMAT, e2: E2_TMAT },
+    { id: "mequil", area: "mat", grp: 10, code: "7H", name: "The equilibrium state", blurb: "Long-term numbers and percentages, and when a level is reached", gens: MEQUIL, e2: E2_MEQUIL },
+    { id: "mapply", area: "mat", grp: 10, code: "7I", name: "Leslie matrices and transitions with additions", blurb: "Leslie population models, and S(n+1) = TS(n) + B with additions or removals", gens: MAPPLY, e2: E2_MAPPLY },
   ];
-  const GROUPS = { 1: "Investigating data distributions", 2: "Investigating associations between two variables", 3: "Investigating and modelling linear associations", 4: "Investigating and modelling time series data", 5: "Recurrence relations and depreciation", 6: "Interest and interest rates", 7: "Loans, annuities and investments" };
-  const AREAS = { data: { name: "Data analysis", groups: [1, 2, 3, 4], e1: { 1: 6, 2: 2, 3: 4, 4: 4 }, e2min: 22 }, fin: { name: "Recursion and financial modelling", groups: [5, 6, 7], e1: { 5: 3, 6: 2, 7: 3 }, e2min: 11 } };
+  const GROUPS = { 1: "Investigating data distributions", 2: "Investigating associations between two variables", 3: "Investigating and modelling linear associations", 4: "Investigating and modelling time series data", 5: "Recurrence relations and depreciation", 6: "Interest and interest rates", 7: "Loans, annuities and investments", 8: "Matrices and matrix arithmetic", 9: "Binary, permutation, communication and dominance matrices", 10: "Transition matrices" };
+  const AREAS = { data: { name: "Data analysis", groups: [1, 2, 3, 4], e1: { 1: 6, 2: 2, 3: 4, 4: 4 }, e2min: 22 }, fin: { name: "Recursion and financial modelling", groups: [5, 6, 7], e1: { 5: 3, 6: 2, 7: 3 }, e2min: 11 }, mat: { name: "Matrices", groups: [8, 9, 10], e1: { 8: 3, 9: 2, 10: 3 }, e2min: 11 } };
 
   /* Exam 2 phrasing for short answer: "The X is" -> "Calculate the X." */
   function toSA(stem) {
@@ -2565,6 +3912,7 @@ details.grp>.grid{padding:12px}
       } else {
         q.answerText = optText(q.ans, q.ans.v);
         q.stem = toSA(q.stem);
+        if (q.round && !q.stem.includes(q.round)) q.stem += `<p class="round">${q.round}</p>`;   // the rounding instruction must survive in short answer
       }
       return q;
     }
@@ -2590,9 +3938,9 @@ details.grp>.grid{padding:12px}
       return ids.sort((x, y) => idx(x) - idx(y)).map((id) => build(id, "mc"));
     }
     const chosen = A.groups.map((k) => pick(byG(k))); const items = chosen.map((id) => buildE2(id)); let marks = items.reduce((a, x) => a + x.marks, 0);
-    if (area === "fin") { while (marks > 14 && items.length > 2) { const it = items.pop(); marks -= it.marks; } }
+    if (area !== "data") { while (marks > 14 && items.length > 2) { const it = items.pop(); marks -= it.marks; } }
     const extra = shuffle(SKILLS.filter((s) => s.area === area).map((s) => s.id).filter((id) => !chosen.includes(id))); let it = 0;
-    while (marks < A.e2min && it < extra.length) { const x = buildE2(extra[it++]); if (area === "fin" && marks + x.marks > 14) continue; items.push(x); marks += x.marks; }
+    while (marks < A.e2min && it < extra.length) { const x = buildE2(extra[it++]); if (area !== "data" && marks + x.marks > 14) continue; items.push(x); marks += x.marks; }
     return items.sort((x, y) => idx(x.skill) - idx(y.skill));
   }
 
@@ -2609,7 +3957,7 @@ details.grp>.grid{padding:12px}
     return { ok: false };
   }
 
-  const API = { SKILLS, GROUPS, AREAS, build, buildE2, buildExam, check, fmt, _r: r };
+  const API = { SKILLS, GROUPS, AREAS, build, buildE2, buildExam, check, fmt, draw: DRAW, _r: r, _M: M, _permOrder: permOrder };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else root.GMEP = API;
 })(typeof window !== "undefined" ? window : globalThis);
 
@@ -2623,13 +3971,16 @@ let prog = {}; try { prog = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) {} };
 const SK = G.SKILLS;
 const MIXES = [{ id: "mixed", area: "data", code: "Mixed", name: "Mixed practice: all of Data analysis", blurb: "Questions from every Data analysis skill, in random order" },
-  { id: "mixedfin", area: "fin", code: "Mixed", name: "Mixed practice: all of Recursion and financial modelling", blurb: "Questions from every finance skill, in random order" }];
+  { id: "mixedfin", area: "fin", code: "Mixed", name: "Mixed practice: all of Recursion and financial modelling", blurb: "Questions from every finance skill, in random order" },
+  { id: "mixedmat", area: "mat", code: "Mixed", name: "Mixed practice: all of Matrices", blurb: "Questions from every Matrices skill, in random order" }];
 const MIXED = MIXES[0]; const isMix = (id) => MIXES.some(m => m.id === id); const mixOf = (id) => MIXES.find(m => m.id === id);
 const EXAMS = [
   { id: "exam1", code: "Exam 1", name: "Exam 1: Data analysis section", blurb: "16 multiple-choice questions in 36 minutes, the Data analysis share of Exam 1. Answers and solutions at the end.", n: 16, mins: 36 },
   { id: "exam2", code: "Exam 2", name: "Exam 2: Data analysis section", blurb: "About 24 marks of short-answer questions in 36 minutes, the Data analysis share of Exam 2. Mark your written answers at the end.", mins: 36 },
   { id: "exam1f", code: "Exam 1", area: "fin", name: "Exam 1: Recursion and financial modelling section", blurb: "8 multiple-choice questions in 18 minutes, the finance share of Exam 1. Answers and solutions at the end.", mins: 18 },
   { id: "exam2f", code: "Exam 2", area: "fin", name: "Exam 2: Recursion and financial modelling section", blurb: "About 12 marks of short-answer questions in 18 minutes, the finance share of Exam 2. Mark your written answers at the end.", mins: 18 },
+  { id: "exam1m", code: "Exam 1", area: "mat", name: "Exam 1: Matrices section", blurb: "8 multiple-choice questions in 18 minutes, the Matrices share of Exam 1. Answers and solutions at the end.", mins: 18 },
+  { id: "exam2m", code: "Exam 2", area: "mat", name: "Exam 2: Matrices section", blurb: "About 12 marks of short-answer questions in 18 minutes, the Matrices share of Exam 2. Mark your written answers at the end.", mins: 18 },
 ];
 const MODE_NAME = { mc: "Exam 1 multiple choice", e2: "Exam 2 short answer", x: "Timed exam" };
 const LENS = { mc: [5, 10, 20], e2: [3, 5, 8] };
@@ -2657,11 +4008,11 @@ function pills(id) {
 }
 const UIKEY = "gmep_ui_v1"; let ui = {}; try { ui = JSON.parse(localStorage.getItem(UIKEY) || "{}") || {}; } catch (e) { ui = {}; }
 const saveUi = () => { try { localStorage.setItem(UIKEY, JSON.stringify(ui)); } catch (e) {} };
-const SOON = [["Matrices", "Matrix arithmetic, inverses, permutation, communication and dominance, and transition matrices"], ["Networks and decision mathematics", "Graphs, walks, spanning trees, flow, shortest path, matching and critical path analysis"]];
+const SOON = [["Networks and decision mathematics", "Graphs, walks, spanning trees, flow, shortest path, matching and critical path analysis"]];
 function renderHome() {
   const card = (s, cls = "") => `<button class="skill ${cls}" data-skill="${s.id}"><div class="row"><span class="code">${s.code}</span></div><h3>${s.name}</h3><p>${s.blurb}</p><div class="stats">${pills(s.id)}</div></button>`;
   let h = "";
-  for (const ar of ["data", "fin"]) {
+  for (const ar of ["data", "fin", "mat"]) {
     const A = G.AREAS[ar], n = SK.filter(s => s.area === ar).length;
     h += `<details class="area" data-ui="a-${ar}" ${ui["a-" + ar] ? "open" : ""}><summary>${A.name}<span class="cnt">${n} skills</span></summary><div class="area-body"><div class="grid">${card(MIXES.find(m => m.area === ar), "mixed")}</div>` +
       A.groups.map(g => { const ss = SK.filter(s => s.grp === g); return `<details class="grp" data-ui="g-${g}" ${ui["g-" + g] ? "open" : ""}><summary>${G.GROUPS[g]}<span class="cnt">${ss.length} skill${ss.length === 1 ? "" : "s"}</span></summary><div class="grid">${ss.map(s => card(s)).join("")}</div></details>`; }).join("") + `</div></details>`;
@@ -2684,7 +4035,7 @@ function scoreLine(label, b) {
 function renderScores() {
   let h = "";
   const row = (s) => { const p = prog[s.id] || {}; return `<div class="srow"><h3><span class="code">${s.code}</span>${s.name}</h3>${scoreLine("Exam 1 MC", p.mc)}${scoreLine("Exam 2", p.e2)}</div>`; };
-  for (const ar of ["data", "fin"]) { let b = `<div class="srows">${row(MIXES.find(m => m.area === ar))}</div>`;
+  for (const ar of ["data", "fin", "mat"]) { let b = `<div class="srows">${row(MIXES.find(m => m.area === ar))}</div>`;
     for (const g of G.AREAS[ar].groups) b += `<div class="sub">${G.GROUPS[g]}</div><div class="srows">` + SK.filter(s => s.grp === g).map(row).join("") + `</div>`;
     h += `<details class="area" open><summary>${G.AREAS[ar].name}</summary><div class="area-body">${b}</div></details>`; }
   h += `<details class="area" open><summary>Exam practice</summary><div class="area-body"><div class="srows">` + EXAMS.map(e => { const p = prog[e.id] || {}; return `<div class="srow"><h3><span class="code">${e.code}</span>${e.name}</h3>${scoreLine("Timed exam", p.x)}</div>`; }).join("") + `</div></div></details>`;
@@ -2751,7 +4102,14 @@ function timer() {
 
 /* ---------- render a question ---------- */
 const marksTxt = (m) => `${m} mark${m === 1 ? "" : "s"}`;
+const DRAW_HINT = {
+  line: "Tap two points to draw your line. Drag a point to move it.",
+  points: "Tap to place an X. Drag it to move it, or tap it again to remove it.",
+  box: "Place the five values of the boxplot (the two whisker ends, Q1, the median and Q3). Drag a value to move it, or tap it again to remove it.",
+  bars: "Tap inside an empty column at the height of the bar. Tap the top of a bar again to remove it.",
+};
 function partInput(p, k, val) {
+  if (p.kind === "draw") return `<div class="draw" id="pd${k}" data-k="${k}">${p.mode === "box" ? `<div class="dtools">Tap the grid to place: <button class="sel" data-dm="v">a box value</button><button data-dm="o">an outlier</button></div>` : ""}${G.draw.svg(p, val, false)}<div class="dtools"><span class="dhint">${DRAW_HINT[p.mode]}</span><span class="dbtns"><button data-dundo>Undo</button><button data-dclear>Clear</button></span></div><div class="dread" id="pr${k}">${G.draw.read(p, val)}</div></div>`;
   if (p.kind === "num") return `<div class="ans"><div class="box" id="pb${k}">${p.ans.pre ? `<span class="u">${p.ans.pre}</span>` : ""}<input id="pi${k}" data-k="${k}" inputmode="decimal" autocomplete="off" placeholder="Answer" aria-label="Answer to part ${p.label}" value="${val !== undefined ? esc(val) : ""}">${p.ans.suf ? `<span class="u">${p.ans.suf}</span>` : ""}</div></div>`;
   if (p.kind === "sel") return `<div class="chips" id="pc${k}">${p.opts.map((o, j) => `<button class="chip ${val === j ? "sel" : ""}" data-k="${k}" data-j="${j}">${o}</button>`).join("")}</div>`;
   return `<textarea id="pt${k}" data-k="${k}" placeholder="Write your answer, then compare it with the model answer" aria-label="Answer to part ${p.label}">${val !== undefined ? esc(val) : ""}</textarea>`;
@@ -2790,11 +4148,64 @@ function setAns(k, v) { const it = S.items[S.i]; if (it.kind === "e2") { S.ans[S
 function wireInputs(it) {
   const A = $("answerArea");
   A.querySelectorAll(".opt").forEach(b => b.onclick = () => { if (S.done) return; A.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b)); setAns(0, +b.dataset.i); });
+  A.querySelectorAll(".draw").forEach(D => wireDraw(D, it));
   A.querySelectorAll(".chip").forEach(b => b.onclick = () => { if (S.done) return; const k = +b.dataset.k; $("pc" + k).querySelectorAll(".chip").forEach(x => x.classList.toggle("sel", x === b)); setAns(k, +b.dataset.j); });
   A.querySelectorAll("input,textarea").forEach(inp => {
     inp.oninput = () => setAns(+inp.dataset.k, inp.value);
     if (inp.tagName === "INPUT") inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); if (!S.exam && !S.done && !$("checkBtn").disabled) check(); } };
   });
+}
+/* ---------- drawing answers (draw the line, plot a point, construct a boxplot, add bars) ---------- */
+function wireDraw(D, it) {
+  const k = +D.dataset.k, p = it.parts[k], svg = D.querySelector("svg.live"); if (!svg) return;
+  const g = svg.querySelector(".dl"), hist = []; let boxMode = "v", drag = null;
+  const cur = () => (S.ans[S.i] && S.ans[S.i][k]) || null;
+  const clone = (v) => (v ? JSON.parse(JSON.stringify(v)) : null);
+  const empty = (v) => !v || (v.pts && !v.pts.length) || (v.vals && !v.vals.length && !v.outs.length) || (v.h && !Object.keys(v.h).length);
+  const put = (v) => { setAns(k, empty(v) ? undefined : v); g.innerHTML = G.draw.layer(p, v, false); $("pr" + k).innerHTML = G.draw.read(p, v); };
+  const toSvg = (e) => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
+  const nearest = (list, pos, q, lim) => { let bi = -1, bd = 1e9; list.forEach((a, i) => { const [x, y] = pos(a); const d = Math.hypot(x - q.x, y - q.y); if (d < bd) { bd = d; bi = i; } }); return bd <= lim ? bi : -1; };
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  D.querySelectorAll("[data-dm]").forEach((b) => b.onclick = () => { boxMode = b.dataset.dm; D.querySelectorAll("[data-dm]").forEach((x) => x.classList.toggle("sel", x === b)); });
+  D.querySelector("[data-dundo]").onclick = () => { if (S.done || !hist.length) return; put(hist.pop()); };
+  D.querySelector("[data-dclear]").onclick = () => { if (S.done || empty(cur())) return; hist.push(clone(cur())); put(null); };
+  svg.addEventListener("pointerdown", (e) => {
+    if (S.done) return; const q = toSvg(e), d = G.draw.pick(p, q.x, q.y); if (!d) return;
+    e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+    const before = clone(cur()); let v = clone(cur());
+    if (p.mode === "line" || p.mode === "points") {
+      v = v || { pts: [] }; const pos = (a) => G.draw.pos(p, a[0], a[1]); let i = nearest(v.pts, pos, q, 20);
+      if (i >= 0) drag = { i, moved: false };
+      else if (p.mode === "line" && v.pts.length >= 2) { i = nearest(v.pts, pos, q, 1e9); v.pts[i] = d; drag = { i, moved: true }; }
+      else if (v.pts.length < 12) { v.pts.push(d); drag = { i: v.pts.length - 1, moved: true }; }
+    } else if (p.mode === "box") {
+      v = v || { vals: [], outs: [] }; const all = v.vals.map((x, i) => ["vals", i, x]).concat(v.outs.map((x, i) => ["outs", i, x]));
+      const j = nearest(all, (a) => G.draw.pos(p, a[2], 0), { x: q.x, y: G.draw.pos(p, 0, 0)[1] }, 12);
+      if (j >= 0) drag = { list: all[j][0], i: all[j][1], moved: false };
+      else { const list = boxMode === "o" ? "outs" : "vals"; if (list === "vals" && v.vals.length >= 5) { $("pr" + k).innerHTML = "You already have five box values. Drag one to move it, or tap it to remove it."; return; } v[list].push(d[0]); drag = { list, i: v[list].length - 1, moved: true }; }
+    } else if (p.mode === "bars") {
+      if (p.spec.bars[d[0]] !== null) return; v = v || { h: {} };
+      if (v.h[d[0]] !== undefined && Math.abs(v.h[d[0]] - d[1]) < 1e-9) { drag = { col: d[0], moved: false }; }
+      else { if (d[1] > 0) v.h[d[0]] = d[1]; else delete v.h[d[0]]; drag = { col: d[0], moved: true }; }
+    }
+    if (drag) { drag.before = before; put(v); }
+  });
+  svg.addEventListener("pointermove", (e) => {
+    if (!drag || S.done) return; const q = toSvg(e), d = G.draw.pick(p, q.x, q.y); if (!d) return; const v = clone(cur()); if (!v) return;
+    if (drag.list) { if (v[drag.list][drag.i] === d[0]) return; v[drag.list][drag.i] = d[0]; }
+    else if (drag.col !== undefined) { if (d[0] !== drag.col || v.h[drag.col] === d[1]) return; if (d[1] > 0) v.h[drag.col] = d[1]; else delete v.h[drag.col]; }
+    else { if (same(v.pts[drag.i], d)) return; v.pts[drag.i] = d; }
+    drag.moved = true; put(v);
+  });
+  const up = () => {
+    if (!drag) return; const v = clone(cur());
+    if (!drag.moved && v) {   // a tap on something already placed removes it (not for the two line points)
+      if (drag.list) v[drag.list].splice(drag.i, 1); else if (drag.col !== undefined) delete v.h[drag.col]; else if (p.mode === "points") v.pts.splice(drag.i, 1);
+      put(v);
+    }
+    if (!same(drag.before, cur() || null)) hist.push(drag.before); drag = null;
+  };
+  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
 }
 function updateCheck() {
   if (S.exam || S.done) return; const it = S.items[S.i], a = S.ans[S.i];
@@ -2806,12 +4217,16 @@ function updateCheck() {
 function markPart(p, v) {
   if (p.kind === "num") { if (v === undefined || String(v).trim() === "") return { m: 0, msg: "No answer" }; const r = G.check({ ans: p.ans }, v); return { m: r.ok ? p.marks : 0, msg: r.msg }; }
   if (p.kind === "sel") return { m: v === p.correct ? p.marks : 0 };
+  if (p.kind === "draw") return G.draw.mark(p, v);
   return { m: null };   // self-marked
 }
 function partFeedback(p, k, v, res, selfVal, onSelf) {
   let h = "";
   if (p.kind === "txt") {
     h = `<div class="model"><h4>Model answer</h4>${p.model}${p.guide ? `<p class="guide">${p.guide}</p>` : ""}</div><div class="self">Your mark:${Array.from({ length: p.marks + 1 }, (_, j) => `<button data-self="${k}" data-v="${j}" class="${selfVal === j ? "sel" : ""}">${j}</button>`).join("")}<span>/ ${p.marks}</span></div>`;
+  } else if (p.kind === "draw") {
+    const ok = res.m === p.marks;
+    h = `<div class="pres ${ok ? "g" : "b"}">${ok ? "Correct." : res.msg === "No answer" ? "Not answered." : "Not quite. " + (res.msg || "")} The correct answer is shown in green dashes. (${res.m}/${p.marks})</div><div class="sol">${wrapTables(p.sol)}</div>`;
   } else {
     const ok = res.m === p.marks; const right = p.kind === "num" ? p.answerText : p.opts[p.correct];
     h = `<div class="pres ${ok ? "g" : "b"}">${ok ? "Correct" : (res.msg && res.msg !== "No answer" ? res.msg + " " : (res.msg === "No answer" ? "Not answered. " : "Not quite. ")) + "Answer: " + right} (${res.m}/${p.marks})</div><div class="sol">${wrapTables(p.sol)}${p.solFig || ""}</div>`;
@@ -2828,6 +4243,7 @@ function check() {
       if (p.kind === "num") { $("pb" + k).classList.add(res[k].m === p.marks ? "right" : "wrong"); $("pi" + k).readOnly = true; }
       if (p.kind === "sel") $("pc" + k).querySelectorAll(".chip").forEach((c, j) => { c.disabled = true; if (j === p.correct) c.classList.add("right"); else if (a && a[k] === j) c.classList.add("wrong"); });
       if (p.kind === "txt") $("pt" + k).readOnly = true;
+      if (p.kind === "draw") $("pd" + k).innerHTML = G.draw.svg(p, a ? a[k] : undefined, true) + `<div class="dread">${G.draw.read(p, a ? a[k] : undefined)}</div>`;
       $("pf" + k).innerHTML = partFeedback(p, k, a ? a[k] : undefined, res[k]);
     });
     wireSelf(() => S.marked[S.i], () => refreshNext());
@@ -2887,8 +4303,9 @@ function reviewItem(it, i) {
   let body;
   if (it.kind === "e2") {
     body = `<div class="stem">${wrapTables(it.stim.join(""))}${it.fig || ""}</div>` + it.parts.map((p, k) => {
-      const v = a ? a[k] : undefined; const yours = v === undefined || v === "" ? "<i>No answer</i>" : p.kind === "sel" ? esc(p.opts[v]) : esc(v);
-      return `<div class="part"><div class="pq"><span class="pl">${p.label}.</span><div>${p.prompt}</div><span class="mk">${marksTxt(p.marks)}</span></div><p style="margin:6px 0 0"><b>Your answer:</b> ${yours}</p>${partFeedback(p, k, v, M.res[k], M.self[k])}</div>`;
+      const v = a ? a[k] : undefined; const yours = v === undefined || v === "" ? "<i>No answer</i>" : p.kind === "sel" ? esc(p.opts[v]) : p.kind === "draw" ? "" : esc(v);
+      const yourHtml = p.kind === "draw" ? `<div class="draw">${G.draw.svg(p, v, true)}<div class="dread">${G.draw.read(p, v)}</div></div>` : `<p style="margin:6px 0 0"><b>Your answer:</b> ${yours}</p>`;
+      return `<div class="part"><div class="pq"><span class="pl">${p.label}.</span><div>${p.prompt}</div><span class="mk">${marksTxt(p.marks)}</span></div>${yourHtml}${partFeedback(p, k, v, M.res[k], M.self[k])}</div>`;
     }).join("");
   } else {
     body = `<div class="stem">${wrapTables(stemFig(it))}</div><p><b>Your answer:</b> ${a === undefined ? "<i>No answer</i>" : "ABCD"[a] + ". " + it.options[a]}<br><b>Answer:</b> ${"ABCD"[it.correct]}. ${it.options[it.correct]}</p><div class="sol"><h4>Worked solution</h4>${wrapTables(it.sol)}${it.solFig || ""}</div>`;
@@ -2941,7 +4358,7 @@ function renderPreview() {
       it.parts.forEach(p => { if (p.kind === "num") p.answerText = (p.ans.pre || "") + G.fmt(p.ans.v, p.ans.dp) + (p.ans.suf || ""); });
       h += `<div class="qcard"><div class="qhead"><b>${sk.name} (${marksTxt(it.marks)})</b><span>type: ${gen.name}</span></div><div class="stem">${wrapTables(it.stim.join(""))}${it.fig || ""}</div>` +
         it.parts.map(p => `<div class="part"><div class="pq"><span class="pl">${p.label}.</span><div>${p.prompt}</div><span class="mk">${marksTxt(p.marks)}</span></div>` +
-          (p.kind === "txt" ? `<div class="model"><h4>Model answer</h4>${p.model}${p.guide ? `<p class="guide">${p.guide}</p>` : ""}</div>` : `<div class="pres g">Answer: ${p.kind === "num" ? p.answerText : p.opts[p.correct]}${p.kind === "sel" ? " (choices: " + p.opts.join(", ") + ")" : ""}</div><div class="sol">${wrapTables(p.sol)}${p.solFig || ""}</div>`) + `</div>`).join("") + `</div>`;
+          (p.kind === "draw" ? `<div class="draw">${G.draw.svg(p, G.draw.answer(p), true)}</div><div class="sol">${wrapTables(p.sol)}</div>` : p.kind === "txt" ? `<div class="model"><h4>Model answer</h4>${p.model}${p.guide ? `<p class="guide">${p.guide}</p>` : ""}</div>` : `<div class="pres g">Answer: ${p.kind === "num" ? p.answerText : p.opts[p.correct]}${p.kind === "sel" ? " (choices: " + p.opts.join(", ") + ")" : ""}</div><div class="sol">${wrapTables(p.sol)}${p.solFig || ""}</div>`) + `</div>`).join("") + `</div>`;
     }
   }
   $("pvBody").innerHTML = h;
