@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>General Maths Exam Practice</title>
-<meta name="claude:search" content="A practice app for VCE General Mathematics students. Pick a key skill from Unit 3 Data Analysis, then answer exam-style multiple choice or short answer questions with fresh numbers each time and a worked solution after each one. Navy and orange quiz cards with VCAA-style boxplots, tables and time series plots.">
+<meta name="claude:search" content="A practice app for VCE General Mathematics students. Pick a key skill from Unit 3 Data Analysis, then answer exam-style multiple choice or short answer questions with fresh numbers each time and a worked solution after each one. Navy and yellow quiz cards with VCAA-style boxplots, tables and time series plots.">
 <meta name="theme-color" content="#1e2a4a">
 <style>
-:root{--navy:#1e2a4a;--navy2:#2c3b63;--orange:#e8821e;--orange-l:#fdf0e3;--ink:#1b1f29;--muted:#5d6475;--line:#e3e6ee;--bg:#f4f6fa;--good:#1e7b4b;--good-l:#e5f4ec;--bad:#b3261e;--bad-l:#fbe9e7;--card:#fff;--r:14px}
+:root{--navy:#1e2a4a;--navy2:#2c3b63;--yellow:#ffde59;--yellow-l:#fff6d1;--yellow-d:#d9a900;--yellow-ink:#6b5300;--orange:var(--yellow);--orange-l:var(--yellow-l);--z:1;--ink:#1b1f29;--muted:#5d6475;--line:#e3e6ee;--bg:#f4f6fa;--good:#1e7b4b;--good-l:#e5f4ec;--bad:#b3261e;--bad-l:#fbe9e7;--card:#fff;--r:14px}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
 button{font:inherit;cursor:pointer}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
 header.top{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 18px}
 header.top .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px}
-.logo{width:42px;height:42px;border-radius:11px;background:var(--orange);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px;flex:none}
+.logo{width:42px;height:42px;border-radius:11px;background:var(--yellow);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px;flex:none}
 .ttl{flex:1;min-width:0}
 .ttl h1{font-size:19px;margin:0;line-height:1.2}
 .ttl p{margin:2px 0 0;font-size:13.5px;opacity:.8}
@@ -29,20 +29,20 @@ header.top .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px}
 .skill:hover{box-shadow:0 4px 14px rgba(30,42,74,.10)}
 .skill:active{transform:scale(.99)}
 .skill .row{display:flex;align-items:center;gap:8px}
-.code{background:var(--orange-l);color:#9a4f06;font-weight:700;font-size:12.5px;border-radius:999px;padding:2px 9px}
+.code{background:var(--yellow-l);color:var(--yellow-ink);font-weight:700;font-size:12.5px;border-radius:999px;padding:2px 9px}
 .skill h3{margin:0;font-size:17px;color:var(--navy)}
 .skill p{margin:0;color:var(--muted);font-size:14px}
 .stats{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .pill{font-size:12px;border-radius:999px;padding:2px 8px;background:#eef1f7;color:var(--muted)}
 .pill.got{background:var(--good-l);color:var(--good);font-weight:600}
 .skill.mixed{background:var(--navy);border-color:var(--navy)}
-.skill.mixed h3{color:#fff}.skill.mixed p{color:#c9d0e2}.skill.mixed .code{background:var(--orange);color:#fff}
+.skill.mixed h3{color:#fff}.skill.mixed p{color:#c9d0e2}.skill.mixed .code{background:var(--yellow);color:var(--navy)}
 .skill.mixed .pill{background:rgba(255,255,255,.12);color:#dfe4f0}.skill.mixed .pill.got{background:#2f7a55;color:#fff}
 /* sheet */
 .shade{position:fixed;inset:0;background:rgba(15,20,35,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .shade.on{display:flex}
 @media(min-width:620px){.shade{align-items:center}}
-.sheet{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:calc(92vh / var(--z));overflow:auto}
 @media(min-width:620px){.sheet{border-radius:18px}}
 .sheet h2{margin:0 0 2px;font-size:19px;color:var(--navy)}
 .sheet .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
@@ -51,13 +51,13 @@ header.top .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px}
 .mode{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px;text-align:left}
 .mode b{display:block;color:var(--navy)}
 .mode span{font-size:13.5px;color:var(--muted)}
-.mode.sel{border-color:var(--orange);background:var(--orange-l)}
+.mode.sel{border-color:var(--yellow-d);background:var(--yellow-l)}
 .seg{display:flex;gap:8px}
 .seg button{flex:1;border:2px solid var(--line);background:#fff;border-radius:10px;padding:9px 0;font-weight:700;color:var(--navy)}
-.seg button.sel{border-color:var(--orange);background:var(--orange-l)}
-.go{width:100%;margin-top:18px;background:var(--orange);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:700;font-size:16.5px}
+.seg button.sel{border-color:var(--yellow-d);background:var(--yellow-l)}
+.go{width:100%;margin-top:18px;background:var(--yellow);color:var(--navy);border:0;border-radius:12px;padding:14px;font-weight:700;font-size:16.5px}
 .go:hover{filter:brightness(1.05)}
-.go.navy{background:var(--navy)}
+.go.navy{background:var(--navy);color:#fff}
 .ghost{width:100%;margin-top:10px;background:none;border:0;color:var(--muted);padding:8px}
 /* quiz */
 .qbar{position:sticky;top:0;background:var(--navy);color:#fff;z-index:5;padding:calc(10px + env(safe-area-inset-top)) 0 10px}
@@ -68,7 +68,7 @@ header.top .wrap{padding-bottom:0;display:flex;align-items:center;gap:12px}
 .qmeta div{font-size:12.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .timer{font-variant-numeric:tabular-nums;font-size:13.5px;background:rgba(255,255,255,.12);border-radius:8px;padding:4px 8px}
 .prog{height:5px;background:rgba(255,255,255,.18)}
-.prog i{display:block;height:100%;background:var(--orange);transition:width .3s}
+.prog i{display:block;height:100%;background:var(--yellow);transition:width .3s}
 .qcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;margin-top:16px}
 .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
 .qhead b{color:var(--navy);font-size:16px}
@@ -105,8 +105,8 @@ table.dt tbody th{background:#f6f7fb;text-align:left;font-weight:600}
 .fb{border-radius:12px;padding:12px 14px;margin-top:14px;font-weight:600}
 .fb.good{background:var(--good-l);color:var(--good)}.fb.bad{background:var(--bad-l);color:var(--bad)}
 .fb small{display:block;font-weight:500;color:var(--ink);margin-top:2px}
-.sol{margin-top:12px;border-left:4px solid var(--orange);background:#fffaf4;border-radius:0 12px 12px 0;padding:10px 14px}
-.sol h4{margin:0 0 6px;color:#9a4f06;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.sol{margin-top:12px;border-left:4px solid var(--yellow-d);background:#fffbea;border-radius:0 12px 12px 0;padding:10px 14px}
+.sol h4{margin:0 0 6px;color:var(--yellow-ink);font-size:14px;text-transform:uppercase;letter-spacing:.05em}
 .sol p{margin:0 0 7px}
 .sol .tip{color:var(--muted);font-size:14.5px}
 .sol .tip:before{content:"Tip: ";font-weight:700;color:var(--navy2)}
@@ -133,7 +133,7 @@ table.dt tbody th{background:#f6f7fb;text-align:left;font-weight:600}
 .unit small{font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted);font-size:13px}
 .soon{background:#fff;border:1px dashed #c9cfdc;border-radius:var(--r);padding:14px;color:var(--muted);font-size:14.5px}
 .soon b{color:var(--navy);display:block;font-size:16px;margin-bottom:2px}
-.skill.exam{border-color:var(--orange);border-width:2px}
+.skill.exam{border-color:var(--yellow-d);border-width:2px}
 .skill.off{opacity:.55;pointer-events:none}
 .part{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
 .part .pq{display:flex;gap:8px}
@@ -155,13 +155,13 @@ textarea:focus{outline:0;border-color:var(--navy)}
 .model .guide{font-size:13.5px;color:var(--muted)}
 .self{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;font-weight:600;color:var(--navy)}
 .self button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font-weight:700;color:var(--navy)}
-.self button.sel{background:var(--orange);border-color:var(--orange);color:#fff}
+.self button.sel{background:var(--yellow);border-color:var(--yellow-d);color:var(--navy)}
 .pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .pal button{width:38px;height:38px;border-radius:9px;border:2px solid var(--line);background:#fff;font-weight:700;color:var(--navy);font-size:14px}
 .pal button.done{background:#dfe5f3;border-color:#dfe5f3}
-.pal button.cur{border-color:var(--orange)}
+.pal button.cur{border-color:var(--yellow-d)}
 .timer.low{background:var(--bad);color:#fff}
-.warn{background:var(--orange-l);border:1px solid #f3c99b;border-radius:12px;padding:12px 14px;margin-top:14px}
+.warn{background:var(--yellow-l);border:1px solid #f0d77a;border-radius:12px;padding:12px 14px;margin-top:14px}
 .warn p{margin:0 0 10px}
 /* scores */
 .srow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
@@ -173,7 +173,7 @@ textarea:focus{outline:0;border-color:var(--navy)}
 .sline .nums small{flex-basis:100%;color:var(--muted);font-size:12.5px}
 .spark{display:flex;align-items:flex-end;gap:3px;height:32px;width:96px;justify-content:flex-end;border-bottom:1px solid #dfe3ec}
 .spark i{display:block;width:9px;background:#c9d3ea;border-radius:3px 3px 0 0;min-height:3px}
-.spark i.last{background:var(--orange)}
+.spark i.last{background:var(--yellow-d)}
 .empty{color:var(--muted);font-size:14px}
 /* formula sheet */
 .fsheet h3{margin:16px 0 6px;font-size:16px;color:#000}
@@ -216,6 +216,9 @@ details.grp>.grid{padding:12px}
 .area-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
 .area-tools button{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;color:var(--navy);font-weight:600}
 /* wide screens: computer layout */
+/* Larger text on computers: zoom scales text, figures and spacing together. --z must match zoom (vh is scaled by zoom). */
+@media(min-width:1000px){:root{--z:1.125}body{zoom:1.125}}
+@media(min-width:1400px){:root{--z:1.2}body{zoom:1.2}}
 @media(min-width:1000px){
   .wrap{max-width:1200px;padding:0 28px 48px}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -228,7 +231,7 @@ details.grp>.grid{padding:12px}
   .qcard.mc>#answerArea,.qcard.mc>#feedback,.qcard.mc>.actions{grid-column:2}
   .qcard.mc .opts{margin-top:0}
   .e2grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;align-items:start}
-  .e2grid>.stem{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+  .e2grid>.stem{position:sticky;top:84px;max-height:calc(100vh / var(--z) - 100px);overflow:auto}
   .e2grid>.parts>.part:first-child{border-top:0;margin-top:0;padding-top:0}
   #finishRow,#finishWarn{max-width:560px;margin-left:auto}
   .sheet{max-width:640px}
@@ -458,7 +461,7 @@ details.grp>.grid{padding:12px}
     for (let k = a; k <= b + 1e-9; k += 0.05) shade += `L${X(k).toFixed(1)},${Y(k).toFixed(1)}`;
     shade += `L${X(b)},${Y(b)}L${X(b)},${B}Z`;
     let s = `<svg viewBox="0 0 ${W} ${H}" class="fig small" role="img" aria-label="normal curve" ${FONT}>`;
-    s += `<path d="${shade}" fill="#f6c28e"/><path d="${path}" fill="none" stroke="#000" stroke-width="2"/>`;
+    s += `<path d="${shade}" fill="#ffe17a"/><path d="${path}" fill="none" stroke="#000" stroke-width="2"/>`;
     s += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#000"/>`;
     const P = ["", "2.35%", "13.5%", "34%", "34%", "13.5%", "2.35%", ""];
     for (let k = -3; k <= 3; k++) {
@@ -2685,7 +2688,7 @@ function renderScores() {
     for (const g of G.AREAS[ar].groups) b += `<div class="sub">${G.GROUPS[g]}</div><div class="srows">` + SK.filter(s => s.grp === g).map(row).join("") + `</div>`;
     h += `<details class="area" open><summary>${G.AREAS[ar].name}</summary><div class="area-body">${b}</div></details>`; }
   h += `<details class="area" open><summary>Exam practice</summary><div class="area-body"><div class="srows">` + EXAMS.map(e => { const p = prog[e.id] || {}; return `<div class="srow"><h3><span class="code">${e.code}</span>${e.name}</h3>${scoreLine("Timed exam", p.x)}</div>`; }).join("") + `</div></div></details>`;
-  h += `<p class="foot">Bars show your last 10 sets; the orange bar is the most recent.</p>`;
+  h += `<p class="foot">Bars show your last 10 sets; the yellow bar is the most recent.</p>`;
   $("scoreBody").innerHTML = h;
 }
 $("clearBtn").onclick = () => $("clearWarn").classList.remove("hide");
