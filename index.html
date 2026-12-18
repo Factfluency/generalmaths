@@ -153,6 +153,11 @@ textarea{width:100%;min-height:74px;margin-top:8px;border:2px solid #b9bfcd;bord
 textarea:focus{outline:0;border-color:var(--navy)}
 .pres{margin-top:8px;font-weight:600;font-size:14.5px}
 .draw{margin-top:6px}
+.ftabw{margin-top:8px;overflow-x:auto}
+table.dt.ftab td.tin{padding:3px}table.dt.ftab td.tin input{width:5.2em;font:inherit;text-align:center;padding:5px 4px;border:1.5px solid #9aa1b1;border-radius:6px;background:#fffdf3}
+table.dt.ftab td.tin input:focus{outline:2px solid #1e2a4a;border-color:#1e2a4a}
+table.dt.ftab td.tok{background:#e5f4ec}table.dt.ftab td.tbad{background:#fbe9e7}table.dt.ftab td.tbad s{color:#b3261e}table.dt.ftab td.tans{font-weight:700;color:#1e7b4b}
+table.dt.grid td{min-width:2.6em}
 .draw svg.fig{margin:4px auto 6px}
 .draw svg.live{touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
 .dtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
@@ -208,7 +213,7 @@ textarea:focus{outline:0;border-color:var(--navy)}
 .sub{font-size:14px;font-weight:700;color:var(--navy2);margin:18px 0 8px}
 .stem-wrap{margin:6px 0 12px}.stem-wrap .key{margin:0 0 4px;font-size:14px;color:var(--muted)}
 table.stemplot{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px;margin:0 0 0 8px}
-table.stemplot td{padding:1px 8px}table.stemplot td.st{text-align:right;border-right:2px solid #000;font-weight:600}table.stemplot td.lv{letter-spacing:.35em}
+table.stemplot td{padding:1px 8px}table.stemplot.b2b{font-size:15px;margin:0}table.stemplot.b2b td{white-space:nowrap;padding:1px 5px}table.stemplot.b2b td.lv{letter-spacing:.12em}table.stemplot.b2b td.bl{text-align:right}table.stemplot.b2b td.bs{border-left:2px solid #000;text-align:center}table.stemplot.b2b thead td{font-size:14px;padding-bottom:6px;letter-spacing:0}table.stemplot td.st{text-align:right;border-right:2px solid #000;font-weight:600}table.stemplot td.lv{letter-spacing:.35em}
 ul.vlist{margin:0 0 10px;padding-left:22px}ul.vlist li{margin:2px 0}
 /* drop-down areas and groups */
 details.area{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-top:12px;overflow:hidden}
@@ -2558,8 +2563,16 @@ details.grp>.grid{padding:12px}
     const st = t.st; const mi = o.mi || st / (o.div || 5); const sn = o.sn || mi / 2;
     return { a: o.a !== undefined ? o.a : t.a, b: o.b !== undefined ? o.b : t.b, st, mi, sn };
   }
+  // percentage segmented bar chart patterns (VCAA style), bottom segment first
+  const SEGF = ["url(#sgp0)", "url(#sgp1)", "#cfcfcf", "url(#sgp3)", "#5e5e5e", "url(#sgp5)"];
+  const segDefs = () => `<defs><pattern id="sgp0" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#fff"/><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#000" stroke-width="1.1"/></pattern><pattern id="sgp1" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><path d="M3 0V6" stroke="#000" stroke-width="1.1"/></pattern><pattern id="sgp3" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fff"/><circle cx="2.5" cy="2.5" r="1.1" fill="#000"/></pattern><pattern id="sgp5" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#fff"/><path d="M0 0L7 7M-1 6L1 8M6 -1L8 1M0 7L7 0" stroke="#000" stroke-width="0.9"/></pattern></defs>`;
   function dFrame(sp) {
     const W = 480;
+    if (sp.type === "seg") {
+      const H = sp.H || 390, L = 66, R = 300, T = 14, B = H - 50, cx = (L + R) / 2 + 6, hw = 58;
+      const Y = (v) => B - v / 100 * (B - T), iY = (py) => (B - py) / (B - T) * 100;
+      return { W, H, L, R, T, B, cx, hw, X: () => cx, iX: () => 0, Y, iY };
+    }
     if (sp.type === "box") {
       const H = sp.H || 214, L = 24, R = 456, T = 12, B = H - 56;
       const X = (v) => L + (v - sp.x.a) / (sp.x.b - sp.x.a) * (R - L);
@@ -2575,9 +2588,20 @@ details.grp>.grid{padding:12px}
   const isMajor = (v, ax) => Math.abs(v / ax.st - Math.round(v / ax.st)) < 1e-6;
   function dBase(sp, F) {
     let s = "";
+    if (sp.type === "seg") {
+      s += segDefs();
+      for (let v = 0; v <= 100; v += 2) s += `<line x1="${F.L}" y1="${F.Y(v)}" x2="${F.R}" y2="${F.Y(v)}" stroke="${v % 10 === 0 ? "#bdbdbd" : "#ececec"}"/>`;
+      for (let v = 0; v <= 100; v += 10) s += `<line x1="${F.L - 5}" y1="${F.Y(v)}" x2="${F.L}" y2="${F.Y(v)}" stroke="#000"/><text x="${F.L - 8}" y="${F.Y(v) + 5}" font-size="14.5" text-anchor="end">${v}</text>`;
+      s += `<rect x="${F.cx - F.hw}" y="${F.T}" width="${2 * F.hw}" height="${F.B - F.T}" fill="#fff" stroke="#000" stroke-width="1.4"/>`;
+      s += `<line x1="${F.L}" y1="${F.B}" x2="${F.R}" y2="${F.B}" stroke="#000"/><line x1="${F.L}" y1="${F.T}" x2="${F.L}" y2="${F.B}" stroke="#000"/>`;
+      const n = sp.cats.length, kx = F.R + 14, ky = F.T + 8, kh = 30 + n * 27;
+      s += `<rect x="${kx}" y="${ky}" width="${F.W - kx - 4}" height="${kh}" fill="#fff" stroke="#000"/><text x="${kx + 10}" y="${ky + 21}" font-size="15.5" font-weight="bold">Key</text>`;
+      sp.cats.forEach((c, i) => { const y = ky + 32 + i * 27; s += `<rect x="${kx + 10}" y="${y}" width="18" height="17" fill="${SEGF[n - 1 - i]}" stroke="#000"/><text x="${kx + 35}" y="${y + 14}" font-size="15">${c}</text>`; });
+      return s + `<text x="${F.cx}" y="${F.H - 12}" font-size="16" text-anchor="middle">${sp.xlab}</text><text transform="translate(16 ${(F.T + F.B) / 2}) rotate(-90)" font-size="16" text-anchor="middle">percentage (%)</text>`;
+    }
     if (sp.type === "box") {
       for (const v of steps(sp.x, sp.x.mi)) s += `<line x1="${F.X(v)}" y1="${F.T}" x2="${F.X(v)}" y2="${F.B}" stroke="${isMajor(v, sp.x) ? "#cfcfcf" : "#ececec"}"/>`;
-      for (const v of steps(sp.x, sp.x.st)) s += `<line x1="${F.X(v)}" y1="${F.B}" x2="${F.X(v)}" y2="${F.B + 6}" stroke="#000"/><text x="${F.X(v)}" y="${F.B + 23}" font-size="15" text-anchor="middle">${f(v)}</text>`;
+      for (const v of steps(sp.x, sp.x.st)) s += `<line x1="${F.X(v)}" y1="${F.B}" x2="${F.X(v)}" y2="${F.B + 6}" stroke="#000"/><text x="${F.X(v)}" y="${F.B + 23}" font-size="15" text-anchor="middle">${sp.xdp !== undefined ? fmt(v, sp.xdp) : f(v)}</text>`;
       s += `<line x1="${F.L}" y1="${F.B}" x2="${F.R}" y2="${F.B}" stroke="#000"/>`;
       return s + `<text x="${(F.L + F.R) / 2}" y="${F.H - 8}" font-size="16" text-anchor="middle">${sp.xlab}</text>`;
     }
@@ -2585,7 +2609,7 @@ details.grp>.grid{padding:12px}
     if (!sp.edges) for (const v of steps(sp.x, sp.x.mi)) s += `<line x1="${F.X(v)}" y1="${F.T}" x2="${F.X(v)}" y2="${F.B}" stroke="${isMajor(v, sp.x) ? "#cfcfcf" : "#efefef"}"/>`;
     for (const v of steps(sp.y, sp.y.st)) s += `<text x="${F.L - 7}" y="${F.Y(v) + 5}" font-size="14.5" text-anchor="end">${f(v)}</text>`;
     const xl = sp.edges || steps(sp.x, sp.x.st);
-    xl.forEach((v, i) => { s += `<line x1="${F.X(v)}" y1="${F.B}" x2="${F.X(v)}" y2="${F.B + 5}" stroke="#000"/>`; if (xl.length <= 13 || i % 2 === 0) s += `<text x="${F.X(v)}" y="${F.B + 21}" font-size="14.5" text-anchor="middle">${f(v)}</text>`; });
+    xl.forEach((v, i) => { s += `<line x1="${F.X(v)}" y1="${F.B}" x2="${F.X(v)}" y2="${F.B + 5}" stroke="#000"/>`; if (xl.length <= 13 || i % 2 === 0) s += `<text x="${F.X(v)}" y="${F.B + 21}" font-size="${sp.xdp !== undefined && sp.type !== "box" ? 12.5 : 14.5}" text-anchor="${sp.xdp !== undefined && i === xl.length - 1 ? "end" : "middle"}" dx="${sp.xdp !== undefined && i === xl.length - 1 ? 8 : 0}">${sp.xdp !== undefined ? fmt(v, sp.xdp) : f(v)}</text>`; });
     if (sp.bars) sp.bars.forEach((q, i) => { if (q !== null && q > 0) s += `<rect x="${F.X(sp.edges[i])}" y="${F.Y(q)}" width="${F.X(sp.edges[i + 1]) - F.X(sp.edges[i])}" height="${F.B - F.Y(q)}" fill="#c8c8c8" stroke="#000" stroke-width="1.4"/>`; });
     if (sp.hline !== undefined) s += `<line x1="${F.L}" y1="${F.Y(sp.hline)}" x2="${F.R}" y2="${F.Y(sp.hline)}" stroke="#000" stroke-width="1.4"/>`;
     s += `<line x1="${F.L}" y1="${F.B}" x2="${F.R}" y2="${F.B}" stroke="#000"/><line x1="${F.L}" y1="${F.T}" x2="${F.L}" y2="${F.B}" stroke="#000"/>`;
@@ -2630,6 +2654,11 @@ details.grp>.grid{padding:12px}
       else vals.forEach((x) => { s += `<line x1="${F.X(x)}" y1="${y1 - 14}" x2="${F.X(x)}" y2="${y1 + 14}" stroke="${NAVY}" stroke-width="3" stroke-linecap="round"/>`; });
       outs.forEach((x) => { s += `<circle cx="${F.X(x)}" cy="${y1}" r="5.5" fill="#fff" stroke="${NAVY}" stroke-width="2.4"/>`; });
       if (marked) { s += boxRow(F, T.vals, y2, GOOD, true); T.outs.forEach((x) => { s += `<circle cx="${F.X(x)}" cy="${y2}" r="5.5" fill="none" stroke="${GOOD}" stroke-width="2.4"/>`; }); }
+    } else if (p.mode === "seg") {
+      const cuts = sortN((v && v.cuts) || []), n = sp.cats.length, b = [0, ...cuts, 100]; const res = marked ? markDraw(p, v) : null; const col = marked ? (res.m === p.marks ? GOOD : BAD) : NAVY;
+      if (cuts.length) for (let j = 0; j < b.length - 1; j++) s += `<rect x="${F.cx - F.hw}" y="${F.Y(b[j + 1])}" width="${2 * F.hw}" height="${F.Y(b[j]) - F.Y(b[j + 1])}" fill="${j < n ? SEGF[j] : "#fff"}" stroke="#000" stroke-width="1.2"/>`;
+      cuts.forEach((c) => { s += `<line x1="${F.cx - F.hw - 8}" y1="${F.Y(c)}" x2="${F.cx + F.hw + 8}" y2="${F.Y(c)}" stroke="${col}" stroke-width="3"/><circle cx="${F.cx + F.hw + 10}" cy="${F.Y(c)}" r="5.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>`; });
+      if (marked) T.cuts.forEach((c) => { s += `<line x1="${F.cx - F.hw - 16}" y1="${F.Y(c)}" x2="${F.cx + F.hw + 16}" y2="${F.Y(c)}" stroke="${GOOD}" stroke-width="2.4" stroke-dasharray="7 4"/><text x="${F.cx - F.hw - 20}" y="${F.Y(c) + 5}" font-size="13" fill="${GOOD}" text-anchor="end">${f(c)}</text>`; });
     } else if (p.mode === "bars") {
       const h = (v && v.h) || {};
       for (const k of Object.keys(h)) { const i = +k, q = h[k]; if (!(q > 0)) continue; const ok = Math.abs(q - (T.h[i] !== undefined ? T.h[i] : -1)) < 1e-9;
@@ -2647,15 +2676,19 @@ details.grp>.grid{padding:12px}
     const sp = p.spec, F = dFrame(sp);
     if (px < F.L - 12 || px > F.R + 12 || py < F.T - 12 || py > F.B + 12) return null;
     const cl = (v, ax) => Math.min(ax.b, Math.max(ax.a, v));
+    if (sp.type === "seg") return [0, Math.min(100, Math.max(0, snapTo(F.iY(py), sp.sn || 1)))];
     if (sp.edges) { const raw = F.iX(px); const i = sp.edges.findIndex((e, j) => j < sp.edges.length - 1 && raw >= e && raw < sp.edges[j + 1]); return i < 0 ? null : [i, cl(snapTo(F.iY(py), sp.y.sn), sp.y)]; }
     const x = cl(snapTo(F.iX(px), sp.x.sn), sp.x);
     if (sp.type === "box") return [x, 0];
     return [x, cl(snapTo(F.iY(py), sp.y.sn), sp.y)];
   }
-  function drawPos(p, x, y) { const F = dFrame(p.spec); return [F.X(x), p.spec.type === "box" ? (F.T + F.B) / 2 : F.Y(y)]; }
+  function drawPos(p, x, y) { const F = dFrame(p.spec); return [p.spec.type === "seg" ? F.cx : F.X(x), p.spec.type === "box" ? (F.T + F.B) / 2 : F.Y(y)]; }
   const dpStep = (st) => dpOf(r(st, 6));
   function drawRead(p, v) {
-    const sp = p.spec, fx = (x) => fmt(x, dpStep(sp.x.sn)), fy = (y) => fmt(y, dpStep(sp.y ? sp.y.sn : 1));
+    const sp = p.spec;
+    if (p.mode === "seg") { const cuts = sortN((v && v.cuts) || []); if (!cuts.length) return ""; const b = [0, ...cuts, 100], st = sp.cats.slice().reverse();
+      return cuts.length === st.length - 1 ? "Your segments, from the bottom: " + st.map((c, j) => `${c} ${f(r(b[j + 1] - b[j], 6))}%`).join(", ") : "Lines at " + cuts.map((c) => f(c) + "%").join(", ") + ` (you need ${st.length - 1} lines for ${st.length} segments)`; }
+    const fx = (x) => fmt(x, dpStep(sp.x.sn)), fy = (y) => fmt(y, dpStep(sp.y ? sp.y.sn : 1));
     if (p.mode === "line" || p.mode === "points") { const pts = (v && v.pts) || []; return pts.length ? pts.map((q, i) => `${p.mode === "line" ? "Point " + (i + 1) + ": " : ""}(${fx(q[0])}, ${fy(q[1])})`).join(" &nbsp; ") : ""; }
     if (p.mode === "box") { const vals = sortN((v && v.vals) || []), outs = sortN((v && v.outs) || []); return (vals.length ? "Box values: " + vals.map(fx).join(", ") : "") + (outs.length ? " &nbsp; Outliers: " + outs.map(fx).join(", ") : ""); }
     return "";
@@ -2690,6 +2723,11 @@ details.grp>.grid{padding:12px}
       if (p.marks > 1 && good >= 3) return { m: p.marks - 1, msg: `${good} of your five values are correct${outsOk ? "" : " and the outliers are not right"}.` };
       return { m: 0, msg: `${good} of your five values are correct${outsOk ? "" : " and the outliers are not right"}.` };
     }
+    if (p.mode === "seg") {
+      const cuts = sortN((v && v.cuts) || []); if (!cuts.length) return { m: 0, msg: "No answer" };
+      if (cuts.length !== T.cuts.length) return { m: 0, msg: `${T.cuts.length + 1} segments need ${T.cuts.length} lines across the bar.` };
+      return cuts.every((c, i) => Math.abs(c - T.cuts[i]) <= T.tol + 1e-9) ? { m: p.marks, msg: "" } : { m: 0, msg: "At least one segment is the wrong size." };
+    }
     if (p.mode === "bars") {
       const h = (v && v.h) || {}; const keys = Object.keys(h).filter((k) => h[k] > 0); if (!keys.length) return { m: 0, msg: "No answer" };
       const ok = Object.keys(T.h).every((k) => Math.abs((h[k] || 0) - T.h[k]) < 1e-9) && keys.every((k) => T.h[k] !== undefined);
@@ -2703,6 +2741,7 @@ details.grp>.grid{padding:12px}
     if (p.mode === "line") return { pts: [[T.x0, T.a + T.b * T.x0], [T.x1, T.a + T.b * T.x1]] };
     if (p.mode === "points") return { pts: T.pts.map((q) => q.slice()) };
     if (p.mode === "box") return { vals: T.vals.slice(), outs: T.outs.slice() };
+    if (p.mode === "seg") return { cuts: T.cuts.slice() };
     return { h: Object.assign({}, T.h) };
   }
   // the best a student can do on the snapped grid (stress tests: must still be marked correct)
@@ -2716,6 +2755,7 @@ details.grp>.grid{padding:12px}
     }
     if (p.mode === "points") return { pts: T.pts.map((q) => [snapTo(q[0], sp.x.sn), snapTo(q[1], sp.y.sn)]) };
     if (p.mode === "box") return { vals: T.vals.map((x) => snapTo(x, sp.x.sn)), outs: T.outs.map((x) => snapTo(x, sp.x.sn)) };
+    if (p.mode === "seg") return { cuts: T.cuts.map((c) => snapTo(c, sp.sn || 1)) };
     return { h: Object.assign({}, T.h) };
   }
 
@@ -3285,6 +3325,519 @@ details.grp>.grid{padding:12px}
         ans: { v: m, dp: 0 }, dist: [m - 1, m + 1, Math.ceil((T - P) / add), m + 12].filter((x) => x > 0),
         sol: `<p>Finance Solver: N = ?, I% = ${f(rt)}, PV = ${MINUS}${f(P)}, PMT = ${MINUS}${f(add)}, FV = ${f(T)}, P/Y = C/Y = 12, gives N = ${f(r(Math.log((T * (R - 1) + add) / (P * (R - 1) + add)) / Math.log(R), 3))}</p><p>Round up: the balance first exceeds ${$(T)} after <b>${m}</b> months.</p>` });
     } });
+  /* =========================================================
+     MORE DATA ANALYSIS STYLES (18 Dec 2026), from Laura's list of
+     VCAA questions missing from the preview (2023 to 2026 papers).
+     New part kind "tab": fill in the blank cells of a table
+     (complete a frequency table, complete a five-number summary).
+     New drawing mode "seg" (in draw.js): construct a percentage
+     segmented bar chart. Each push adds to an existing skill's list.
+     ========================================================= */
+
+  /* ---------- part kind "tab": a table with blank cells to fill in ----------
+     rows: cells are text, or { c: index } for a blank cell.
+     cells: [{ v, dp, alt? }] in index order. each: one mark per cell (else all-or-nothing). */
+  const PF = (prompt, head, rows, cells, sol, o = {}) => Object.assign({ kind: "tab", marks: o.each ? cells.length : 1, prompt, head, rows, cells, sol, each: false }, o);
+  const tabAns = (c) => (c.pre || "") + fmt(c.v, c.dp) + (c.suf || "");
+  const tabOk = (c, v) => v !== undefined && String(v).trim() !== "" && check({ ans: c }, v).ok;
+  function tabHTML(p, k, vals, mode) {
+    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    const cell = (x) => {
+      if (typeof x !== "object" || x === null) return `<td>${x}</td>`;
+      const c = p.cells[x.c], v = vals ? vals[x.c] : undefined;
+      if (mode === "live") return `<td class="tin"><input id="pt${k}_${x.c}" data-k="${k}" data-c="${x.c}" inputmode="decimal" autocomplete="off" aria-label="Blank cell ${x.c + 1}" value="${v !== undefined ? esc(v) : ""}"></td>`;
+      if (mode === "answer") return `<td class="tans">${tabAns(c)}</td>`;
+      const ok = tabOk(c, v); const yours = v === undefined || String(v).trim() === "" ? "blank" : esc(v);
+      return `<td class="${ok ? "tok" : "tbad"}">${ok ? yours : `<s>${yours}</s> <b>${tabAns(c)}</b>`}</td>`;
+    };
+    const head = p.head ? `<thead>${(Array.isArray(p.head[0]) ? p.head : [p.head]).map((h) => `<tr>${h.map((x) => (typeof x === "object" ? `<th colspan="${x.span}">${x.t}</th>` : `<th>${x}</th>`)).join("")}</tr>`).join("")}</thead>` : "";
+    return `<table class="dt ftab">${head}<tbody>${p.rows.map((row) => `<tr>${row.map((x, i) => (i === 0 && typeof x !== "object" && !p.plain ? `<th>${x}</th>` : cell(x))).join("")}</tr>`).join("")}</tbody></table>`;
+  }
+  function markTab(p, vals) {
+    const n = p.cells.length; if (!vals || !vals.some((x) => x !== undefined && String(x).trim() !== "")) return { m: 0, msg: "No answer" };
+    const good = p.cells.filter((c, i) => tabOk(c, vals[i])).length;
+    if (good === n) return { m: p.marks, msg: "" };
+    return { m: p.each ? Math.min(p.marks, good) : p.partial && good >= p.partial ? p.marks - 1 : 0, msg: `${good} of the ${n} cells ${good === 1 ? "is" : "are"} correct.` };
+  }
+  const TAB = { html: tabHTML, mark: markTab, answer: (p) => p.cells.map(tabAns), text: (p) => p.cells.map(tabAns).join(", ") };
+
+  // multiple-choice generators are not retried by build(), so retry here
+  const RG = (o) => { const g = o.gen; o.gen = function () { for (let t = 0; ; t++) { try { return g.call(this); } catch (e) { if (t > 80) throw e; } } }; return o; };
+
+  /* small figure helpers */
+  // column graph of a discrete variable: adjacent bars centred on whole numbers (VCAA "histogram" of bag sizes)
+  function colSVG(xs, freqs, xlab, ylab) {
+    const W = 480, H = 320, L = 60, R = 456, T = 14, B = 258; const maxF = Math.max(...freqs); const yt = axisTicks(0, maxF + 1, 7);
+    const n = xs.length, w = (R - L) / n; const X = (i) => L + i * w, Y = (v) => B - v / yt.b * (B - T);
+    let s = `<svg viewBox="0 0 ${W} ${H}" class="fig" role="img" aria-label="column graph" ${FONT}>`;
+    for (const v of yt.t) s += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="#d6d6d6"/><text x="${L - 7}" y="${Y(v) + 5}" font-size="15" text-anchor="end">${f(v)}</text>`;
+    freqs.forEach((q, i) => { if (q > 0) s += `<rect x="${X(i)}" y="${Y(q)}" width="${w}" height="${B - Y(q)}" fill="#c8c8c8" stroke="#000" stroke-width="1.4"/>`; s += `<text x="${X(i) + w / 2}" y="${B + 21}" font-size="15" text-anchor="middle">${xs[i]}</text>`; });
+    s += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#000"/><line x1="${L}" y1="${T}" x2="${L}" y2="${B}" stroke="#000"/>`;
+    return s + `<text x="${(L + R) / 2}" y="${H - 10}" font-size="16" text-anchor="middle">${xlab}</text><text transform="translate(15 ${(T + B) / 2}) rotate(-90)" font-size="16" text-anchor="middle">${ylab}</text></svg>`;
+  }
+  // time series against calendar years, every year labelled
+  function yearsSVG(yrs, ys, ylab) {
+    const W = 480, H = 330, L = 50, R = 462, T = 14, B = 276; const yt = axisTicks(0, Math.max(...ys) + 2, 10);
+    const X = (i) => L + i / (yrs.length - 1) * (R - L), Y = (v) => B - v / yt.b * (B - T);
+    let s = `<svg viewBox="0 0 ${W} ${H}" class="fig" role="img" aria-label="time series plot" ${FONT}>`;
+    for (let v = 0; v <= yt.b + 1e-9; v += yt.st / 2) s += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="${Math.abs(v / yt.st - Math.round(v / yt.st)) < 1e-9 ? "#cfcfcf" : "#ececec"}"/>`;
+    for (const v of yt.t) s += `<text x="${L - 7}" y="${Y(v) + 5}" font-size="14" text-anchor="end">${f(v)}</text>`;
+    yrs.forEach((y, i) => { s += `<line x1="${X(i)}" y1="${T}" x2="${X(i)}" y2="${B}" stroke="#e3e3e3"/><text x="${X(i)}" y="${B + 19}" font-size="${yrs.length > 11 ? 11.5 : 13}" text-anchor="middle">${y}</text>`; });
+    s += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#000"/><line x1="${L}" y1="${T}" x2="${L}" y2="${B}" stroke="#000"/>`;
+    s += `<polyline fill="none" stroke="#000" stroke-width="1.8" points="${ys.map((v, i) => X(i) + "," + Y(v)).join(" ")}"/>`;
+    ys.forEach((v, i) => { s += `<circle cx="${X(i)}" cy="${Y(v)}" r="3.6" fill="#000"/>`; });
+    return s + `<text x="${(L + R) / 2}" y="${H - 8}" font-size="15" text-anchor="middle"><tspan font-style="italic">year</tspan></text><text transform="translate(14 ${(T + B) / 2}) rotate(-90)" font-size="15" text-anchor="middle" font-style="italic">${ylab}</text></svg>`;
+  }
+  const rowTable = (title, cells) => `<table class="dt"><thead><tr><th colspan="${cells.length}">${title}</th></tr></thead><tbody><tr>${cells.map((c) => `<td>${c}</td>`).join("")}</tr></tbody></table>`;
+  const gridTable = (vals, per) => { let s = `<table class="dt grid"><tbody>`; for (let i = 0; i < vals.length; i += per) s += `<tr>${vals.slice(i, i + per).map((v) => `<td>${v}</td>`).join("")}</tr>`; return s + `</tbody></table>`; };
+  const ordW = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+
+  /* =========================================================
+     1A TYPES OF DATA: a data table of a sample (2023 Exam 2 Q1)
+     ========================================================= */
+  const SAMPLE_CTX = [
+    { what: "the use of electronic images to automate the sizing of oysters for sale", items: "oysters", n: 15,
+      cols: [["ID", "identity number of the oyster", "id"], ["Weight (g)", "weight of the oyster in grams", "num", 6, 18, 1], ["Volume (cm<sup>3</sup>)", "volume of the oyster in cubic centimetres", "num", 6.3, 18.5, 1], ["Image size (megapixels)", "oyster size from its electronic image, in megapixels", "num", 2.6, 6.6, 1], ["Size", "oyster size when offered for sale: small, medium or large", "ord", ["small", "medium", "large"]]] },
+    { what: "the dogs enrolled at a training school", items: "dogs", n: 12,
+      cols: [["ID", "identity number of the dog", "id"], ["Age (years)", "age of the dog in whole years", "int", 1, 12], ["Mass (kg)", "mass of the dog in kilograms", "num", 5, 38, 1], ["Breed group", "breed group: herding, hound, terrier or toy", "nom", ["herding", "hound", "terrier", "toy"]], ["Level", "training level: beginner, intermediate or advanced", "ord", ["beginner", "intermediate", "advanced"]]] },
+    { what: "the cars for sale at a used-car yard", items: "cars", n: 14,
+      cols: [["Stock number", "stock number of the car", "id"], ["Engine size (L)", "engine size in litres", "num", 1.2, 4.0, 1], ["Fuel use (L/100 km)", "fuel use in litres per 100 kilometres", "num", 5.2, 12.4, 1], ["Condition", "condition of the car: fair, good or excellent", "ord", ["fair", "good", "excellent"]], ["Body type", "body type: hatch, sedan, SUV or ute", "nom", ["hatch", "sedan", "SUV", "ute"]]] },
+    { what: "the apples picked from an orchard on one day", items: "apples", n: 15,
+      cols: [["ID", "identity number of the apple", "id"], ["Mass (g)", "mass of the apple in grams", "num", 120, 230, 0], ["Diameter (cm)", "diameter of the apple in centimetres", "num", 6.2, 8.9, 1], ["Variety", "variety: Fuji, Gala or Pink Lady", "nom", ["Fuji", "Gala", "Pink Lady"]], ["Grade", "grade for sale: B, A or premium", "ord", ["B", "A", "premium"]]] },
+  ];
+  const isCatCol = (t) => t === "id" || t === "nom" || t === "ord";
+  E2_TYPES.push(function sampleTable() {
+    const S = deal(SAMPLE_CTX); const n = S.n; const u = Array.from({ length: n }, () => Math.random());
+    const data = S.cols.map((c) => u.map((x, i) => {
+      if (c[2] === "id") return S.items === "cars" ? String(4100 + i * rnd(1, 3) + rnd(0, 1)) : String(i + 1);
+      if (c[2] === "num") return r(c[3] + Math.min(1, Math.max(0, x + (Math.random() - 0.5) * 0.12)) * (c[4] - c[3]), c[5]);
+      if (c[2] === "int") return rnd(c[3], c[4]);
+      if (c[2] === "ord") return c[3][Math.min(c[3].length - 1, Math.floor(x * c[3].length))];
+      return pick(c[3]);
+    }));
+    const ordCol = S.cols.findIndex((c) => c[2] === "ord"); const ordVals = S.cols[ordCol][3];
+    const lvl = pick(ordVals.filter((L) => data[ordCol].filter((x) => x === L).length >= 3)); if (!lvl) throw new Error("retry");
+    const numCols = S.cols.map((c, i) => i).filter((i) => S.cols[i][2] === "num"); const kc = pick(numCols); const kc2 = pick(numCols);
+    const vals = data[kc]; const dpc = S.cols[kc][5]; const mu = mean(vals); const mRound = dpOf(r(mu, 6)) > 2;
+    const sub = data[kc2].filter((_, i) => data[ordCol][i] === lvl); const md = medianOf(sub);
+    const nCat = S.cols.filter((c) => isCatCol(c[2])).length;
+    const colName = (i) => { const t = S.cols[i][0].replace(/ \(.*\)$/, ""); return t === "ID" ? t : t.toLowerCase(); };
+    const unitOf = (i) => (S.cols[i][0].match(/\((.*)\)/) || ["", ""])[1];
+    const shown = data.map((col, j) => col.map((x) => (S.cols[j][2] === "num" ? fmt(x, S.cols[j][5]) : String(x))));
+    const rows = Array.from({ length: n }, (_, i) => shown.map((col) => col[i]));
+    const tbl = `<table class="dt"><thead><tr>${S.cols.map((c) => `<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${rows.map((rw) => `<tr>${rw.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    const intCol = S.cols.findIndex((c) => c[2] === "int"); const askCol = intCol >= 0 && Math.random() < 0.5 ? intCol : ordCol;
+    return item([`<p>Data was collected about ${S.what}. The variables in this study were:</p><ul class="vlist">${S.cols.map((c) => `<li><i>${colName(S.cols.indexOf(c))}</i>: ${c[1]}</li>`).join("")}</ul><p>The data for a sample of ${n} ${S.items} is displayed in the table below.</p>` + tbl], [
+      PN(`Write down the number of categorical variables in the table.`, { v: nCat, dp: 0 }, S.cols.map((c) => `<p><i>${colName(S.cols.indexOf(c))}</i>: ${c[2] === "id" ? "categorical (the numbers are only labels)" : isCatCol(c[2]) ? "categorical" : "numerical"}</p>`).join("") + `<p>Number of categorical variables = <b>${nCat}</b></p><p class="tip">An identity number is a label, not a count or a measurement, so it is categorical.</p>`),
+      askCol === ordCol
+        ? PS(`Is the variable <i>${colName(ordCol)}</i> an ordinal variable or a nominal variable?`, ["ordinal", "nominal"], 0, `<p>The categories (${ordVals.join(", ")}) have a natural order, so <i>${colName(ordCol)}</i> is <b>ordinal</b>.</p>`)
+        : PS(`Is the variable <i>${colName(intCol)}</i> discrete or continuous?`, ["discrete", "continuous"], 0, `<p>It is counted in whole numbers, so it is <b>discrete</b>.</p>`),
+      PN(`Determine the mean ${colName(kc)}${unitOf(kc) ? ", in " + unitOf(kc) + "," : ""} of all the ${S.items} in this sample.${mRound ? " Round your answer to two decimal places." : ""}`, { v: r(mu, mRound ? 2 : 6), dp: mRound ? 2 : dpOf(r(mu, 6)) },
+        `<p>Add the ${n} values and divide by ${n} (or use CAS): x̄ = ${f(r(vals.reduce((a, b) => a + b, 0), 4))} ÷ ${n} = ${f(r(mu, 5))}${mRound ? " ≈ <b>" + fmt(r(mu, 2), 2) + "</b>" : " = <b>" + f(r(mu, 6)) + "</b>"}</p>`),
+      PN(`Determine the median ${colName(kc2)}${unitOf(kc2) ? ", in " + unitOf(kc2) + "," : ""} of the ${S.items} with a ${colName(ordCol)} of <i>${lvl}</i>.`, { v: md, dp: dpOf(r(md, 6)) },
+        `<p>There are ${sub.length} ${S.items} with a ${colName(ordCol)} of ${lvl}. Their ${colName(kc2)} values in order: ${sub.slice().sort((a, b) => a - b).map((x) => fmt(x, S.cols[kc2][5])).join(", ")}</p><p>Median = <b>${f(md)}</b></p>`),
+    ]);
+  });
+
+  /* =========================================================
+     1B CATEGORICAL DISPLAYS
+     ========================================================= */
+  // 2023 Exam 2 Q2: raw data, complete the frequency table, then construct the segmented bar chart
+  const RAWCAT_CTX = [
+    { lead: "The following data shows the sizes of a sample of", items: "oysters rated as small, medium or large", head: "Size", cats: ["small", "medium", "large"] },
+    { lead: "The following data shows the level of satisfaction of a sample of", items: "customers rated as low, medium or high", head: "Satisfaction", cats: ["low", "medium", "high"] },
+    { lead: "The following data shows how a sample of", items: "students travelled to school (bus, car, walk or bike)", head: "Travel", cats: ["bus", "car", "walk", "bike"] },
+    { lead: "The following data shows the grades given to a sample of", items: "eggs graded as small, medium, large or jumbo", head: "Grade", cats: ["small", "medium", "large", "jumbo"] },
+    { lead: "The following data shows the energy rating of a sample of", items: "fridges rated as low, average or high", head: "Rating", cats: ["low", "average", "high"] },
+  ];
+  E2_CATD.push(function freqSeg() {
+    const c = deal(RAWCAT_CTX); const k = c.cats.length; const N = k === 3 ? 20 : pick([20, 25]);
+    let cnt; do { cnt = c.cats.map(() => rnd(1, 9)); } while (cnt.reduce((a, b) => a + b, 0) !== N || new Set(cnt).size < k);
+    const pct = cnt.map((x) => r(x / N * 100, 6)); const raw = shuffle(c.cats.flatMap((ct, i) => Array(cnt[i]).fill(ct)));
+    const fillNum = Math.random() < 0.6; const word = c.items.split(" ")[0];
+    const rows = c.cats.map((ct, i) => [ct, fillNum ? { c: i } : String(cnt[i]), fillNum ? String(pct[i]) : { c: i }]).concat([["Total", fillNum ? { c: k } : String(N), fillNum ? "100" : { c: k }]]);
+    const cells = fillNum ? cnt.map((x) => ({ v: x, dp: 0 })).concat([{ v: N, dp: 0 }]) : pct.map((x) => ({ v: x, dp: dpOf(x) })).concat([{ v: 100, dp: 0 }]);
+    const stack = c.cats.slice().reverse(), sp_ = stack.map((ct) => pct[c.cats.indexOf(ct)]); const cuts = sp_.slice(0, -1).map((_, i) => r(sp_.slice(0, i + 1).reduce((a, b) => a + b, 0), 6));
+    const sp = { type: "seg", cats: c.cats, xlab: c.head.toLowerCase(), sn: 1, label: "bar for your segmented bar chart" };
+    const j = rnd(0, k - 1);
+    return item([`<p>${c.lead} ${N} ${c.items}.</p>` + gridTable(raw, 5)], [
+      PF(`Use the data above to complete the following frequency table.`, [c.head, fillNum ? "Number" : "Frequency", "Percentage (%)"], rows, cells,
+        `<p>Count each category${fillNum ? ", or use the percentages" : ""}: ${c.cats.map((ct, i) => `${ct} ${cnt[i]}`).join(", ")}, total ${N}.</p>` + (fillNum ? "" : `<p>Percentage = number ÷ ${N} × 100: ${c.cats.map((ct, i) => `${cnt[i]} ÷ ${N} × 100 = ${f(pct[i])}%`).join("; ")}.</p>`) + `<p class="tip">Fill in the total as well. VCAA did not accept tally marks or a missing total.</p>`),
+      PD(`Use the percentages in the table to construct a percentage segmented bar chart below. A key has been provided. Shade the segments in the same order as the key, with <i>${stack[0]}</i> at the bottom.`, "seg", sp, { cuts, tol: 1 },
+        `<p>Stack the percentages from the bottom: ${stack.map((ct) => `${ct} ${f(pct[c.cats.indexOf(ct)])}%`).join(", ")}.</p><p>So the lines across the bar are at ${cuts.map((x, i) => `${f(x)}%`).join(" and ")}, and the bar finishes at 100%.</p><p class="tip">Each segment's size is its percentage. The height of a line is the running total.</p>`),
+      PN(`What percentage of the ${word} were not <i>${c.cats[j]}</i>?`, { v: r(100 - pct[j], 6), dp: dpOf(r(100 - pct[j], 6)), suf: "%" }, `<p>100% ${MINUS} ${f(pct[j])}% = <b>${f(r(100 - pct[j], 6))}%</b></p>`),
+    ], "", 2, 3);
+  });
+
+  // 2025 NHT Exam 1 Q2: combined percentage read from a five-segment chart, "closest to"
+  const SEG5_CTX = [
+    { lead: "Passengers on a tram were surveyed for reasons why they travelled by tram.", who: "surveyed passengers", cats: ["less stress", "lower cost", "parking", "no car", "near tram stop"] },
+    { lead: "Members of a gym were surveyed for the main reason they joined.", who: "surveyed members", cats: ["fitness", "weight loss", "social", "classes", "location"] },
+    { lead: "Visitors to a national park were surveyed for the main activity they came for.", who: "surveyed visitors", cats: ["bushwalking", "camping", "picnics", "birdwatching", "swimming"] },
+    { lead: "Shoppers at a market were surveyed for the main reason they shop there.", who: "surveyed shoppers", cats: ["fresh food", "low prices", "local produce", "atmosphere", "nearby"] },
+  ];
+  CATD.push(RG({ id: "segComb", gen() {
+    const c = deal(SEG5_CTX); let p; do { p = c.cats.map(() => rnd(8, 32)); const d = 100 - p.reduce((a, b) => a + b, 0); p[rnd(0, 4)] += d; } while (p.some((x) => x < 8 || x > 36) || new Set(p).size < 5);
+    let a, b; do { [a, b] = shuffle([0, 1, 2, 3, 4]).slice(0, 2).sort((x, y) => x - y); } while (b === a + 1 && Math.random() < 0.5);
+    const v = p[a] + p[b]; const top = (i) => p.slice(0, i + 1).reduce((x, y) => x + y, 0);
+    return Q({ stem: `<p>${c.lead} Each reason, along with the percentage of ${c.who} who gave that reason, is displayed in the segmented bar chart below.</p><p>The combined percentage of ${c.who} who gave the reason '${c.cats[b]}' or '${c.cats[a]}' is closest to</p>`,
+      fig: segBarsSVG([""], c.cats, [p], ""), ans: { v, dp: 0, suf: "%" }, dist: [p[b], top(b), 100 - v, top(a) + top(b) <= 100 ? top(a) + top(b) : v + 10, top(b) - top(a)].filter((x) => x !== v && x > 0 && x < 100),
+      sol: `<p>Read the size of each segment (top edge minus bottom edge).</p><p>'${c.cats[b]}': ${top(b - 1)}% to ${top(b)}%, so ${p[b]}%. '${c.cats[a]}': ${a ? top(a - 1) : 0}% to ${top(a)}%, so ${p[a]}%.</p><p>${p[b]}% + ${p[a]}% = <b>${v}%</b></p><p class="tip">Do not add the heights of the tops of the segments.</p>` });
+  } }));
+
+  /* =========================================================
+     1C–1F NUMERICAL DISPLAYS: split stem plots, column graphs, tables
+     ========================================================= */
+  const SPLIT_CTX = [
+    { what: "<i>points scored</i> by a rugby league team in each of the", v: "<i>points scored</i>", items: "games it played in a season", lo: 4, hi: 44 },
+    { what: "<i>number of goals</i> scored by a netball team in each of the", v: "<i>number of goals</i>", items: "games it played in a season", lo: 22, hi: 64 },
+    { what: "<i>ages</i>, in years, of the", v: "<i>ages</i>", items: "people in a dance class", lo: 14, hi: 49 },
+    { what: "<i>time</i>, in minutes, taken by each of the", v: "<i>times</i>", items: "students to finish a puzzle", lo: 11, hi: 47 },
+  ];
+  NUMD.push(RG({ id: "stemSplit", gen() {
+    const c = deal(SPLIT_CTX); const n = pick([19, 21, 23, 25]); const v = skewData(n, pick(["positive", "positive", "symm"]), c.lo, c.hi); const q = quart(v);
+    const ask = deal(["iqr", "iqr", "median", "range"], "stemSplit"); const iqr = r(q.q3 - q.q1, 6); const val = ask === "iqr" ? iqr : ask === "median" ? q.med : q.max - q.min;
+    const h = Math.floor(n / 2); const q1b = medianOf(v.slice(0, h + 1)), q3b = medianOf(v.slice(h));
+    return Q({ stem: `<p>The stem plot below shows the ${c.what} ${n} ${c.items}.</p>${stemHTML(v, true)}<p>The ${ask === "iqr" ? "interquartile range (IQR)" : ask} of the ${c.v} is</p>`,
+      ans: { v: val, dp: dpOf(val) }, dist: ask === "iqr" ? [r(q3b - q1b, 6), q.max - q.min, r(q.q3 - q.med, 6), r(q.med - q.q1, 6), r(iqr + 2, 6)] : ask === "median" ? [v[h - 1], v[h + 1], r(mean(v), 0), q.q1, q.q3] : [q.max, iqr, q.max - q.min + 1, q.max - q.min - 1],
+      sol: `<p>Each stem is split in two: the first row holds leaves 0 to 4, the second row holds leaves 5 to 9. There are ${n} values in order.</p><p>Median = ${ordW((n + 1) / 2)} value = ${f(q.med)}.</p><p>Q<sub>1</sub> = median of the lowest ${h} values = ${f(q.q1)}; Q<sub>3</sub> = median of the highest ${h} values = ${f(q.q3)}.</p><p>${ask === "iqr" ? `IQR = ${f(q.q3)} ${MINUS} ${f(q.q1)}` : ask === "median" ? "Median" : `Range = ${q.max} ${MINUS} ${q.min}`} = <b>${f(val)}</b></p>` });
+  } }));
+
+  const DISC_CTX = [
+    { lead: "At a fruit shop, customers can buy avocados in bags. The <i>bag size</i> ranges from one to six avocados per bag.", desc: "the number of customers who bought each <i>bag size</i> on a particular day", xlab: "bag size (number of avocados)", ylab: "number of customers", xs: [1, 2, 3, 4, 5, 6], q: "<i>bag size</i> bought by customers on the day" },
+    { lead: "Each student in a Year 12 class was asked how many people live in their home.", desc: "the number of students for each <i>household size</i>", xlab: "household size (people)", ylab: "number of students", xs: [2, 3, 4, 5, 6, 7], q: "<i>household size</i> of these students" },
+    { lead: "A cafe recorded the number of coffees bought in each order on a Saturday morning.", desc: "the number of orders for each <i>number of coffees</i>", xlab: "number of coffees in the order", ylab: "number of orders", xs: [1, 2, 3, 4, 5, 6], q: "<i>number of coffees</i> in an order" },
+    { lead: "The members of a book club recorded the number of books they read in March.", desc: "the number of members who read each <i>number of books</i>", xlab: "number of books read", ylab: "number of members", xs: [0, 1, 2, 3, 4, 5], q: "<i>number of books</i> read by the members" },
+  ];
+  NUMD.push(RG({ id: "discMed", gen() {
+    const c = deal(DISC_CTX); const fr = c.xs.map(() => rnd(2, 11)); const n = fr.reduce((a, b) => a + b, 0);
+    const all = c.xs.flatMap((x, i) => Array(fr[i]).fill(x)); const med = medianOf(all); const mode = c.xs[fr.indexOf(Math.max(...fr))];
+    const ask = deal(["median", "median", "mean"], "discMed");
+    if (ask === "mean") { const m = mean(all); const rd = dpOf(r(m, 6)) > 1; const v = r(m, 1);
+      return Q({ stem: `<p>${c.lead}</p><p>The histogram below shows ${c.desc}.</p><p>The mean ${c.q}${rd ? ", correct to one decimal place," : ""} is</p>`, fig: colSVG(c.xs, fr, c.xlab, c.ylab),
+        ans: { v, dp: 1 }, round: rd ? "Round your answer to one decimal place." : "", dist: [r(mean(c.xs), 1), med, r(n / c.xs.length, 1), r(m + 0.4, 1), r(m - 0.4, 1)],
+        sol: `<p>Total = ${c.xs.map((x, i) => `${x} × ${fr[i]}`).join(" + ")} = ${all.reduce((a, b) => a + b, 0)}</p><p>Number of values = ${fr.join(" + ")} = ${n}</p><p>Mean = ${all.reduce((a, b) => a + b, 0)} ÷ ${n} = ${f(r(m, 4))}${rd ? " ≈ " : " = "}<b>${fmt(v, 1)}</b></p>` }); }
+    const p1 = n % 2 ? (n + 1) / 2 : n / 2; const cum = fr.map((_, i) => fr.slice(0, i + 1).reduce((a, b) => a + b, 0));
+    return Q({ stem: `<p>${c.lead}</p><p>The histogram below shows ${c.desc}.</p><p>The median ${c.q} was</p>`, fig: colSVG(c.xs, fr, c.xlab, c.ylab),
+      ans: { v: med, dp: dpOf(med) }, dist: [mode, r((c.xs[0] + c.xs[c.xs.length - 1]) / 2, 1), r(mean(all), 0), med + 1, med - 1, med + 0.5],
+      sol: `<p>There are ${fr.join(" + ")} = ${n} values. The median is the ${n % 2 ? ordW(p1) + " value" : "mean of the " + ordW(p1) + " and " + ordW(p1 + 1) + " values"}.</p><p>Running totals: ${c.xs.map((x, i) => `${x}: ${cum[i]}`).join(", ")}</p><p>So the median is <b>${f(med)}</b>.</p><p class="tip">The median is a value of the variable on the horizontal axis, not a frequency.</p>` });
+  } }));
+
+  const TABMED_CTX = [
+    { lead: "The table below shows the rainfall, in millimetres (mm), recorded at a weather station in Melbourne during the month of January for the years", head: ["Year", "Rainfall (mm)"], q: "The median rainfall, in mm, during January for the years", lo: 10, hi: 135, dp: 1 },
+    { lead: "The table below shows the number of visitors to a museum on its open day for the years", head: ["Year", "Visitors"], q: "The median number of visitors for the years", lo: 640, hi: 1380, dp: 0 },
+    { lead: "The table below shows the maximum temperature, in °C, recorded in Mildura on Australia Day for the years", head: ["Year", "Maximum temperature (°C)"], q: "The median maximum temperature, in °C, for the years", lo: 24, hi: 44, dp: 1 },
+  ];
+  NUMD.push(RG({ id: "tabMed", gen() {
+    const c = deal(TABMED_CTX); const n = pick([9, 9, 11, 10]); const y0 = rnd(2010, 2025 - n); const yrs = Array.from({ length: n }, (_, i) => y0 + i);
+    let v; do { v = yrs.map(() => r(c.lo + Math.random() * (c.hi - c.lo), c.dp)); } while (new Set(v).size < n);
+    const s = v.slice().sort((a, b) => a - b); const med = r(medianOf(v), 6); const mid = v[Math.floor(n / 2)];
+    return Q({ stem: `<p>${c.lead} ${yrs[0]} to ${yrs[n - 1]}.</p>` + table(c.head, yrs.map((y, i) => [String(y), fmt(v[i], c.dp)]), "vert") + `<p>${c.q} ${yrs[0]} to ${yrs[n - 1]} was</p>`,
+      ans: { v: med, dp: Math.max(c.dp, dpOf(med)) }, dist: [mid, r(mean(v), c.dp), s[Math.floor(n / 2) + 1], s[n - 1], s[Math.floor(n / 2) - 1]].filter((x) => x !== med),
+      sol: `<p>Put the ${n} values in order: ${s.map((x) => fmt(x, c.dp)).join(", ")}</p><p>The median is the ${n % 2 ? ordW((n + 1) / 2) + " value" : "mean of the " + ordW(n / 2) + " and " + ordW(n / 2 + 1) + " values"}: <b>${fmt(med, Math.max(c.dp, dpOf(med)))}</b></p><p class="tip">Order the values first. The middle row of the table (${fmt(mid, c.dp)}) is not the median.</p>` });
+  } }));
+
+  const RANGE_CTX = [
+    { lead: "The investment returns, as percentages, of seven superannuation funds for one year are shown in the table below.", title: "Investment returns", suf: "%", q: "The range of these investment returns was", lo: -5, hi: 2.5 },
+    { lead: "The minimum overnight temperatures, in °C, recorded at Mount Hotham on seven nights are shown in the table below.", title: "Minimum temperature (°C)", suf: "", q: "The range of these temperatures, in °C, was", lo: -6.5, hi: 3 },
+    { lead: "The changes in the price, in dollars, of a share over seven trading days are shown in the table below.", title: "Change in price ($)", suf: "", q: "The range of these changes in price, in dollars, was", lo: -1.8, hi: 1.2 },
+  ];
+  NUMD.push(RG({ id: "tabRange", gen() {
+    const c = deal(RANGE_CTX); let v; do { v = Array.from({ length: 7 }, () => r(c.lo + Math.random() * (c.hi - c.lo), 1)); } while (new Set(v).size < 7 || Math.max(...v) <= 0.3 || Math.min(...v) >= -1 || v.filter((x) => x > 0).length > 3);
+    const mx = Math.max(...v), mn = Math.min(...v); const rg = r(mx - mn, 6); const negs = v.filter((x) => x < 0).sort((a, b) => b - a);
+    return Q({ stem: `<p>${c.lead}</p>` + rowTable(c.title, v.map((x) => fmt(x, 1) + c.suf)) + `<p>${c.q}</p>`, negOK: true,
+      ans: { v: rg, dp: 1, suf: c.suf }, dist: [r(mx + mn, 6), Math.abs(r(mx + mn, 6)), r(negs[0] - mn, 6), r(mx - negs[0], 6), r(mn - mx, 6)].filter((x) => Math.abs(x - rg) > 1e-9),
+      sol: `<p>Largest value = ${fmt(mx, 1)}${c.suf}, smallest value = ${fmt(mn, 1)}${c.suf}</p><p>Range = ${fmt(mx, 1)} ${MINUS} (${fmt(mn, 1)}) = ${fmt(mx, 1)} + ${fmt(-mn, 1)} = <b>${fmt(rg, 1)}${c.suf}</b></p><p class="tip">Subtracting a negative number adds it. A range is never negative.</p>` });
+  } }));
+
+  /* =========================================================
+     1E BOXPLOTS AND OUTLIERS
+     ========================================================= */
+  // 2026 Exam 1 Q3: the correct calculation for a fence
+  BOX.push(RG({ id: "fenceCalc", mcOnly: true, gen() {
+    const { c, b, step } = makeBox(); const lower = Math.random() < 0.5; const F = f;
+    const good = lower ? `${F(b.q1)} ${MINUS} 1.5 × (${F(b.q3)} ${MINUS} ${F(b.q1)})` : `${F(b.q3)} + 1.5 × (${F(b.q3)} ${MINUS} ${F(b.q1)})`;
+    const bad = lower ? [`${F(b.q1)} ${MINUS} 1.5 × (${F(b.med)} ${MINUS} ${F(b.q1)})`, `${F(b.q1)} + 1.5 × (${F(b.q3)} ${MINUS} ${F(b.med)})`, `${F(b.q3)} ${MINUS} 1.5 × (${F(b.med)} ${MINUS} ${F(b.q1)})`, `${F(b.med)} ${MINUS} 1.5 × (${F(b.q3)} ${MINUS} ${F(b.q1)})`]
+      : [`${F(b.q3)} + 1.5 × (${F(b.q3)} ${MINUS} ${F(b.med)})`, `${F(b.med)} + 1.5 × (${F(b.q3)} ${MINUS} ${F(b.q1)})`, `${F(b.q1)} + 1.5 × (${F(b.q3)} ${MINUS} ${F(b.q1)})`, `${F(b.q3)} + 1.5 × (${F(b.med)} ${MINUS} ${F(b.q1)})`];
+    return Q({ stem: `<p>${boxIntro(c)}</p><p>The correct calculation for the ${lower ? "lower" : "upper"} fence is</p>`, fig: boxplotSVG(b, c.v, step), mcOnly: true,
+      textOpts: [good, ...shuffle(bad).slice(0, 3)], ans: { text: good },
+      sol: `<p>From the boxplot, Q<sub>1</sub> = ${F(b.q1)}, median = ${F(b.med)} and Q<sub>3</sub> = ${F(b.q3)}, so IQR = Q<sub>3</sub> ${MINUS} Q<sub>1</sub> = ${F(b.q3)} ${MINUS} ${F(b.q1)}.</p><p>${lower ? "Lower fence = Q<sub>1</sub> " + MINUS + " 1.5 × IQR" : "Upper fence = Q<sub>3</sub> + 1.5 × IQR"} = <b>${good}</b></p><p class="tip">The IQR uses Q<sub>1</sub> and Q<sub>3</sub>, never the median.</p>` });
+  } }));
+
+  // 2025 Exam 1 Q6: count the outliers from Q1, Q3 and the five lowest (or highest) values
+  const OUTC_CTX = [
+    { lead: "The following information relating to life expectancy comes from a sample of nations in the Oceania region.", u: "years", q1: [72, 76], iqr: [2.6, 4.4] },
+    { lead: "The following information relating to the battery life of a sample of laptops was recorded.", u: "hours", q1: [8, 10], iqr: [1.6, 3.2] },
+    { lead: "The following information relating to the finishing times of runners in a 5 km fun run was recorded.", u: "minutes", q1: [26, 30], iqr: [4.2, 7.8] },
+    { lead: "The following information relating to the masses of a sample of newborn calves was recorded.", u: "kilograms", q1: [32, 36], iqr: [3.4, 6.2] },
+  ];
+  BOX.push(RG({ id: "countOut", gen() {
+    const c = deal(OUTC_CTX); const q1 = r(c.q1[0] + Math.random() * (c.q1[1] - c.q1[0]), 1); const iqr = r(c.iqr[0] + Math.random() * (c.iqr[1] - c.iqr[0]), 1); const q3 = r(q1 + iqr, 1);
+    const hi = Math.random() < 0.35; const fence = hi ? r(q3 + 1.5 * iqr, 6) : r(q1 - 1.5 * iqr, 6); const k = rnd(1, 4);
+    const out = [], inn = []; const sgn = hi ? 1 : -1;
+    while (out.length < k) { const x = r(fence + sgn * (0.1 + Math.random() * iqr * 0.9), 1); if (Math.abs(x - fence) > 0.05 && !out.includes(x)) out.push(x); }
+    while (inn.length < 5 - k) { const x = r(fence - sgn * (0.1 + Math.random() * (iqr * 1.4)), 1); if (Math.abs(x - fence) > 0.05 && !inn.includes(x) && !out.includes(x) && (hi ? x > q3 : x < q1)) inn.push(x); }
+    const five = out.concat(inn).sort((a, b) => a - b); if (new Set(five).size < 5) throw new Error("retry");
+    const kW = five.filter((x) => (hi ? x > r(q3 + iqr, 6) : x < r(q1 - iqr, 6))).length;
+    return Q({ stem: `<p>${c.lead}</p><ul class="vlist"><li>The first quartile is ${fmt(q1, 1)} ${c.u}.</li><li>The third quartile is ${fmt(q3, 1)} ${c.u}.</li><li>The ${hi ? "highest" : "lowest"} five values recorded are ${five.slice(0, 4).map((x) => fmt(x, 1)).join(", ")} and ${fmt(five[4], 1)} ${c.u}.</li></ul><p>How many outliers would be displayed at the ${hi ? "upper" : "lower"} end of a boxplot showing this data?</p>`,
+      ans: { v: k, dp: 0 }, dist: [kW, k + 1, k - 1, k + 2, 5].filter((x) => x !== k && x > 0 && x <= 5),
+      sol: `<p>IQR = ${fmt(q3, 1)} ${MINUS} ${fmt(q1, 1)} = ${fmt(iqr, 1)}</p><p>${hi ? `Upper fence = ${fmt(q3, 1)} + 1.5 × ${fmt(iqr, 1)}` : `Lower fence = ${fmt(q1, 1)} ${MINUS} 1.5 × ${fmt(iqr, 1)}`} = ${f(fence)}</p><p>Values ${hi ? "above" : "below"} ${f(fence)}: ${out.slice().sort((a, b) => a - b).map((x) => fmt(x, 1)).join(", ")}</p><p>Number of outliers = <b>${k}</b></p>` });
+  } }));
+
+  // 2024 Exam 1 Q6: the smallest value that would be an outlier, from a five-number summary
+  const FIVE_CTX = [
+    { lead: "Athletes from more than 200 countries competed at an Olympic Games. An analysis of the number of athletes per country produced the following five-number summary.", q: "number of athletes per country", min: [1, 4], q1: [4, 8], k: [1.5, 3], q3x: [3, 6] },
+    { lead: "The number of followers of each of a sample of local sporting clubs on a social media site was recorded. The results are summarised in the following five-number summary.", q: "number of followers", min: [40, 90], q1: [150, 260], k: [1.4, 2.4], q3x: [2.5, 4] },
+    { lead: "The number of apps installed on each phone in a sample of phones was recorded. The results are summarised in the following five-number summary.", q: "number of apps", min: [8, 20], q1: [30, 45], k: [1.2, 1.8], q3x: [1.8, 2.6] },
+  ];
+  BOX.push(RG({ id: "smallOut", gen() {
+    const c = deal(FIVE_CTX); const min = rnd(c.min[0], c.min[1]); const q1 = rnd(Math.max(min + 1, c.q1[0]), c.q1[1]); const med = Math.round(q1 * (c.k[0] + Math.random() * (c.k[1] - c.k[0]))); const q3 = Math.round(med * (c.q3x[0] + Math.random() * (c.q3x[1] - c.q3x[0]))); const iqr = q3 - q1;
+    const uf = r(q3 + 1.5 * iqr, 6); const max = Math.round(uf * (2 + Math.random() * 4)); if (!(med > q1 && q3 > med + 1)) throw new Error("retry");
+    const so = Number.isInteger(uf) ? uf + 1 : Math.ceil(uf); const askOut = Math.random() < 0.7; const v = askOut ? so : so - 1;
+    return Q({ stem: `<p>${c.lead}</p>` + `<table class="dt"><thead><tr><th>Minimum</th><th>First quartile</th><th>Median</th><th>Third quartile</th><th>Maximum</th></tr></thead><tbody><tr><td>${fmt(min)}</td><td>${fmt(q1)}</td><td>${fmt(med)}</td><td>${fmt(q3)}</td><td>${fmt(max)}</td></tr></tbody></table>` +
+      `<p>The ${askOut ? "smallest" : "largest"} ${c.q} that would ${askOut ? "display as an outlier" : "not be an outlier"} on a boxplot of this data is</p>`,
+      ans: { v, dp: 0 }, dist: askOut ? [q3 + 1, Math.floor(uf) === so ? so - 1 : Math.floor(uf), max, r(q3 + iqr, 0) + 1, so + 1] : [so, q3, Math.floor(r(q3 + iqr, 6)), max, so - 2],
+      sol: `<p>IQR = ${fmt(q3)} ${MINUS} ${fmt(q1)} = ${fmt(iqr)}</p><p>Upper fence = ${fmt(q3)} + 1.5 × ${fmt(iqr)} = ${f(uf)}</p><p>An outlier must be greater than ${f(uf)}. The values are whole numbers, so the smallest outlier is ${fmt(so)}${askOut ? "" : " and the largest value that is not an outlier is " + fmt(so - 1)}.</p><p>Answer: <b>${fmt(v)}</b></p>` });
+  } }));
+
+  // 2024 Exam 1 Q5: a table of small whole numbers, which statement about the boxplot is correct
+  const SMALLINT_CTX = [
+    ["The number of siblings of each member of a class of", "students was recorded.", 0, 4],
+    ["The number of pets owned by each family in a street of", "houses was recorded.", 0, 4],
+    ["The number of goals scored by a soccer team in each of", "games was recorded.", 0, 5],
+    ["The number of cups of coffee drunk by each of", "office workers on one day was recorded.", 1, 5],
+  ];
+  BOX.push(RG({ id: "rawTF", mcOnly: true, gen() {
+    const c = deal(SMALLINT_CTX); const n = pick([20, 24]); const lo = c[2], hi = c[3]; const w = Array.from({ length: hi - lo + 1 }, (_, i) => (i < 3 ? rnd(4, 9) : rnd(0, 3)));
+    const pool = w.flatMap((x, i) => Array(x).fill(lo + i)); const data = shuffle(Array.from({ length: n }, () => pick(pool))); const s = data.slice().sort((a, b) => a - b);
+    const q = quart(s); const iqr = r(q.q3 - q.q1, 6); const uf = q.q3 + 1.5 * iqr, lf = q.q1 - 1.5 * iqr; const outs = s.filter((x) => x > uf || x < lf); const whole = [q.min, q.q1, q.med, q.q3, q.max].every((x) => Number.isInteger(x));
+    const kinds = shuffle(["out", "iqr", "med", "whole", "q1", "range"]); const tk = kinds[0];
+    const alt = (x) => pick([r(x + 0.5, 6), r(x - 0.5, 6) >= 0 ? r(x - 0.5, 6) : r(x + 1, 6), r(x + 1, 6)]);
+    const st = (kind, truth) => ({
+      out: truth === (outs.length === 0) ? "There are no outliers." : "There is at least one outlier.",
+      iqr: `The value of the interquartile range (IQR) is ${f(truth ? iqr : alt(iqr))}.`,
+      med: `The value of the median is ${f(truth ? q.med : alt(q.med))}.`,
+      q1: `The value of the first quartile (Q<sub>1</sub>) is ${f(truth ? q.q1 : alt(q.q1))}.`,
+      range: `The value of the range is ${f(truth ? q.max - q.min : q.max - q.min + pick([1, -1]))}.`,
+      whole: truth === whole ? "All of the five-number summary values are whole numbers." : "At least one of the five-number summary values is not a whole number.",
+    })[kind];
+    const good = st(tk, true); const bad = kinds.slice(1, 4).map((kd) => st(kd, false));
+    return Q({ stem: `<p>${c[0]} ${n} ${c[1]}</p><p>The results are displayed in the table below.</p>` + gridTable(data, n / 2) + `<p>A boxplot was constructed to display the spread of the data.</p><p>Which one of the following statements about this boxplot is correct?</p>`, mcOnly: true,
+      textOpts: [good, ...bad], ans: { text: good },
+      sol: `<p>In order: ${s.join(", ")}</p><p>n = ${n}, so each half has ${n / 2} values. Minimum = ${q.min}, Q<sub>1</sub> = ${f(q.q1)}, median = ${f(q.med)}, Q<sub>3</sub> = ${f(q.q3)}, maximum = ${q.max}.</p><p>IQR = ${f(iqr)}. Lower fence = ${f(r(lf, 6))}, upper fence = ${f(r(uf, 6))}, so ${outs.length ? `${[...new Set(outs)].join(" and ")} ${outs.length === 1 ? "is an outlier" : "are outliers"}` : "there are no outliers"}.</p><p>The correct statement is: <b>${good}</b></p>` });
+  } }));
+
+  // 2026 NHT Exam 2 Q1: named items, complete the five-number summary, shape, outlier check
+  const ANIMAL_CTX = [
+    { lead: "The table below displays the typical <i>body weight</i>, in kilograms, for a sample of 19 different mammals.", name: "mammal", u: "kg", v: "body weight", pool: [["okapi", 250], ["gorilla", 210], ["pig", 190], ["Brazilian tapir", 160], ["jaguar", 100], ["grey seal", 85], ["giant armadillo", 60], ["sheep", 56], ["chimpanzee", 52], ["kangaroo", 35], ["goat", 28], ["roe deer", 15], ["baboon", 11], ["rhesus monkey", 6.8], ["raccoon", 4.3], ["red fox", 4.2], ["cat", 3.3], ["echidna", 3.0], ["rabbit", 2.5], ["giraffe", 800], ["zebra", 300], ["cheetah", 50], ["wombat", 30], ["koala", 9], ["platypus", 1.5], ["horse", 480], ["dingo", 16], ["camel", 450]] },
+    { lead: "The table below displays the typical <i>adult mass</i>, in kilograms, for a sample of 19 different Australian native animals.", name: "animal", u: "kg", v: "adult mass", pool: [["saltwater crocodile", 450], ["dugong", 400], ["red kangaroo", 66], ["emu", 40], ["eastern grey kangaroo", 42], ["cassowary", 45], ["common wombat", 30], ["dingo", 16], ["swamp wallaby", 15], ["koala", 9], ["Tasmanian devil", 8], ["echidna", 4.5], ["quokka", 3.2], ["brushtail possum", 3.0], ["platypus", 1.5], ["bilby", 1.6], ["spotted-tailed quoll", 2.5], ["numbat", 0.6], ["bandicoot", 1.1], ["sugar glider", 0.1], ["lace monitor", 7], ["wedge-tailed eagle", 4.2], ["green sea turtle", 160]] },
+  ];
+  E2_BOX.push(function namedFive() {
+    const c = deal(ANIMAL_CTX); const rdv = (x) => (x >= 10 ? Math.round(x) : r(x, 1));
+    let rows, v, s, q, t = 0;
+    do { rows = shuffle(c.pool).slice(0, 19).map(([nm, x]) => [nm, rdv(x * (0.88 + Math.random() * 0.24))]).sort((a, b) => b[1] - a[1]); v = rows.map((x) => x[1]); s = v.slice().sort((a, b) => a - b); q = quart(s); t++; }
+    while ((new Set(v).size < 19 || !(q.q3 - q.med > (q.med - q.q1) * 1.3)) && t < 60);
+    if (new Set(v).size < 19 || !(q.q3 - q.med > (q.med - q.q1) * 1.3)) throw new Error("retry"); const iqr = r(q.q3 - q.q1, 6); const mu = mean(s);
+    const uf = r(q.q3 + 1.5 * iqr, 6), outs = s.filter((x) => x > uf);
+    const b = { lo: s[0], q1: q.q1, med: q.med, q3: q.q3, hi: s.filter((x) => x <= uf).pop(), outs };
+    const step = niceTicks(0, s[18], 8); const bx = Object.assign({ axisLo: 0, axisHi: Math.ceil((s[18] + step * 0.3) / step) * step }, b);
+    // part e: the largest is removed and a new value added
+    const big = rows[0][0]; const rest = s.slice(0, 18); let nv, uf2, q2;
+    for (let t = 0; t < 40; t++) { nv = rdv(q.q3 + iqr * (0.8 + Math.random() * 2.2)); q2 = quart(rest.concat([nv])); uf2 = r(q2.q3 + 1.5 * (q2.q3 - q2.q1), 6); if (Math.abs(nv - uf2) > Math.max(2, uf2 * 0.04)) break; }
+    const isOut = nv > uf2; const newName = "new " + c.name;
+    return item([`<p>${c.lead} The values are approximate.</p>` + table([cap(c.name), `${cap(c.v)} (${c.u})`], rows.map(([nm, x]) => [nm, f(x)]), "vert")], [
+      PS(`Is the variable <i>${c.name}</i> an ordinal variable or a nominal variable?`, ["ordinal", "nominal"], 1, `<p>The ${c.name}s are names with no natural order, so <i>${c.name}</i> is <b>nominal</b>.</p>`),
+      PF(`Complete the five-number summary in the table below for the variable <i>${c.v}</i>, in kilograms, by writing in the values for the minimum and the median.`, ["Min", "Q<sub>1</sub>", "Median", "Q<sub>3</sub>", "Max"], [[{ c: 0 }, f(q.q1), { c: 1 }, f(q.q3), f(q.max)]],
+        [{ v: q.min, dp: dpOf(q.min) }, { v: q.med, dp: dpOf(q.med) }], `<p>Minimum = smallest value = <b>${f(q.min)}</b></p><p>There are 19 values, so the median is the 10th value from either end = <b>${f(q.med)}</b></p>`, { each: true, plain: true }),
+      PS(`The boxplot below displays the distribution of <i>${c.v}</i>.<div style="width:100%;max-width:520px;margin:8px 0">${boxplotSVG(bx, `${c.v} (${c.u})`, step).replace('class="fig"', 'class="fig" style="width:100%;height:auto"')}</div>Describe the shape of this distribution.`, SHAPES, 1, `<p>The box and the upper whisker stretch out to the right${outs.length ? " and there are outliers at the upper end" : ""}, so the distribution is <b>positively skewed</b>.</p>`),
+      PT(`The mean ${c.v} is ${fmt(Math.round(mu))} ${c.u}, rounded to the nearest whole number. Explain why the median is a better measure of the centre of the ${c.v} data than the mean.`, `<p>The distribution is positively skewed${outs.length ? " with outliers" : ""}. The mean (${fmt(Math.round(mu))} ${c.u}) is pulled up by the large values, while the median (${f(q.med)} ${c.u}) is not affected by them.</p>`, { guide: "1 mark: the data is skewed (or has outliers) and the median is not affected by these values, while the mean is." }),
+      PN(`The ${c.v} of the ${big} is removed from the data set. A ${newName} with a ${c.v} of ${f(nv)} ${c.u} is added to the data set. Calculate the upper fence for the new data set.`, { v: uf2, dp: dpOf(uf2), alt: [r(uf2, 1)] }, `<p>New data: Q<sub>1</sub> = ${f(q2.q1)}, Q<sub>3</sub> = ${f(q2.q3)}, IQR = ${f(r(q2.q3 - q2.q1, 6))}</p><p>Upper fence = ${f(q2.q3)} + 1.5 × ${f(r(q2.q3 - q2.q1, 6))} = <b>${f(uf2)}</b></p>`),
+      PS(`Is the ${c.v} of the ${newName}, ${f(nv)} ${c.u}, an outlier?`, ["yes", "no"], isOut ? 0 : 1, `<p>${f(nv)} is ${isOut ? "greater" : "less"} than the upper fence of ${f(uf2)}, so it <b>${isOut ? "is" : "is not"}</b> an outlier.</p><p class="tip">VCAA gives the second mark only when the conclusion is backed by the fence calculation.</p>`),
+    ], "", 2, 6);
+  });
+
+  /* =========================================================
+     1G MEAN AND STANDARD DEVIATION
+     ========================================================= */
+  // 2024 NHT Exam 1 Q3: mean and standard deviation from a dot plot
+  const DOTSD_CTX = [["number of errors made in a test, for a sample of", "students", "number of errors"], ["number of hours of sport played last week, for a sample of", "students", "hours of sport"], ["number of books borrowed from a library last month, for a sample of", "members", "number of books"], ["number of days absent last term, for a sample of", "employees", "days absent"]];
+  STATS.push(RG({ id: "dotMeanSd", mcOnly: true, gen() {
+    const c = deal(DOTSD_CTX); const n = pick([12, 14, 15, 16]); const base = rnd(0, 4); const v = skewData(n, pick(["negative", "positive", "symm"]), base, base + rnd(7, 9));
+    const m = mean(v), s = sd(v), p = psd(v); if (Math.abs(s - p) < 0.04 || Math.abs(m - s) < 0.5) throw new Error("retry");
+    const T = (a, b) => `mean = ${fmt(a, 2)}&nbsp;&nbsp;&nbsp;standard deviation = ${fmt(b, 2)}`; const good = T(m, s);
+    return Q({ stem: `<p>The dot plot below displays the ${c[0]} ${n} ${c[1]}.</p><p>The mean and standard deviation for the ${c[2]} are closest to</p>`, fig: dotSVG(v, c[2]), mcOnly: true,
+      textOpts: [good, T(m, p), T(s, m), T(medianOf(v), s)], ans: { text: good },
+      sol: `<p>Enter the values into CAS (each value as many times as it has dots): ${v.join(", ")}</p><p>x̄ = ${f(r(m, 4))}, s<sub>x</sub> = ${f(r(s, 4))}</p><p><b>${good}</b></p><p class="tip">Use s<sub>x</sub>, not σ<sub>x</sub> (${fmt(p, 2)}).</p>` });
+  } }));
+
+  // 2024 Exam 1 Q14: read a time series, one more year is added and the new mean is given
+  const TSM_CTX = [["The time series plot below shows the number of new staff, <i>new</i>, at a school for each year", "new", "new staff", (y) => `The number of new staff in ${y} is`], ["The time series plot below shows the number of rainy days in August, <i>rainy</i>, at a weather station for each year", "rainy", "rainy days", (y) => `The number of rainy days in August ${y} is`], ["The time series plot below shows the number of games won, <i>wins</i>, by a netball team in each season", "wins", "wins", (y) => `The number of wins in the ${y} season is`]];
+  STATS.push(RG({ id: "tsMean", gen() {
+    const c = deal(TSM_CTX); const n = pick([10, 11, 12]); const y0 = rnd(2008, 2024 - n); const yrs = Array.from({ length: n }, (_, i) => y0 + i);
+    const ys = yrs.map(() => rnd(4, 15)); const sum = ys.reduce((a, b) => a + b, 0); let M, need, t = 0; do { M = Math.round(sum / n) + pick([1, 1, 2]); need = M * (n + 1) - sum; t++; } while ((need < 1 || need > 22 || need === M) && t < 30);
+    if (need < 1 || need > 22 || need === M) throw new Error("retry"); const nxt = y0 + n;
+    return Q({ stem: `<p>${c[0]}, from ${yrs[0]} to ${yrs[n - 1]} (inclusive).</p><p>The value for ${nxt} is added to the values from the previous ${n} years. For these ${n + 1} years, the mean number of ${c[2]} is ${M}.</p><p>${c[3](nxt)}</p>`, fig: yearsSVG(yrs, ys, c[1]),
+      ans: { v: need, dp: 0 }, dist: [M, M * n - sum + M > 0 ? M * n - sum + M : need + 2, Math.max(...ys), need + 1, need - 1, M * n - sum].filter((x) => x > 0 && x !== need),
+      sol: `<p>Read the ${n} values from the plot: ${ys.join(", ")}. Their total is ${sum}.</p><p>For a mean of ${M} over ${n + 1} years, the total must be ${M} × ${n + 1} = ${M * (n + 1)}.</p><p>Value for ${nxt} = ${M * (n + 1)} ${MINUS} ${sum} = <b>${need}</b></p>` });
+  } }));
+
+  /* =========================================================
+     SECOND BATCH (Laura's image to image 12): Exam 2 data tables
+     ========================================================= */
+  const dataTbl = (head, rows) => `<table class="dt"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((rw) => `<tr>${rw.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+
+  // 2026 Exam 2 Q1: a table of named values, range (and median, mean)
+  const NAMED12_CTX = [
+    { lead: "The <i>happiness index</i> for a <i>country</i> is a score ranging from 0 to 10. A higher score represents happier people. The <i>happiness index</i> scores for 12 countries are given in the table below.", head: ["Country", "Happiness index"], v: "<i>happiness index</i>", names: ["Finland", "Denmark", "Iceland", "Switzerland", "Netherlands", "Luxembourg", "Sweden", "Norway", "Israel", "New Zealand", "Austria", "Australia", "Canada", "Ireland"], lo: 6.9, hi: 7.9, dp: 2, u: "" },
+    { lead: "The table below shows the mean daily maximum temperature in January, in °C, for 12 Victorian towns.", head: ["Town", "Temperature (°C)"], v: "temperature", names: ["Mildura", "Swan Hill", "Echuca", "Bendigo", "Ballarat", "Horsham", "Sale", "Warrnambool", "Wodonga", "Geelong", "Shepparton", "Lorne", "Colac", "Bairnsdale"], lo: 22, hi: 33, dp: 1, u: " °C" },
+    { lead: "The table below shows the average number of hours of sleep per night reported by 12 students in a Year 12 class.", head: ["Student", "Sleep (hours)"], v: "hours of sleep", names: ["Ava", "Ben", "Chloe", "Dev", "Ella", "Finn", "Grace", "Hamish", "Isla", "Jai", "Kira", "Liam", "Maya", "Noah"], lo: 5.2, hi: 9.4, dp: 1, u: " hours" },
+  ];
+  E2_NUMD.push(function namedTable() {
+    const c = deal(NAMED12_CTX); const nm = shuffle(c.names).slice(0, 12); let v; do { v = nm.map(() => r(c.lo + Math.random() * (c.hi - c.lo), c.dp)); } while (new Set(v).size < 10);
+    const rows = nm.map((x, i) => [x, v[i]]); if (c.head[0] === "Country") rows.sort((a, b) => b[1] - a[1]);
+    const s = v.slice().sort((a, b) => a - b); const rg = r(s[11] - s[0], 6); const md = r(medianOf(v), 6); const mu = mean(v); const pt = r(mu, c.dp + 1);
+    return item([`<p>${c.lead}</p>` + table(c.head, rows.map(([a, b]) => [a, fmt(b, c.dp)]), "vert")], [
+      PN(`Calculate the range of the ${c.v} for the data in the table.`, { v: rg, dp: dpOf(rg) }, `<p>Range = largest ${MINUS} smallest = ${fmt(s[11], c.dp)} ${MINUS} ${fmt(s[0], c.dp)} = <b>${f(rg)}${c.u}</b></p>`),
+      PN(`Determine the median ${c.v}.`, { v: md, dp: dpOf(md) }, `<p>There are 12 values, so the median is the mean of the 6th and 7th values in order: (${fmt(s[5], c.dp)} + ${fmt(s[6], c.dp)}) ÷ 2 = <b>${f(md)}</b></p>`),
+      PN(`Calculate the mean ${c.v}. Round your answer to ${DPW[c.dp + 1]}.`, { v: pt, dp: c.dp + 1 }, `<p>x̄ = ${f(r(v.reduce((a, b) => a + b, 0), 4))} ÷ 12 = ${f(r(mu, 6))} ≈ <b>${fmt(pt, c.dp + 1)}</b></p>`),
+    ], "", 1, 2);
+  });
+
+  // 2026 Exam 2 Q2: a grouped table with two-decimal score ranges; count, complete the histogram, largest possible mean
+  const SCORE_CTX = [
+    { lead: "The <i>happiness index</i> scores for", items: "countries", v: "<i>happiness index</i>", what: "All <i>happiness index</i> scores range from 0 to 10 and contain two decimal places." },
+    { lead: "The <i>wellbeing scores</i> of", items: "employees at a company", v: "<i>wellbeing score</i>", what: "All <i>wellbeing scores</i> range from 0 to 10 and contain two decimal places." },
+    { lead: "The <i>customer ratings</i> given to", items: "restaurants on a review website", v: "<i>customer rating</i>", what: "All <i>customer ratings</i> range from 0 to 10 and contain two decimal places." },
+  ];
+  E2_NUMD.push(function scoreRanges() {
+    const c = deal(SCORE_CTX); const pk = rnd(5, 7); const fr = Array.from({ length: 10 }, (_, i) => { const d = Math.abs(i + 0.5 - (pk + 0.5)); return d > 3.6 ? 0 : Math.max(0, Math.round((5 - d) * (5 - d) * (1.2 + Math.random() * 0.9) + rnd(-2, 2))); });
+    if (fr[9] > 0 && Math.random() < 0.7) fr[9] = 0; const N = fr.reduce((a, b) => a + b, 0); if (Math.max(...fr) > 60 || N < 60) throw new Error("retry");
+    const lab = (i) => i === 9 ? "9.00–10.00" : `${i}.00–${i}.99`; const k = rnd(Math.max(2, pk - 2), pk); const below = fr.slice(0, k).reduce((a, b) => a + b, 0);
+    const nz = fr.map((q, i) => i).filter((i) => fr[i] > 0); const shown = shuffle(nz).slice(0, Math.min(3, nz.length - 2)); const bars = fr.map((q, i) => (shown.includes(i) || q === 0 ? q : null));
+    const T = {}; fr.forEach((q, i) => { if (bars[i] === null) T[i] = q; });
+    const ya = dAxis(0, Math.max(...fr) + 2, 6, { a: 0, mi: 2, sn: 1 }); if (ya.st < 2) ya.mi = 1;
+    const sp = { type: "xy", x: { a: 0, b: 10, st: 1, mi: 1, sn: 1 }, y: ya, edges: Array.from({ length: 11 }, (_, i) => i), bars, xlab: c.v.replace(/<\/?i>/g, ""), ylab: "frequency", label: "histogram", xdp: 2 };
+    const ups = fr.map((_, i) => (i === 9 ? 10 : i + 0.99)); const mx = fr.reduce((a, q, i) => a + q * ups[i], 0) / N; const mn = fr.reduce((a, q, i) => a + q * i, 0) / N; const small = Math.random() < 0.3;
+    const top = rnd(pk + 1, 9); const atl = fr.slice(top).reduce((a, b) => a + b, 0);
+    return item([`<p>${c.lead} ${N} ${c.items} are summarised in the table below.</p><p>${c.what}</p>` + table(["Score range", "Frequency"], fr.map((q, i) => [lab(i), String(q)]), "vert")], [
+      PN(`How many ${c.items.split(" ")[0]} in this data set have a ${c.v} below ${k}.00?`, { v: below, dp: 0 }, `<p>Add the frequencies of the ranges below ${k}.00: ${fr.slice(0, k).join(" + ")} = <b>${below}</b></p>`),
+      PD(`The incomplete histogram below has been constructed from the data in the table. Complete the histogram by adding the missing bars.`, "bars", sp, { h: T }, `<p>Missing bars: ${Object.keys(T).map((i) => `${lab(+i)} (frequency ${T[i]})`).join(", ")}.</p><p>Each bar covers one score range and its height is the frequency. Ranges with a frequency of 0 have no bar.</p>`),
+      PN(`How many ${c.items.split(" ")[0]} have a ${c.v} of ${top}.00 or more?`, { v: atl, dp: 0 }, `<p>${fr.slice(top).join(" + ")} = <b>${atl}</b></p>`),
+      small
+        ? PN(`Calculate the smallest possible value that the mean of the ${c.v} could be, based on the data in the table. Round your answer to two decimal places.`, { v: r(mn, 2), dp: 2 }, `<p>The mean is smallest when every score is at the bottom of its range (0.00, 1.00, 2.00, ...).</p><p>(${fr.map((q, i) => `${q} × ${i}`).filter((_, i) => fr[i]).join(" + ")}) ÷ ${N} = ${f(r(mn, 5))} ≈ <b>${fmt(r(mn, 2), 2)}</b></p>`)
+        : PN(`Calculate the largest possible value that the mean of the ${c.v} could be, based on the data in the table. Round your answer to two decimal places.`, { v: r(mx, 2), dp: 2 }, `<p>The mean is largest when every score is at the top of its range (0.99, 1.99, ..., 8.99, 10.00).</p><p>(${fr.map((q, i) => `${q} × ${fmt(ups[i], 2)}`).filter((_, i) => fr[i]).join(" + ")}) ÷ ${N} = ${f(r(mx, 5))} ≈ <b>${fmt(r(mx, 2), 2)}</b></p>`),
+    ], "", 2, 3);
+  });
+
+  // 2025 Exam 2 Q1: values for two types, complete a table with the standard deviation of one type
+  const TWOTYPE_CTX = [
+    { lead: "The table below shows the prices in dollars, <i>price</i>, for a sample of 20 homes sold in an inner Melbourne suburb. The <i>type</i> of home sold is either an apartment or a house.", head: ["Price ($)", "Type"], types: ["apartment", "house"], lo: [340, 1100], hi: [800, 1600], k: 1000, v: "sale price ($)", w: "sale price", pre: "$" },
+    { lead: "The table below shows the time, in seconds, for a sample of 20 swimmers in a 100 m freestyle race. Each swimmer is either a junior or a senior.", head: ["Time (s)", "Group"], types: ["junior", "senior"], lo: [62, 55], hi: [80, 66], k: 0.1, v: "time (s)", w: "time", pre: "" },
+  ];
+  E2_STATS.push(function typeSd() {
+    const c = deal(TWOTYPE_CTX); const g = c.types.map((_, j) => { const a = Array.from({ length: 10 }, () => r(Math.round((c.lo[j] + Math.random() * (c.hi[j] - c.lo[j])) * (c.k === 1000 ? 1 : 10)) / (c.k === 1000 ? 1 : 10), 6)); return a.map((x) => (c.k === 1000 ? x * 1000 : x)).sort((x, y) => x - y); });
+    const dp = c.k === 1000 ? 0 : 1; const sds = g.map((a) => sd(a)); const ask = rnd(0, 1); const other = 1 - ask; const sdA = r(sds[ask], dp === 0 ? 0 : 2), sdO = r(sds[other], dp === 0 ? 0 : 2);
+    const more = sds[0] > sds[1] ? 0 : 1; const md = medianOf(g[other]); const fm = (x, d = dp) => (c.pre + fmt(x, d));
+    const rows = g[0].map((x) => [fm(x), c.types[0]]).concat(g[1].map((x) => [fm(x), c.types[1]]));
+    return item([`<p>${c.lead}</p>` + dataTbl(c.head, rows)], [
+      PN(`Determine the median ${c.w} of the ${c.types[other]}s.`, { v: md, dp: dpOf(r(md, 6)), pre: c.pre }, `<p>The ten ${c.types[other]} values in order: ${g[other].map((x) => fm(x)).join(", ")}</p><p>Median = mean of the 5th and 6th values = <b>${fm(md, dpOf(r(md, 6)))}</b></p>`),
+      PF(`Complete the table below by finding the standard deviation, ${dp === 0 ? "to the nearest whole number" : "correct to two decimal places"}, for the ${c.w} of the ${c.types[ask]}s in the sample.`, [cap(c.head[1]), `Standard deviation of ${c.v}`], [[c.types[other], fmt(sdO, dp === 0 ? 0 : 2)], [c.types[ask], { c: 0 }]], [{ v: sdA, dp: dp === 0 ? 0 : 2 }],
+        `<p>Enter the ten ${c.types[ask]} values into CAS: s<sub>x</sub> = ${f(r(sds[ask], 4))} ≈ <b>${fmt(sdA, dp === 0 ? 0 : 2)}</b></p><p class="tip">Use s<sub>x</sub>, not σ<sub>x</sub> (${fmt(psd(g[ask]), dp === 0 ? 0 : 2)}).</p>`),
+      PS(`Which ${c.head[1].toLowerCase()} of ${c.head[1] === "Type" ? "home" : "swimmer"} has the more variable ${c.w}, as measured by the standard deviation?`, c.types, more, `<p>${c.types[0]}: ${fmt(r(sds[0], 2), dp === 0 ? 0 : 2)}, ${c.types[1]}: ${fmt(r(sds[1], 2), dp === 0 ? 0 : 2)}. The larger standard deviation is for the <b>${c.types[more]}s</b>.</p>`),
+    ]);
+  });
+
+  // 2024 NHT Exam 2 Q1: a table of several variables for consecutive days; mean, standard deviation, median
+  const TIDE_CTX = [
+    { lead: "Data was collected to investigate the behaviour of tides in Sydney Harbour. The variables in this study were:", vars: [["Day", "the day number in the sample"], ["LLT", "the height of the lowest low tide for that day (in metres)"], ["HHT", "the height of the highest high tide for that day (in metres)"]], a: [0.2, 0.75], b: [1.4, 1.95], u: "metres", dp: 2, n: 14 },
+    { lead: "Data was collected on the weather in Ballarat. The variables in this study were:", vars: [["Day", "the day number in the sample"], ["MIN", "the minimum temperature for that day (in °C)"], ["MAX", "the maximum temperature for that day (in °C)"]], a: [4, 12], b: [15, 29], u: "°C", dp: 1, n: 14 },
+  ];
+  E2_STATS.push(function dayTable() {
+    const c = deal(TIDE_CTX); const n = c.n; const ph = Math.random() * 6; const A = Array.from({ length: n }, (_, i) => r(c.a[0] + (c.a[1] - c.a[0]) * (0.5 + 0.45 * Math.sin(ph + i / 2.2) + (Math.random() - 0.5) * 0.15), c.dp));
+    const B = A.map((x, i) => r(c.b[0] + (c.b[1] - c.b[0]) * (0.5 - 0.45 * Math.sin(ph + i / 2.2) + (Math.random() - 0.5) * 0.15), c.dp));
+    const [V1, V2] = [c.vars[1][0], c.vars[2][0]]; const which = Math.random() < 0.5 ? [B, V2] : [A, V1]; const other = which[0] === A ? [B, V2] : [A, V1];
+    const mu = mean(which[0]), s = sd(which[0]); const md = r(medianOf(other[0]), 6); const rg = r(Math.max(...other[0]) - Math.min(...other[0]), 6);
+    const dayHi = which[0].indexOf(Math.max(...which[0])) + 1;
+    return item([`<p>${c.lead}</p><ul class="vlist">${c.vars.map((v) => `<li><i>${v[0]}</i>: ${v[1]}</li>`).join("")}</ul><p>The table below displays the data collected for a sample of ${n} consecutive days.</p>` + dataTbl(["Day", `${V1} (${c.u === "metres" ? "m" : c.u})`, `${V2} (${c.u === "metres" ? "m" : c.u})`], A.map((x, i) => [String(i + 1), fmt(x, c.dp), fmt(B[i], c.dp)]))], [
+      PN(`For the <i>${which[1]}</i> values, calculate the mean, in ${c.u}. Round your answer to one decimal place.`, { v: r(mu, 1), dp: 1 }, `<p>x̄ = ${f(r(which[0].reduce((a, b) => a + b, 0), 4))} ÷ ${n} = ${f(r(mu, 5))} ≈ <b>${fmt(r(mu, 1), 1)}</b></p>`),
+      PN(`For the <i>${which[1]}</i> values, calculate the standard deviation, in ${c.u}. Round your answer to two decimal places.`, { v: r(s, 2), dp: 2 }, `<p>From CAS, s<sub>x</sub> = ${f(r(s, 5))} ≈ <b>${fmt(r(s, 2), 2)}</b></p>`),
+      PN(`Determine the median of the <i>${other[1]}</i> values.`, { v: md, dp: dpOf(md) }, `<p>In order: ${other[0].slice().sort((a, b) => a - b).map((x) => fmt(x, c.dp)).join(", ")}</p><p>14 values, so the median is the mean of the 7th and 8th values = <b>${f(md)}</b></p>`),
+      PN(`Determine the range of the <i>${other[1]}</i> values.`, { v: rg, dp: dpOf(rg) }, `<p>${fmt(Math.max(...other[0]), c.dp)} ${MINUS} ${fmt(Math.min(...other[0]), c.dp)} = <b>${f(rg)}</b></p>`),
+      PN(`On which day was the <i>${which[1]}</i> value largest?`, { v: dayHi, dp: 0 }, `<p>The largest <i>${which[1]}</i> value is ${fmt(Math.max(...which[0]), c.dp)}, on day <b>${dayHi}</b>.</p>`),
+    ], "", 2, 4);
+  });
+
+  // 2025 NHT Exam 2 Q1: a frequency table of a discrete variable, show the largest value is an outlier, construct the boxplot
+  const FREQBOX_CTX = [
+    { lead: "The table below shows the number of children per family, <i>children</i>, in 200 families.", v: "children", n: 200, xs: [1, 15] },
+    { lead: "The table below shows the number of goals scored, <i>goals</i>, by a hockey team in each of its games over several seasons.", v: "goals", n: 120, xs: [0, 12] },
+    { lead: "The table below shows the number of books read in a term, <i>books</i>, by each of 160 students.", v: "books", n: 160, xs: [0, 14] },
+  ];
+  E2_BOX.push(function freqBox() {
+    const c = deal(FREQBOX_CTX); const xs = []; for (let x = c.xs[0]; x <= c.xs[1]; x++) xs.push(x); const m = xs.length;
+    const w = xs.map((_, i) => (i >= m - 4 ? 0 : Math.max(0.2, 10 - i * (0.7 + Math.random() * 0.25)) + Math.random() * 2)); const sw = w.reduce((a, b) => a + b, 0);
+    const fr = w.map((x) => Math.round(x / sw * (c.n - 1))); fr[m - 1] = 1; let d = c.n - fr.reduce((a, b) => a + b, 0); fr[0] += d; if (fr[0] < 1) throw new Error("retry");
+    const data = xs.flatMap((x, i) => Array(fr[i]).fill(x)); const Q = quart(data); const iqr = r(Q.q3 - Q.q1, 6); const uf = r(Q.q3 + 1.5 * iqr, 6); const outs = [...new Set(data.filter((x) => x > uf || x < Q.q1 - 1.5 * iqr))];
+    if (!outs.includes(xs[m - 1]) || outs.length > 3) throw new Error("retry"); const body = data.filter((x) => !outs.includes(x)); const vals = [body[0], Q.q1, Q.med, Q.q3, body[body.length - 1]];
+    const xa = { a: 0, b: xs[m - 1] + 1, st: 1, mi: 1, sn: 0.5 }; const sp = { type: "box", x: xa, xlab: c.v, label: "grid for your boxplot" };
+    return item([`<p>${c.lead}</p>` + table([`<i>${c.v}</i>`, "frequency"], xs.map((x, i) => [String(x), String(fr[i])]), "vert")], [
+      PN(`Determine the median value of <i>${c.v}</i>.`, { v: Q.med, dp: dpOf(Q.med) }, `<p>n = ${c.n}, so the median is the mean of the ${ordW(c.n / 2)} and ${ordW(c.n / 2 + 1)} values. Running totals of the frequencies show both are ${f(Q.med) === f(Math.floor(Q.med)) ? f(Q.med) : "different"}: median = <b>${f(Q.med)}</b></p>`),
+      PN(`Determine the interquartile range (IQR) of <i>${c.v}</i>.`, { v: iqr, dp: dpOf(iqr) }, `<p>Q<sub>1</sub> is the median of the lowest ${c.n / 2} values = ${f(Q.q1)}; Q<sub>3</sub> is the median of the highest ${c.n / 2} values = ${f(Q.q3)}.</p><p>IQR = ${f(Q.q3)} ${MINUS} ${f(Q.q1)} = <b>${f(iqr)}</b></p>`),
+      PN(`A boxplot of this data has an outlier at ${xs[m - 1]}. Calculate the upper fence, which shows that the <i>${c.v}</i> value of ${xs[m - 1]} is an outlier.`, { v: uf, dp: dpOf(uf) }, `<p>Upper fence = Q<sub>3</sub> + 1.5 × IQR = ${f(Q.q3)} + 1.5 × ${f(iqr)} = <b>${f(uf)}</b></p><p>${xs[m - 1]} > ${f(uf)}, so ${xs[m - 1]} is an outlier.</p>`),
+      PD(`Construct a boxplot of <i>${c.v}</i> on the grid below, showing any outliers.`, "box", sp, { vals, outs: data.filter((x) => outs.includes(x)).filter((x, i, a) => a.indexOf(x) === i) },
+        `<p>Box: Q<sub>1</sub> = ${f(Q.q1)}, median = ${f(Q.med)}, Q<sub>3</sub> = ${f(Q.q3)}. Whiskers from ${f(vals[0])} to ${f(vals[4])} (the largest value that is not an outlier).</p><p>Outlier${outs.length > 1 ? "s" : ""}: ${outs.join(", ")}.</p>`, { marks: 2 }),
+    ], "", 0, 4);
+  });
+
+  // 2024 Exam 2 Q1c: construct a boxplot from a table of two-decimal values
+  const OLY_CTX = [
+    { lead: "The table below lists the Olympic year, <i>year</i>, and the gold medal-winning height for the men's high jump, <i>Mgold</i>, in metres, for each Olympic Games held from 1928 to 2024. No Olympic Games were held in 1940 or 1944, and the 2020 Olympic Games were held in 2021.", v: "Mgold", u: "m", a: 1.94, b: 2.39 },
+    { lead: "The table below lists the Olympic year, <i>year</i>, and the gold medal-winning distance for the men's long jump, <i>Mlong</i>, in metres, for each Olympic Games held from 1928 to 2024. No Olympic Games were held in 1940 or 1944.", v: "Mlong", u: "m", a: 7.40, b: 8.60 },
+  ];
+  const OLY_YEARS = [1928, 1932, 1936].concat(Array.from({ length: 20 }, (_, i) => 1948 + 4 * i));
+  E2_BOX.push(function tableBox() {
+    const c = deal(OLY_CTX); const yrs = OLY_YEARS.slice(pick([0, 4])); const n = yrs.length;
+    const v = yrs.map((y, i) => r(c.a + (c.b - c.a) * Math.min(1, Math.pow(i / (n - 1), 0.6) * (0.92 + Math.random() * 0.12)), 2));
+    const s = v.slice().sort((a, b) => a - b); const Q = quart(s); const iqr = r(Q.q3 - Q.q1, 6); const uf = Q.q3 + 1.5 * iqr, lf = Q.q1 - 1.5 * iqr; const outs = s.filter((x) => x > uf + 1e-9 || x < lf - 1e-9);
+    if (outs.length > 2 || new Set(s).size < n - 6) throw new Error("retry"); const body = s.filter((x) => !outs.includes(x)); const vals = [body[0], Q.q1, Q.med, Q.q3, body[body.length - 1]];
+    const st = (c.b - c.a) > 1 ? 0.2 : 0.04; const xa = { a: r(Math.floor(s[0] / st) * st, 6), b: r(Math.ceil((s[n - 1] + 0.001) / st) * st, 6), st, mi: st === 0.2 ? 0.05 : 0.01, sn: 0.01 };
+    const sp = { type: "box", x: xa, xlab: `${c.v} (${c.u})`, label: "grid for your boxplot", xdp: 2 };
+    return item([`<p>${c.lead} The values have been adapted for this exercise.</p>` + dataTbl(["<i>year</i>", `<i>${c.v}</i> (${c.u})`], yrs.map((y, i) => [y === 2020 && c.v === "Mgold" ? "2020" : String(y), fmt(v[i], 2)]))], [
+      PN(`Determine the median value of <i>${c.v}</i>, in metres.`, { v: Q.med, dp: 2 }, `<p>There are ${n} values, so the median is the ${ordW((n + 1) / 2)} value in order: <b>${fmt(Q.med, 2)}</b></p>`),
+      PD(`Construct a boxplot for the <i>${c.v}</i> data on the grid below${outs.length ? ", showing any outliers" : ""}.`, "box", sp, { vals, outs },
+        `<p>In order, with n = ${n}: minimum ${fmt(s[0], 2)}, Q<sub>1</sub> = ${fmt(Q.q1, 2)} (the ${ordW((Math.floor(n / 2) + 1) / 2)} value), median = ${fmt(Q.med, 2)}, Q<sub>3</sub> = ${fmt(Q.q3, 2)}, maximum ${fmt(s[n - 1], 2)}.</p><p>Fences: ${fmt(r(lf, 3), 3)} and ${fmt(r(uf, 3), 3)}. ${outs.length ? `${outs.map((x) => fmt(x, 2)).join(" and ")} ${outs.length === 1 ? "is an outlier, so the whisker stops at " : "are outliers, so the whisker stops at "}${fmt(outs[0] < Q.q1 ? vals[0] : vals[4], 2)}.` : "There are no outliers."}</p>`, { marks: 2 }),
+      PS(`Describe the shape of the distribution of <i>${c.v}</i>.`, SHAPES, Q.q3 - Q.med < Q.med - Q.q1 ? 2 : Q.q3 - Q.med > (Q.med - Q.q1) * 1.6 ? 1 : 0, `<p>Q<sub>3</sub> ${MINUS} median = ${fmt(r(Q.q3 - Q.med, 2), 2)} and median ${MINUS} Q<sub>1</sub> = ${fmt(r(Q.med - Q.q1, 2), 2)}. ${Q.q3 - Q.med < Q.med - Q.q1 ? "The lower part is longer, so the distribution is <b>negatively skewed</b>." : Q.q3 - Q.med > (Q.med - Q.q1) * 1.6 ? "The upper part is longer, so it is <b>positively skewed</b>." : "The two parts are similar, so it is <b>approximately symmetric</b>."}</p>`),
+    ], "", 2, 3);
+  });
+
+  // 2023 NHT Exam 2 Q2: a back-to-back stem plot with a decimal key; minimum, five-number summary
+  function backStemHTML(L, R, lab, key) {
+    const all = L.concat(R); const lo = Math.floor(Math.min(...all)), hi = Math.floor(Math.max(...all)); let rows = "";
+    for (let st = lo; st <= hi; st++) {
+      const l = L.filter((x) => Math.floor(x + 1e-9) === st).map((x) => Math.round((x - st) * 10)).sort((a, b) => b - a), rr = R.filter((x) => Math.floor(x + 1e-9) === st).map((x) => Math.round((x - st) * 10)).sort((a, b) => a - b);
+      rows += `<tr><td class="lv bl">${l.join(" ")}</td><td class="st bs">${st}</td><td class="lv">${rr.join(" ")}</td></tr>`;
+    }
+    return `<div class="stem-wrap"><p class="key">key: ${key}</p><table class="stemplot b2b"><thead><tr><td class="bl">${lab[0]} (n = ${L.length})</td><td></td><td>${lab[1]} (n = ${R.length})</td></tr></thead>${rows}</table></div>`;
+  }
+  const B2B_CTX = [
+    { lead: "The back-to-back ordered stem plot below shows the <i>foot width</i>, in cm, for each of the", groups: ["girls", "boys"], v: "<i>foot width</i>", u: "centimetres", a: [7.0, 10.0], b: [7.8, 10.9] },
+    { lead: "The back-to-back ordered stem plot below shows the <i>time</i>, in seconds, taken to run 50 m by each of the", groups: ["Year 7 students", "Year 12 students"], short: ["Year 7", "Year 12"], v: "<i>time</i>", u: "seconds", a: [7.0, 10.9], b: [6.0, 9.5] },
+  ];
+  E2_NUMD.push(function backStem() {
+    const c = deal(B2B_CTX); const nL = pick([17, 19, 21]), nR = pick([16, 18, 20]);
+    const mk = (n, [a, b]) => Array.from({ length: n }, () => r(a + (Math.random() * 0.6 + (Math.random() + Math.random()) * 0.2) * (b - a), 1)).sort((x, y) => x - y);
+    const tooWide = (a) => { const k = {}; a.forEach((x) => { k[Math.floor(x + 1e-9)] = (k[Math.floor(x + 1e-9)] || 0) + 1; }); return Math.max(...Object.values(k)) > 8; };
+    let L, R, t = 0; do { L = mk(nL, c.a); R = mk(nR, c.b); t++; } while ((tooWide(L) || tooWide(R)) && t < 200); if (tooWide(L) || tooWide(R)) throw new Error("retry"); const QL = quart(L), QR = quart(R); const ex = R[Math.floor(nR / 2)];
+    const key = `${Math.floor(ex)}|${Math.round((ex - Math.floor(ex)) * 10)} = ${fmt(ex, 1)}`;
+    const cells = [{ v: QR.min, dp: 1 }, { v: QR.q1, dp: dpOf(QR.q1) }, { v: QR.q3, dp: dpOf(QR.q3) }, { v: QR.max, dp: 1 }];
+    return item([`<p>${c.lead} ${nL} ${c.groups[0]} and the ${nR} ${c.groups[1]} in this investigation.</p>` + backStemHTML(L, R, c.short || c.groups, key)], [
+      PN(`Write down the minimum ${c.v}, in ${c.u}, for the ${c.groups[0]}.`, { v: QL.min, dp: 1 }, `<p>The leaves for the ${c.groups[0]} are on the left of the stem and are read from right to left. The smallest is on the lowest stem: <b>${fmt(QL.min, 1)}</b> ${c.u}.</p>`),
+      PF(`Use the information in the back-to-back stem plot above to complete the five-number summary for the ${c.groups[1]}.`, ["Min", "Q<sub>1</sub>", "Median", "Q<sub>3</sub>", "Max"], [[{ c: 0 }, { c: 1 }, f(QR.med), { c: 2 }, { c: 3 }]], cells,
+        `<p>${c.groups[1]} (n = ${nR}): minimum ${fmt(QR.min, 1)}, maximum ${fmt(QR.max, 1)}.</p><p>Q<sub>1</sub> = median of the lowest ${nR / 2} values = ${f(QR.q1)}; Q<sub>3</sub> = median of the highest ${nR / 2} values = ${f(QR.q3)}.</p>`, { marks: 2, partial: 2, plain: true }),
+      PN(`Determine the median ${c.v} for the ${c.groups[0]}.`, { v: QL.med, dp: dpOf(QL.med) }, `<p>n = ${nL}, so the median is the ${ordW((nL + 1) / 2)} value: <b>${f(QL.med)}</b></p>`),
+      PS(`Which group has the larger median ${c.v}?`, c.groups, QL.med > QR.med ? 0 : 1, `<p>Median for the ${c.groups[0]} = ${f(QL.med)}, for the ${c.groups[1]} = ${f(QR.med)}, so the <b>${QL.med > QR.med ? c.groups[0] : c.groups[1]}</b> have the larger median.</p>`),
+    ], "", 2, 3);
+  });
 
     /* =========================================================
      UNIT 4 MATRICES (7A to 7I)
@@ -5708,7 +6261,7 @@ details.grp>.grid{padding:12px}
           const a = q.ans; const right = optText(a, a.v); const seen = new Set([right]); const vals = [a.v];
           let cand = (q.dist || []).filter((v) => isFinite(v) && v !== 0).map((v) => (a.sf ? sigfig(v, a.sf) : r(v, a.dp)));
           cand = shuffle(cand);
-          for (const v of cand) { const t = optText(a, v); if (!seen.has(t) && (a.v < 0 || v >= 0) && !(v === 0 && a.v !== 0)) { seen.add(t); vals.push(v); } if (vals.length === 4) break; }
+          for (const v of cand) { const t = optText(a, v); if (!seen.has(t) && (a.v < 0 || v >= 0 || q.negOK) && !(v === 0 && a.v !== 0)) { seen.add(t); vals.push(v); } if (vals.length === 4) break; }
           let k = 1; while (vals.length < 4 && k < 20) { for (const v of near(a.v, a.dp, k)) { const t = optText(a, v); if (vals.length < 4 && !seen.has(t) && (a.v < 0 || v >= 0)) { seen.add(t); vals.push(v); } } k++; }
           if (vals.length < 4) continue;
           vals.sort((x, y) => x - y); q.options = vals.map((v) => optText(a, v)); q.correct = vals.indexOf(a.v);
@@ -5761,7 +6314,7 @@ details.grp>.grid{padding:12px}
     return { ok: false };
   }
 
-  const API = { SKILLS, GROUPS, AREAS, build, buildE2, buildExam, check, fmt, draw: DRAW, _r: r, _M: M, _permOrder: permOrder, _net: { planarG, flowG, randCut, project, cpa, preds, critPaths, allProjPaths, maxFlow, minCutBrute, mst, kruskalCheck, dijkstra, allPaths, assignAll, rowRed, colRed, zeroLines, hamPaths, walkKind, eulerTrail, isEulerTrail, degs, adjMat, bridges, connected, widest, crashAll, crashSet, drawClash, CCTX } };
+  const API = { SKILLS, GROUPS, AREAS, build, buildE2, buildExam, check, fmt, draw: DRAW, tab: TAB, _r: r, _M: M, _permOrder: permOrder, _net: { planarG, flowG, randCut, project, cpa, preds, critPaths, allProjPaths, maxFlow, minCutBrute, mst, kruskalCheck, dijkstra, allPaths, assignAll, rowRed, colRed, zeroLines, hamPaths, walkKind, eulerTrail, isEulerTrail, degs, adjMat, bridges, connected, widest, crashAll, crashSet, drawClash, CCTX } };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else root.GMEP = API;
 })(typeof window !== "undefined" ? window : globalThis);
 
@@ -5922,8 +6475,10 @@ const DRAW_HINT = {
   points: "Tap to place an X. Drag it to move it, or tap it again to remove it.",
   box: "Place the five values of the boxplot (the two whisker ends, Q1, the median and Q3). Drag a value to move it, or tap it again to remove it.",
   bars: "Tap inside an empty column at the height of the bar. Tap the top of a bar again to remove it.",
+  seg: "Tap the bar at each height where one segment ends and the next begins. The segments are shaded in the order of the key. Drag a line to move it, or tap it again to remove it.",
 };
 function partInput(p, k, val) {
+  if (p.kind === "tab") return `<div class="ftabw" id="pd${k}">${G.tab.html(p, k, val, "live")}</div>`;
   if (p.kind === "draw") return `<div class="draw" id="pd${k}" data-k="${k}">${p.mode === "box" ? `<div class="dtools">Tap the grid to place: <button class="sel" data-dm="v">a box value</button><button data-dm="o">an outlier</button></div>` : ""}${G.draw.svg(p, val, false)}<div class="dtools"><span class="dhint">${DRAW_HINT[p.mode]}</span><span class="dbtns"><button data-dundo>Undo</button><button data-dclear>Clear</button></span></div><div class="dread" id="pr${k}">${G.draw.read(p, val)}</div></div>`;
   if (p.kind === "num") return `<div class="ans"><div class="box" id="pb${k}">${p.ans.pre ? `<span class="u">${p.ans.pre}</span>` : ""}<input id="pi${k}" data-k="${k}" inputmode="decimal" autocomplete="off" placeholder="Answer" aria-label="Answer to part ${p.label}" value="${val !== undefined ? esc(val) : ""}">${p.ans.suf ? `<span class="u">${p.ans.suf}</span>` : ""}</div></div>`;
   if (p.kind === "sel") return `<div class="chips" id="pc${k}">${p.opts.map((o, j) => `<button class="chip ${val === j ? "sel" : ""}" data-k="${k}" data-j="${j}">${o}</button>`).join("")}</div>`;
@@ -5966,7 +6521,11 @@ function wireInputs(it) {
   A.querySelectorAll(".draw").forEach(D => wireDraw(D, it));
   A.querySelectorAll(".chip").forEach(b => b.onclick = () => { if (S.done) return; const k = +b.dataset.k; $("pc" + k).querySelectorAll(".chip").forEach(x => x.classList.toggle("sel", x === b)); setAns(k, +b.dataset.j); });
   A.querySelectorAll("input,textarea").forEach(inp => {
-    inp.oninput = () => setAns(+inp.dataset.k, inp.value);
+    inp.oninput = () => {
+      if (inp.dataset.c === undefined) return setAns(+inp.dataset.k, inp.value);
+      const k = +inp.dataset.k, n = it.parts[k].cells.length; const prev = S.ans[S.i] && S.ans[S.i][k];
+      const v = prev ? prev.slice() : Array(n).fill(""); v[+inp.dataset.c] = inp.value; setAns(k, v.some((x) => String(x).trim() !== "") ? v : undefined);
+    };
     if (inp.tagName === "INPUT") inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); if (!S.exam && !S.done && !$("checkBtn").disabled) check(); } };
   });
 }
@@ -5976,7 +6535,7 @@ function wireDraw(D, it) {
   const g = svg.querySelector(".dl"), hist = []; let boxMode = "v", drag = null;
   const cur = () => (S.ans[S.i] && S.ans[S.i][k]) || null;
   const clone = (v) => (v ? JSON.parse(JSON.stringify(v)) : null);
-  const empty = (v) => !v || (v.pts && !v.pts.length) || (v.vals && !v.vals.length && !v.outs.length) || (v.h && !Object.keys(v.h).length);
+  const empty = (v) => !v || (v.pts && !v.pts.length) || (v.vals && !v.vals.length && !v.outs.length) || (v.h && !Object.keys(v.h).length) || (v.cuts && !v.cuts.length);
   const put = (v) => { setAns(k, empty(v) ? undefined : v); g.innerHTML = G.draw.layer(p, v, false); $("pr" + k).innerHTML = G.draw.read(p, v); };
   const toSvg = (e) => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
   const nearest = (list, pos, q, lim) => { let bi = -1, bd = 1e9; list.forEach((a, i) => { const [x, y] = pos(a); const d = Math.hypot(x - q.x, y - q.y); if (d < bd) { bd = d; bi = i; } }); return bd <= lim ? bi : -1; };
@@ -5998,6 +6557,10 @@ function wireDraw(D, it) {
       const j = nearest(all, (a) => G.draw.pos(p, a[2], 0), { x: q.x, y: G.draw.pos(p, 0, 0)[1] }, 12);
       if (j >= 0) drag = { list: all[j][0], i: all[j][1], moved: false };
       else { const list = boxMode === "o" ? "outs" : "vals"; if (list === "vals" && v.vals.length >= 5) { $("pr" + k).innerHTML = "You already have five box values. Drag one to move it, or tap it to remove it."; return; } v[list].push(d[0]); drag = { list, i: v[list].length - 1, moved: true }; }
+    } else if (p.mode === "seg") {
+      v = v || { cuts: [] }; const cx = G.draw.pos(p, 0, 0)[0]; const j = nearest(v.cuts, (c) => G.draw.pos(p, 0, c), { x: cx, y: q.y }, 12);
+      if (j >= 0) drag = { list: "cuts", i: j, moved: false };
+      else { if (d[1] <= 0 || d[1] >= 100) return; if (v.cuts.length >= p.spec.cats.length - 1) { $("pr" + k).innerHTML = `You already have ${v.cuts.length} lines for ${p.spec.cats.length} segments. Drag a line to move it, or tap it to remove it.`; return; } v.cuts.push(d[1]); drag = { list: "cuts", i: v.cuts.length - 1, moved: true }; }
     } else if (p.mode === "bars") {
       if (p.spec.bars[d[0]] !== null) return; v = v || { h: {} };
       if (v.h[d[0]] !== undefined && Math.abs(v.h[d[0]] - d[1]) < 1e-9) { drag = { col: d[0], moved: false }; }
@@ -6007,7 +6570,7 @@ function wireDraw(D, it) {
   });
   svg.addEventListener("pointermove", (e) => {
     if (!drag || S.done) return; const q = toSvg(e), d = G.draw.pick(p, q.x, q.y); if (!d) return; const v = clone(cur()); if (!v) return;
-    if (drag.list) { if (v[drag.list][drag.i] === d[0]) return; v[drag.list][drag.i] = d[0]; }
+    if (drag.list) { const nv = p.mode === "seg" ? d[1] : d[0]; if (p.mode === "seg" && (nv <= 0 || nv >= 100)) return; if (v[drag.list][drag.i] === nv) return; v[drag.list][drag.i] = nv; }
     else if (drag.col !== undefined) { if (d[0] !== drag.col || v.h[drag.col] === d[1]) return; if (d[1] > 0) v.h[drag.col] = d[1]; else delete v.h[drag.col]; }
     else { if (same(v.pts[drag.i], d)) return; v.pts[drag.i] = d; }
     drag.moved = true; put(v);
@@ -6033,12 +6596,16 @@ function markPart(p, v) {
   if (p.kind === "num") { if (v === undefined || String(v).trim() === "") return { m: 0, msg: "No answer" }; const r = G.check({ ans: p.ans }, v); return { m: r.ok ? p.marks : 0, msg: r.msg }; }
   if (p.kind === "sel") return { m: v === p.correct ? p.marks : 0 };
   if (p.kind === "draw") return G.draw.mark(p, v);
+  if (p.kind === "tab") return G.tab.mark(p, v);
   return { m: null };   // self-marked
 }
 function partFeedback(p, k, v, res, selfVal, onSelf) {
   let h = "";
   if (p.kind === "txt") {
     h = `<div class="model"><h4>Model answer</h4>${p.model}${p.guide ? `<p class="guide">${p.guide}</p>` : ""}</div><div class="self">Your mark:${Array.from({ length: p.marks + 1 }, (_, j) => `<button data-self="${k}" data-v="${j}" class="${selfVal === j ? "sel" : ""}">${j}</button>`).join("")}<span>/ ${p.marks}</span></div>`;
+  } else if (p.kind === "tab") {
+    const ok = res.m === p.marks;
+    h = `<div class="pres ${ok ? "g" : "b"}">${ok ? "Correct." : res.msg === "No answer" ? "Not answered." : "Not quite. " + (res.msg || "")}${ok ? "" : " The correct values are shown in bold."} (${res.m}/${p.marks})</div><div class="sol">${wrapTables(p.sol)}</div>`;
   } else if (p.kind === "draw") {
     const ok = res.m === p.marks;
     h = `<div class="pres ${ok ? "g" : "b"}">${ok ? "Correct." : res.msg === "No answer" ? "Not answered." : "Not quite. " + (res.msg || "")} The correct answer is shown in green dashes. (${res.m}/${p.marks})</div><div class="sol">${wrapTables(p.sol)}</div>`;
@@ -6059,6 +6626,7 @@ function check() {
       if (p.kind === "sel") $("pc" + k).querySelectorAll(".chip").forEach((c, j) => { c.disabled = true; if (j === p.correct) c.classList.add("right"); else if (a && a[k] === j) c.classList.add("wrong"); });
       if (p.kind === "txt") $("pt" + k).readOnly = true;
       if (p.kind === "draw") $("pd" + k).innerHTML = G.draw.svg(p, a ? a[k] : undefined, true) + `<div class="dread">${G.draw.read(p, a ? a[k] : undefined)}</div>`;
+      if (p.kind === "tab") $("pd" + k).innerHTML = G.tab.html(p, k, a ? a[k] : undefined, "marked");
       $("pf" + k).innerHTML = partFeedback(p, k, a ? a[k] : undefined, res[k]);
     });
     wireSelf(() => S.marked[S.i], () => refreshNext());
@@ -6119,7 +6687,7 @@ function reviewItem(it, i) {
   if (it.kind === "e2") {
     body = `<div class="stem">${wrapTables(it.stim.join(""))}${it.fig || ""}</div>` + it.parts.map((p, k) => {
       const v = a ? a[k] : undefined; const yours = v === undefined || v === "" ? "<i>No answer</i>" : p.kind === "sel" ? esc(p.opts[v]) : p.kind === "draw" ? "" : esc(v);
-      const yourHtml = p.kind === "draw" ? `<div class="draw">${G.draw.svg(p, v, true)}<div class="dread">${G.draw.read(p, v)}</div></div>` : `<p style="margin:6px 0 0"><b>Your answer:</b> ${yours}</p>`;
+      const yourHtml = p.kind === "tab" ? `<div class="ftabw">${G.tab.html(p, k, v, "marked")}</div>` : p.kind === "draw" ? `<div class="draw">${G.draw.svg(p, v, true)}<div class="dread">${G.draw.read(p, v)}</div></div>` : `<p style="margin:6px 0 0"><b>Your answer:</b> ${yours}</p>`;
       return `<div class="part"><div class="pq"><span class="pl">${p.label}.</span><div>${p.prompt}</div><span class="mk">${marksTxt(p.marks)}</span></div>${yourHtml}${partFeedback(p, k, v, M.res[k], M.self[k])}</div>`;
     }).join("");
   } else {
@@ -6173,7 +6741,7 @@ function renderPreview() {
       it.parts.forEach(p => { if (p.kind === "num") p.answerText = (p.ans.pre || "") + G.fmt(p.ans.v, p.ans.dp) + (p.ans.suf || ""); });
       h += `<div class="qcard"><div class="qhead"><b>${sk.name} (${marksTxt(it.marks)})</b><span>type: ${gen.name}</span></div><div class="stem">${wrapTables(it.stim.join(""))}${it.fig || ""}</div>` +
         it.parts.map(p => `<div class="part"><div class="pq"><span class="pl">${p.label}.</span><div>${p.prompt}</div><span class="mk">${marksTxt(p.marks)}</span></div>` +
-          (p.kind === "draw" ? `<div class="draw">${G.draw.svg(p, G.draw.answer(p), true)}</div><div class="sol">${wrapTables(p.sol)}</div>` : p.kind === "txt" ? `<div class="model"><h4>Model answer</h4>${p.model}${p.guide ? `<p class="guide">${p.guide}</p>` : ""}</div>` : `<div class="pres g">Answer: ${p.kind === "num" ? p.answerText : p.opts[p.correct]}${p.kind === "sel" ? " (choices: " + p.opts.join(", ") + ")" : ""}</div><div class="sol">${wrapTables(p.sol)}${p.solFig || ""}</div>`) + `</div>`).join("") + `</div>`;
+          (p.kind === "tab" ? `<div class="ftabw">${G.tab.html(p, 0, null, "answer")}</div><div class="sol">${wrapTables(p.sol)}</div>` : p.kind === "draw" ? `<div class="draw">${G.draw.svg(p, G.draw.answer(p), true)}</div><div class="sol">${wrapTables(p.sol)}</div>` : p.kind === "txt" ? `<div class="model"><h4>Model answer</h4>${p.model}${p.guide ? `<p class="guide">${p.guide}</p>` : ""}</div>` : `<div class="pres g">Answer: ${p.kind === "num" ? p.answerText : p.opts[p.correct]}${p.kind === "sel" ? " (choices: " + p.opts.join(", ") + ")" : ""}</div><div class="sol">${wrapTables(p.sol)}${p.solFig || ""}</div>`) + `</div>`).join("") + `</div>`;
     }
   }
   $("pvBody").innerHTML = h;
