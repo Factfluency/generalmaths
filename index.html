@@ -179,6 +179,19 @@ table.dt.grid td{min-width:2.6em}
 .pal button{width:38px;height:38px;border-radius:9px;border:2px solid var(--line);background:#fff;font-weight:700;color:var(--navy);font-size:14px}
 .pal button.done{background:#dfe5f3;border-color:#dfe5f3}
 .pal button.cur{border-color:var(--yellow-d)}
+.pal .psec{flex-basis:100%;font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:6px 0 -2px}
+.pal .psec:first-child{margin-top:0}
+.readbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--yellow-l);border:1px solid #f0d77a;border-radius:12px;padding:12px 14px;margin-top:14px}
+.readbar p{margin:0;flex:1 1 260px}
+.readbar .go{margin:0;flex:0 0 auto;width:auto;padding-left:22px;padding-right:22px}
+#qcard.reading #answerArea{opacity:.6;pointer-events:none}
+.secb{width:100%;border-collapse:collapse;margin-top:14px;background:#fff;border-radius:var(--r);overflow:hidden;font-size:15px}
+.secb th,.secb td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.secb th{background:#eef1f7;color:var(--navy);font-size:13.5px}
+.secb .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.secb tr:last-child td{border-bottom:0;font-weight:700}
+.skill.exam.full{border-color:var(--yellow-d)}
+.skill.resume{background:var(--yellow-l);border-color:var(--yellow-d)}
 .timer.low{background:var(--bad);color:#fff}
 .warn{background:var(--yellow-l);border:1px solid #f0d77a;border-radius:12px;padding:12px 14px;margin-top:14px}
 .warn p{margin:0 0 10px}
@@ -302,6 +315,7 @@ details.grp>.grid{padding:12px}
   </div></div>
   <div class="prog"><i id="progbar" style="width:0"></i></div>
   <div class="wrap">
+    <div class="readbar hide" id="readBar"><p><b>Reading time.</b> Read every question now. You can move between questions, but you cannot answer until writing time starts.</p><button class="go" id="writeBtn">Start writing now</button></div>
     <div class="pal hide" id="palette"></div>
     <div class="qcard" id="qcard">
       <div class="qhead"><b id="qnum"></b><span id="qtag"></span></div>
@@ -324,6 +338,7 @@ details.grp>.grid{padding:12px}
   </div></header>
   <div class="wrap">
     <div class="score"><div class="big" id="rscore"></div><p id="rinfo"></p></div>
+    <div id="secBreak"></div>
     <div class="warn hide" id="selfNote"><p>Some answers are written responses. Compare yours with the model answer below and choose the marks you earned. Your score updates as you go.</p></div>
     <div class="actions"><button class="go" id="again">New set</button><button class="go navy" id="home2">Home</button></div>
     <div class="unit" style="margin-top:22px">Review your answers</div>
@@ -7747,6 +7762,24 @@ details.grp>.grid{padding:12px}
     return items.sort((x, y) => idx(x.skill) - idx(y.skill));
   }
 
+  /* full exams, as VCAA sets them: Exam 1 is 40 MC (Data 16, then 8 each for Finance, Matrices, Networks);
+     Exam 2 is 60 marks (Data 24, then 12 each). Each area's part is re-picked until it hits its marks exactly. */
+  const FULL_AREAS = ["data", "fin", "mat", "net"], FULL_MARKS = { data: 24, fin: 12, mat: 12, net: 12 };
+  function buildFull(which) {
+    const out = [];
+    for (const ar of FULL_AREAS) {
+      let best = null;
+      if (which === 1) best = buildExam(1, ar);
+      else for (let t = 0; t < 60; t++) {
+        const set = buildExam(2, ar), m = set.reduce((a, x) => a + x.marks, 0);
+        if (!best || Math.abs(m - FULL_MARKS[ar]) < Math.abs(best.m - FULL_MARKS[ar])) best = Object.assign(set, { m });
+        if (m === FULL_MARKS[ar]) break;
+      }
+      best.forEach((q) => { q.sec = ar; out.push(q); });
+    }
+    return out;
+  }
+
   /* ---------------- short-answer checking ---------------- */
   function check(q, input) {
     const s = String(input).trim().replace(/[\u2212\u2013\u2014]/g, "-").replace(/[\s,$%\u2009]/g, "");
@@ -7760,7 +7793,7 @@ details.grp>.grid{padding:12px}
     return { ok: false };
   }
 
-  const API = { SKILLS, GROUPS, AREAS, build, buildE2, buildExam, check, fmt, draw: DRAW, tab: TAB, _r: r, _M: M, _permOrder: permOrder, _net: { planarG, flowG, randCut, project, cpa, preds, critPaths, allProjPaths, maxFlow, minCutBrute, mst, kruskalCheck, dijkstra, allPaths, assignAll, rowRed, colRed, zeroLines, hamPaths, walkKind, eulerTrail, isEulerTrail, degs, adjMat, bridges, connected, widest, crashAll, crashSet, drawClash, CCTX } };
+  const API = { SKILLS, GROUPS, AREAS, build, buildE2, buildExam, buildFull, check, fmt, draw: DRAW, tab: TAB, _r: r, _M: M, _permOrder: permOrder, _net: { planarG, flowG, randCut, project, cpa, preds, critPaths, allProjPaths, maxFlow, minCutBrute, mst, kruskalCheck, dijkstra, allPaths, assignAll, rowRed, colRed, zeroLines, hamPaths, walkKind, eulerTrail, isEulerTrail, degs, adjMat, bridges, connected, widest, crashAll, crashSet, drawClash, CCTX } };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else root.GMEP = API;
 })(typeof window !== "undefined" ? window : globalThis);
 
@@ -7779,6 +7812,8 @@ const MIXES = [{ id: "mixed", area: "data", code: "Mixed", name: "Mixed practice
   { id: "mixednet", area: "net", code: "Mixed", name: "Mixed practice: all of Networks", blurb: "Questions from every Networks and decision mathematics skill, in random order" }];
 const MIXED = MIXES[0]; const isMix = (id) => MIXES.some(m => m.id === id); const mixOf = (id) => MIXES.find(m => m.id === id);
 const EXAMS = [
+  { id: "exam1full", code: "Full exam", full: true, name: "Full Exam 1: multiple choice", blurb: "40 questions across all four areas, as in the VCAA exam: Data analysis 1 to 16, Recursion and financial modelling 17 to 24, Matrices 25 to 32, Networks 33 to 40. 15 minutes reading time, then 90 minutes.", mins: 90, read: 15 },
+  { id: "exam2full", code: "Full exam", full: true, name: "Full Exam 2: short answer", blurb: "60 marks across all four areas, as in the VCAA exam: Data analysis 24 marks, then 12 marks each for Recursion and financial modelling, Matrices and Networks. 15 minutes reading time, then 90 minutes.", mins: 90, read: 15 },
   { id: "exam1", code: "Exam 1", name: "Exam 1: Data analysis section", blurb: "16 multiple-choice questions in 36 minutes, the Data analysis share of Exam 1. Answers and solutions at the end.", n: 16, mins: 36 },
   { id: "exam2", code: "Exam 2", name: "Exam 2: Data analysis section", blurb: "About 24 marks of short-answer questions in 36 minutes, the Data analysis share of Exam 2. Mark your written answers at the end.", mins: 36 },
   { id: "exam1f", code: "Exam 1", area: "fin", name: "Exam 1: Recursion and financial modelling section", blurb: "8 multiple-choice questions in 18 minutes, the finance share of Exam 1. Answers and solutions at the end.", mins: 18 },
@@ -7826,8 +7861,10 @@ function renderHome() {
   h += SOON.map(([nm, b]) => `<div class="area-off" title="${b}">${nm}<span class="cnt">Coming soon</span></div>`).join("");
   $("areas").innerHTML = h;
   $("areas").querySelectorAll("details[data-ui]").forEach(d => d.addEventListener("toggle", () => { ui[d.dataset.ui] = d.open; saveUi(); }));
-  $("exams").innerHTML = EXAMS.map(e => `<button class="skill exam" data-exam="${e.id}"><div class="row"><span class="code">${e.code}</span><span class="pill">${e.mins} minutes</span></div><h3>${e.name}</h3><p>${e.blurb}</p><div class="stats">${pills(e.id)}</div></button>`).join("") +
-    `<div class="soon"><b>Full Exam 1 and Exam 2</b>40 questions in 90 minutes, and 60 marks in 90 minutes, across all four areas. Coming next, now that all four areas are built.</div>`;
+  const xcard = (e) => `<button class="skill exam ${e.full ? "full" : ""}" data-exam="${e.id}"><div class="row"><span class="code">${e.code}</span><span class="pill">${e.read ? e.read + " + " : ""}${e.mins} minutes</span></div><h3>${e.name}</h3><p>${e.blurb}</p><div class="stats">${pills(e.id)}</div></button>`;
+  const sv = loadRun(), svE = sv && EXAMS.find(e => e.id === sv.skill);
+  const resume = svE ? `<button class="skill resume" data-resume="1"><div class="row"><span class="code">Unfinished</span><span class="pill">${sv.reading ? "in reading time" : fmtT(sv.limit - (Date.now() - sv.t0)) + " left"}</span></div><h3>Resume: ${svE.name}</h3><p>Your answers so far are saved on this device. The clock kept running while the exam was closed, as it would in a real exam.</p></button>` : "";
+  $("exams").innerHTML = resume + EXAMS.filter(e => e.full).map(xcard).join("") + `<div class="soon" style="grid-column:1/-1;background:none;border:0;padding:4px 0 0"><b>One area at a time</b>Each area's share of Exam 1 and Exam 2, with the same timing per question as the real exams.</div>` + EXAMS.filter(e => !e.full).map(xcard).join("");
 }
 function setAll(open) { document.querySelectorAll("#areas details").forEach(d => { d.open = open; ui[d.dataset.ui] = open; }); saveUi(); }
 $("openAll").onclick = () => setAll(true); $("closeAll").onclick = () => setAll(false);
@@ -7861,8 +7898,9 @@ function openSetup(id) {
   renderLens(); $("setup").classList.add("on");
 }
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-skill],[data-exam],[data-mode],[data-len],[data-close],[data-formula],[data-scores],[data-home]"); if (!t) return;
-  if (t.dataset.skill) openSetup(t.dataset.skill);
+  const t = e.target.closest("[data-resume],[data-skill],[data-exam],[data-mode],[data-len],[data-close],[data-formula],[data-scores],[data-home]"); if (!t) return;
+  if (t.dataset.resume) resumeRun();
+  else if (t.dataset.skill) openSetup(t.dataset.skill);
   else if (t.dataset.exam) startExam(t.dataset.exam);
   else if (t.dataset.mode) { sel.mode = t.dataset.mode; document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("sel", b === t)); renderLens(); }
   else if (t.dataset.len) { sel.len[sel.mode] = +t.dataset.len; renderLens(); }
@@ -7901,15 +7939,33 @@ function begin(o) {
   const ex = !!S.exam;
   $("palette").classList.toggle("hide", !ex); $("xActions").classList.toggle("hide", !ex); $("finishRow").classList.toggle("hide", !ex);
   $("pActions").classList.toggle("hide", ex); $("finishWarn").classList.add("hide");
-  render();
+  render(); saveRun();
 }
 $("start").onclick = () => { $("setup").classList.remove("on"); begin({ skill: sel.skill, mode: sel.mode, items: makeSet(sel.skill, sel.mode, sel.len[sel.mode]) }); };
 function startExam(id) {
   const E = EXAMS.find(e => e.id === id);
-  const one = id.startsWith("exam1"); begin({ skill: id, mode: one ? "mc" : "e2", exam: E, items: G.buildExam(one ? 1 : 2, E.area || "data"), limit: E.mins * 60000 });
+  const one = id.startsWith("exam1"), items = E.full ? G.buildFull(one ? 1 : 2) : G.buildExam(one ? 1 : 2, E.area || "data");
+  begin({ skill: id, mode: one ? "mc" : "e2", exam: E, items, limit: E.mins * 60000, reading: !!E.read, r0: Date.now() });
+}
+/* reading time: questions can be read and moved between, but not answered */
+function startWriting() { if (!S || !S.reading) return; S.reading = false; S.t0 = Date.now(); render(); timer(); saveRun(); }
+$("writeBtn").onclick = startWriting;
+/* an unfinished timed exam is kept on this device (its own key) so closing the tab does not lose it */
+const RUNKEY = "gmep_exam_v1";
+function saveRun() { if (!S || !S.exam || S.finished) return; try { localStorage.setItem(RUNKEY, JSON.stringify({ skill: S.skill, mode: S.mode, items: S.items, ans: S.ans, i: S.i, t0: S.t0, limit: S.limit, reading: S.reading, r0: S.r0 })); } catch (e) {} }
+function dropRun() { try { localStorage.removeItem(RUNKEY); } catch (e) {} }
+function loadRun() { try { const v = JSON.parse(localStorage.getItem(RUNKEY) || "null"); return v && v.items && EXAMS.some(e => e.id === v.skill) ? v : null; } catch (e) { return null; } }
+function resumeRun() {
+  const v = loadRun(); if (!v) { renderHome(); return; }
+  const E = EXAMS.find(e => e.id === v.skill);
+  if (v.reading && Date.now() - v.r0 >= E.read * 60000) { v.t0 = v.r0 + E.read * 60000; v.reading = false; }   // reading time ran out while closed
+  const un = (x) => (x === null ? undefined : x);   // JSON turns unanswered (undefined) into null
+  v.ans = (v.ans || []).map((a) => (Array.isArray(a) ? a.map(un) : un(a)));
+  begin(Object.assign(v, { exam: E, marked: [] }));
 }
 function timer() {
   if (!S) return;
+  if (S.reading) { const left = S.exam.read * 60000 - (Date.now() - S.r0); $("timer").textContent = "Reading " + fmtT(left); $("timer").classList.remove("low"); if (left <= 0) { S.reading = false; S.t0 = S.r0 + S.exam.read * 60000; render(); saveRun(); } return; }
   if (S.limit) { const left = S.limit - (Date.now() - S.t0); $("timer").textContent = fmtT(left) + " left"; $("timer").classList.toggle("low", left < 5 * 60000); if (left <= 0) finishExam(); }
   else { $("timer").textContent = fmtT(Date.now() - S.t0); $("timer").classList.remove("low"); }
 }
@@ -7937,7 +7993,7 @@ function renderE2(it, vals) {
 function render() {
   const it = S.items[S.i], n = S.items.length, ex = !!S.exam;
   $("qcount").textContent = `Question ${S.i + 1} of ${n}`;
-  $("qskill").textContent = ex ? S.exam.name : (isMix(S.skill) ? "Mixed practice" : skillName(S.skill)) + " · " + MODE_NAME[S.mode];
+  $("qskill").textContent = ex ? S.exam.name + (it.sec ? " · " + G.AREAS[it.sec].name : "") : (isMix(S.skill) ? "Mixed practice" : skillName(S.skill)) + " · " + MODE_NAME[S.mode];
   $("progbar").style.width = ((ex ? S.ans.filter(a => a !== undefined).length : S.i) / n * 100) + "%";
   $("qnum").textContent = `Question ${S.i + 1}` + (it.kind === "e2" ? ` (${marksTxt(it.marks)})` : "");
   $("qtag").textContent = skillName(it.skill);
@@ -7949,23 +8005,27 @@ function render() {
     const cur = S.ans[S.i];
     $("answerArea").innerHTML = `<div class="opts">${it.options.map((o, i) => `<button class="opt ${cur === i ? "sel" : ""}" data-i="${i}"><span class="L">${"ABCD"[i]}</span><span>${o}</span></button>`).join("")}</div>`;
   }
-  wireInputs(it);
+  wireInputs(it); readingLock();
   if (ex) {
-    $("palette").innerHTML = S.items.map((_, i) => `<button class="${i === S.i ? "cur" : ""} ${answered(i) ? "done" : ""}" data-go="${i}">${i + 1}</button>`).join("");
-    $("palette").querySelectorAll("[data-go]").forEach(b => b.onclick = () => { S.i = +b.dataset.go; render(); });
+    $("palette").innerHTML = S.items.map((q, i) => (q.sec && (i === 0 || S.items[i - 1].sec !== q.sec) ? `<span class="psec">${G.AREAS[q.sec].name}</span>` : "") + `<button class="${i === S.i ? "cur" : ""} ${answered(i) ? "done" : ""}" data-go="${i}">${i + 1}</button>`).join("");
+    $("palette").querySelectorAll("[data-go]").forEach(b => b.onclick = () => { S.i = +b.dataset.go; render(); saveRun(); });
     $("prevBtn").disabled = S.i === 0; $("fwdBtn").disabled = S.i === n - 1;
   } else {
     S.done = false; S.qt0 = Date.now();
     $("nextBtn").classList.add("hide"); $("checkBtn").classList.remove("hide"); updateCheck();
   }
 }
+function readingLock() {
+  const r = !!(S && S.reading); $("readBar").classList.toggle("hide", !r); $("qcard").classList.toggle("reading", r); $("finishRow").classList.toggle("hide", !S.exam || r);
+  if (r) $("answerArea").querySelectorAll("input,textarea,button").forEach(x => { x.disabled = true; x.tabIndex = -1; });
+}
 function answered(i) { const a = S.ans[i], it = S.items[i]; if (a === undefined) return false; if (it.kind !== "e2") return true; return it.parts.some((_, k) => a[k] !== undefined && a[k] !== ""); }
-function setAns(k, v) { const it = S.items[S.i]; if (it.kind === "e2") { S.ans[S.i] = S.ans[S.i] || []; S.ans[S.i][k] = v; } else S.ans[S.i] = v; if (S.exam) { const b = $("palette").querySelector(`[data-go="${S.i}"]`); if (b) b.classList.toggle("done", answered(S.i)); } updateCheck(); }
+function setAns(k, v) { if (S.reading) return; const it = S.items[S.i]; if (it.kind === "e2") { S.ans[S.i] = S.ans[S.i] || []; S.ans[S.i][k] = v; } else S.ans[S.i] = v; if (S.exam) { const b = $("palette").querySelector(`[data-go="${S.i}"]`); if (b) b.classList.toggle("done", answered(S.i)); saveRun(); } updateCheck(); }
 function wireInputs(it) {
   const A = $("answerArea");
-  A.querySelectorAll(".opt").forEach(b => b.onclick = () => { if (S.done) return; A.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b)); setAns(0, +b.dataset.i); });
+  A.querySelectorAll(".opt").forEach(b => b.onclick = () => { if (S.done || S.reading) return; A.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b)); setAns(0, +b.dataset.i); });
   A.querySelectorAll(".draw").forEach(D => wireDraw(D, it));
-  A.querySelectorAll(".chip").forEach(b => b.onclick = () => { if (S.done) return; const k = +b.dataset.k; $("pc" + k).querySelectorAll(".chip").forEach(x => x.classList.toggle("sel", x === b)); setAns(k, +b.dataset.j); });
+  A.querySelectorAll(".chip").forEach(b => b.onclick = () => { if (S.done || S.reading) return; const k = +b.dataset.k; $("pc" + k).querySelectorAll(".chip").forEach(x => x.classList.toggle("sel", x === b)); setAns(k, +b.dataset.j); });
   A.querySelectorAll("input,textarea").forEach(inp => {
     inp.oninput = () => {
       if (inp.dataset.c === undefined) return setAns(+inp.dataset.k, inp.value);
@@ -7990,7 +8050,7 @@ function wireDraw(D, it) {
   D.querySelector("[data-dundo]").onclick = () => { if (S.done || !hist.length) return; put(hist.pop()); };
   D.querySelector("[data-dclear]").onclick = () => { if (S.done || empty(cur())) return; hist.push(clone(cur())); put(null); };
   svg.addEventListener("pointerdown", (e) => {
-    if (S.done) return; const q = toSvg(e), d = G.draw.pick(p, q.x, q.y); if (!d) return;
+    if (S.done || S.reading) return; const q = toSvg(e), d = G.draw.pick(p, q.x, q.y); if (!d) return;
     e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (_) {}
     const before = clone(cur()); let v = clone(cur());
     if (p.mode === "line" || p.mode === "points") {
@@ -8105,12 +8165,12 @@ function refreshNext() {
 }
 function next() { if (S.i >= S.items.length - 1) return finishPractice(); S.i++; render(); window.scrollTo(0, 0); }
 $("checkBtn").onclick = check; $("nextBtn").onclick = next;
-$("prevBtn").onclick = () => { if (S.i > 0) { S.i--; render(); window.scrollTo(0, 0); } };
-$("fwdBtn").onclick = () => { if (S.i < S.items.length - 1) { S.i++; render(); window.scrollTo(0, 0); } };
+$("prevBtn").onclick = () => { if (S.i > 0) { S.i--; render(); saveRun(); window.scrollTo(0, 0); } };
+$("fwdBtn").onclick = () => { if (S.i < S.items.length - 1) { S.i++; render(); saveRun(); window.scrollTo(0, 0); } };
 let quitArm = 0;
 $("quit").onclick = () => {
-  if ((S.ans.length || S.marked.length) && Date.now() - quitArm > 3000) { quitArm = Date.now(); $("qskill").textContent = "Tap × again to quit. This set will not be saved."; return; }
-  clearInterval(tick); S = null; quitArm = 0; renderHome(); show("home");
+  if ((S.ans.length || S.marked.length) && Date.now() - quitArm > 3000) { quitArm = Date.now(); $("qskill").textContent = "Tap × again to quit. " + (S.exam ? "This exam and your answers will be deleted." : "This set will not be saved."); return; }
+  clearInterval(tick); if (S && S.exam) dropRun(); S = null; quitArm = 0; renderHome(); show("home");
 };
 $("finishBtn").onclick = () => { const left = S.items.filter((_, i) => !answered(i)).length; $("finishMsg").textContent = left ? `You have ${left} question${left === 1 ? "" : "s"} with no answer. Finish anyway?` : "Finish the exam and see your results?"; $("finishWarn").classList.remove("hide"); $("finishWarn").scrollIntoView({ block: "center" }); };
 $("finishNo").onclick = () => $("finishWarn").classList.add("hide");
@@ -8120,7 +8180,7 @@ $("finishYes").onclick = finishExam;
 function totals() { let g = 0, o = 0; S.items.forEach((it, i) => { const [a, b] = itemScore(it, S.marked[i]); g += a; o += b; }); return [g, o]; }
 function finishPractice() { clearInterval(tick); const [g, o] = totals(); S.entry = logScore(S.skill, S.mode, Math.round(g / o * 100), g, o); showResults(); }
 function finishExam() {
-  if (!S || S.finished) return; S.finished = true; clearInterval(tick); S.used = Date.now() - S.t0;
+  if (!S || S.finished) return; S.finished = true; clearInterval(tick); dropRun(); S.used = Math.min(S.limit, Date.now() - S.t0);
   S.items.forEach((it, i) => {
     const a = S.ans[i];
     S.marked[i] = it.kind === "e2" ? { res: it.parts.map((p, k) => markPart(p, a ? a[k] : undefined)), self: [] } : { ok: a === it.correct };
@@ -8147,10 +8207,17 @@ function scoreHead() {
   $("rscore").innerHTML = `${g}<small> / ${o}</small>`;
   const ms = S.exam ? S.used : Date.now() - S.t0;
   let info = `${pct}% in ${fmtT(ms)}.`;
-  if (S.exam) info += ` Time allowed: ${S.exam.mins} minutes.`;
+  if (S.exam) info += ` Time allowed: ${S.exam.mins} minutes${S.exam.read ? `, after ${S.exam.read} minutes reading time` : ""}.`;
   else if (S.mode === "mc") info += ` Exam 1 pace is about 2 min 15 s per question; you averaged ${fmtT(ms / S.items.length)}.`;
   else info += ` Exam 2 pace is about 1.5 minutes per mark.`;
-  $("rinfo").textContent = info; return [g, o, pct];
+  $("rinfo").textContent = info;
+  let sb = "";
+  if (S.exam && S.exam.full) {
+    const by = {}; S.items.forEach((it, i) => { const [a, b] = itemScore(it, S.marked[i]); const k = it.sec; by[k] = by[k] || [0, 0]; by[k][0] += a; by[k][1] += b; });
+    const unit = S.mode === "mc" ? "Questions right" : "Marks";
+    sb = `<table class="secb"><tr><th>Area</th><th class="n">${unit}</th><th class="n">%</th></tr>` + Object.keys(by).map(k => `<tr><td>${G.AREAS[k].name}</td><td class="n">${by[k][0]} / ${by[k][1]}</td><td class="n">${Math.round(by[k][0] / by[k][1] * 100)}%</td></tr>`).join("") + `<tr><td>Total</td><td class="n">${g} / ${o}</td><td class="n">${pct}%</td></tr></table>`;
+  }
+  $("secBreak").innerHTML = sb; return [g, o, pct];
 }
 function showResults() {
   $("rtitle").textContent = S.exam ? "Exam finished" : "Practice complete";
