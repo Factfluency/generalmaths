@@ -392,6 +392,7 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
 .keep label{display:block;font-size:14px;font-weight:600;color:var(--navy);margin-bottom:4px}
 .keep input:not([type=file]){width:100%;max-width:320px;display:block;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;margin-bottom:10px}
 .keep .simbtn{margin-right:8px}.keep .simbtn.line{background:#fff;box-shadow:inset 0 0 0 1.5px var(--navy)}
+.go.line{background:#fff;box-shadow:inset 0 0 0 2px var(--navy);margin-top:10px}.prnote{margin:8px 0 0;text-align:center;font-size:13.5px;color:var(--muted)}
 #paper{display:none}
 @media print{
   @page{margin:14mm}
@@ -401,6 +402,35 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
   #paper h1{font-size:17pt;margin:0 0 2pt;color:#1e2a4a}#paper h2{font-size:12.5pt;margin:12pt 0 4pt;color:#1e2a4a;break-after:avoid}
   #paper p{margin:0 0 4pt}#paper th:not(:first-child){width:15%}#paper table{table-layout:fixed;width:100%;border-collapse:collapse}#paper th,#paper td{border:.6pt solid #999;padding:3pt 5pt;text-align:left}#paper th{background:#eee}
   #paper .n{text-align:right;white-space:nowrap}#paper tr{break-inside:avoid}
+}
+@media print{
+  @page{margin:14mm 15mm 16mm;@bottom-center{content:"Page " counter(page) " of " counter(pages);font:9pt Arial,sans-serif;color:#555}}
+  body.sheetp>*:not(#paper){display:none!important}
+  body.sheetp{font:11pt/1.4 Arial,sans-serif}
+  body.sheetp #paper{display:block;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ph{border-bottom:3pt solid #ffde59;padding-bottom:6pt;margin-bottom:8pt}
+  .ph .k{font-size:9.5pt;color:#444}
+  .sheetp #paper h1{font-size:18pt;margin:0;line-height:1.2}
+  .ph .ln{display:flex;gap:16pt;margin-top:12pt;font-size:10.5pt}.ph .ln span{flex:1;border-bottom:.7pt solid #555;padding-bottom:1pt}.ph .ln span.s{flex:0 0 112pt}
+  .sheetp #paper h2{font-size:12.5pt;background:#fff6d1;border-left:4pt solid #ffde59;padding:4pt 8pt;margin:14pt 0 8pt}
+  .pq1{margin:0 0 16pt;break-inside:avoid}
+  .pq1.long{break-inside:auto}.pq1.long .pst,.pq1.long .pp{break-inside:avoid}.pq1.long .pst{break-after:avoid}
+  .pq1 .qn{display:flex;justify-content:space-between;font-weight:700;color:#1e2a4a;margin-bottom:3pt;break-after:avoid}.qn span,.pp .m1{font-weight:400;font-size:9.5pt;color:#444;white-space:nowrap}
+  .sheetp #paper sup,.sheetp #paper sub{line-height:0}
+  .pq1 p{margin:0 0 5pt!important}.pq1 .eq,.pq1 .data,.pq1 .mxp{background:none!important}
+  .pq1 .mxp{padding:2pt;margin:2pt 0 6pt;overflow:visible}.pq1 .tscroll{overflow:visible}
+  .sheetp #paper .pq1 table.dt th,.sheetp #paper .pq1 table.dt td{padding:1.5pt 6pt}.sheetp #paper .pq1 table.dt td{min-width:26pt}.sheetp #paper .pq1 table.dt{margin-bottom:6pt}
+  .pq1 svg.fig{max-width:400pt;max-height:270pt;margin:4pt auto 8pt;overflow:visible}
+  .sheetp #paper .pq1 table{width:auto;table-layout:auto}.sheetp #paper .pq1 th:not(:first-child){width:auto}
+  .sheetp #paper .pq1 table.stemplot td{border-top:0;border-bottom:0;border-left:0}
+  .sheetp #paper .pq1 table.stemplot td:not(.st){border-right:0}
+  .po{display:grid;gap:5pt;margin:5pt 0 0 4pt}.po.two{grid-template-columns:1fr 1fr}.po.four{grid-template-columns:repeat(4,1fr)}
+  .po>div{display:flex;gap:7pt;align-items:center;break-inside:avoid}.po>div>b{flex:none;width:15pt;height:15pt;border:.8pt solid #444;border-radius:50%;display:grid;place-items:center;font-size:8.5pt}
+  .pp{margin:0 0 10pt}.pp .pt{display:flex;gap:7pt;margin-bottom:2pt}.pp .pt>div{flex:1}.pp .pt>b{color:#1e2a4a}
+  .wl{height:21pt;border-bottom:.6pt solid #999;margin-left:16pt}.an{display:flex;justify-content:flex-end;align-items:flex-end;height:26pt;font-size:10pt}.an i{display:inline-block;width:110pt;border-bottom:.9pt solid #000;margin:0 5pt;height:1em}
+  .cc{display:flex;flex-wrap:wrap;gap:6pt 10pt;margin:5pt 0 0 16pt}.cc span{border:.8pt solid #444;border-radius:12pt;padding:2pt 10pt}
+  .solp{break-before:page}.solp .pq1{break-inside:auto;margin-bottom:10pt;padding-bottom:6pt;border-bottom:.5pt solid #ccc}.solp .ps{break-inside:avoid;margin:0 0 5pt}.solp .ps .al{font-weight:700;color:#1e7b4b}.solp svg.fig{max-width:300pt!important;max-height:190pt}.solp .guide{color:#444;font-size:9.5pt}
+  .solp .cpx{margin:3pt 0;font-size:10pt;color:#222}.solp .cpx b{color:#1e2a4a}
 }
 </style>
 </head>
@@ -528,6 +558,8 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
   <div class="seg" id="lenSeg"></div>
   <div class="hide" id="mixLen"></div>
   <button class="go" id="start">Start practice</button>
+  <button class="go line" id="printSet">Print this set</button>
+  <p class="prnote">Fresh questions each time, with worked solutions on separate pages at the end.</p>
   <button class="ghost" data-close>Cancel</button>
 </div></div>
 
@@ -9294,7 +9326,27 @@ function paperHTML() {
   return h + (any ? `<p style="margin-top:8pt">Results count every question finished on this device. Written answers are marked by the student.</p>` : `<p>No results yet.</p>`);
 }
 $("printBtn").onclick = () => { $("paper").innerHTML = paperHTML(); document.body.classList.add("paper"); window.print(); };
-window.addEventListener("afterprint", () => { document.body.classList.remove("paper"); $("paper").innerHTML = ""; });
+window.addEventListener("afterprint", () => { if (!document.body.classList.contains("paper")) return; document.body.classList.remove("paper"); $("paper").innerHTML = ""; });
+/* a printed practice set: the questions with room to write, then worked solutions from a new page */
+function sheetHTML(skill, items) {
+  const plain = (h) => String(h).replace(/<[^>]+>/g, ""), sk = isMix(skill) ? mixOf(skill) : SK.find(s => s.id === skill), tot = items.reduce((a, q) => a + (q.kind === "e2" ? q.marks : 1), 0);
+  const lines = (n) => '<div class="wl"></div>'.repeat(n);
+  const qmc = (q, n) => { const fig = q.options.some(o => /<svg|class="mx/.test(o)), len = Math.max(...q.options.map(o => plain(o).length)); return `<div class="pq1"><div class="qn">Question ${n}<span>1 mark</span></div>${wrapTables(stemFig(q))}<div class="po ${fig ? "two" : len < 16 ? "four" : len < 38 ? "two" : ""}">${q.options.map((o, i) => `<div><b>${"ABCD"[i]}</b><span>${o}</span></div>`).join("")}</div></div>`; };
+  const room = (p) => p.kind === "draw" ? `<div class="draw">${G.draw.svg(p, undefined, false)}</div>` : p.kind === "tab" ? `<div class="ftabw">${G.tab.html(p, 0, undefined, "live").replace(/<input[^>]*>/g, "&emsp;&emsp;&emsp;")}</div>`
+    : p.kind === "sel" ? `<div class="cc">${p.opts.map(o => `<span>${o}</span>`).join("")}</div>` : p.kind === "num" ? lines(p.marks + 1) + `<div class="an">Answer: ${p.ans.pre || ""}<i></i>${p.ans.suf || ""}</div>` : lines(/class="mx/.test(p.model) ? 4 : p.marks * 2 + 1);
+  const qe2 = (q, n) => `<div class="pq1 long"><div class="qn">Question ${n}<span>${marksTxt(q.marks)}</span></div><div class="pst">${wrapTables(q.stim.join(""))}${q.fig || ""}</div>${q.parts.map(p => `<div class="pp"><div class="pt"><b>${p.label}.</b><div>${p.prompt}${p.kind === "sel" ? " <small>(Circle one.)</small>" : ""}</div><span class="m1">${marksTxt(p.marks)}</span></div>${room(p)}</div>`).join("")}</div>`;
+  const cp = (q, p) => { let s = null; try { s = G.cp.steps(q.skill, q.type, p || null, q); } catch (e) {} return s ? `<div class="cpx"><b>ClassPad:</b> ${s.map((x, i) => `${i + 1}. ${x}`).join(" ")}</div>` : ""; };
+  const smc = (q, n) => `<div class="pq1"><div class="qn">Question ${n}</div><div class="ps"><span class="al">Answer: ${"ABCD"[q.correct]}</span>${wrapTables(q.sol)}${q.solFig || ""}${cp(q)}</div></div>`;
+  const spart = (q, p) => `<div class="ps"><b>${p.label}.</b> ` + (p.kind === "txt" ? `<span class="al">Model answer</span>${p.model}${p.guide ? `<p class="guide">${p.guide}</p>` : ""}` : p.kind === "draw" ? `${G.draw.svg(p, undefined, true).replace(/<text[^>]*>Your boxplot<\/text>/, "")}${wrapTables(p.sol)}` : p.kind === "tab" ? `${G.tab.html(p, 0, null, "answer")}${wrapTables(p.sol)}` : `<span class="al">${p.kind === "num" ? p.answerText : p.opts[p.correct]}</span> (${marksTxt(p.marks)})${wrapTables(p.sol)}${p.solFig || ""}${cp(q, p)}`) + `</div>`;
+  const se2 = (q, n) => `<div class="pq1"><div class="qn">Question ${n}</div>${q.parts.map(p => spart(q, p)).join("")}</div>`;
+  const mc = items.filter(q => q.kind !== "e2"), e2 = items.filter(q => q.kind === "e2");
+  const sec = (a, b) => (mc.length ? `<h2>Exam 1: multiple choice</h2>${mc.map((q, i) => a(q, i + 1)).join("")}` : "") + (e2.length ? `<h2>Exam 2: short answer</h2>${e2.map((q, i) => b(q, i + 1)).join("")}` : "");
+  const head = (t, x) => `<div class="ph"><div class="k">General Maths Exam Practice. VCE General Mathematics Units 3 and 4. ${longD(Date.now())}</div><h1>${t}</h1>${x}</div>`, nm = (sk.code === "Mixed" ? "" : sk.code + " ") + sk.name;
+  return head(nm, `<div class="ln"><span>Name:</span><span class="s">Marks: &emsp;&emsp;&emsp;/ ${tot}</span></div>`) + sec(qmc, qe2) + `<div class="solp">${head("Worked solutions: " + nm, "")}${sec(smc, se2)}</div>`;
+}
+$("printSet").onclick = () => { const n = sel.mode === "mix" ? sel.mix : sel.len[sel.mode]; $("paper").innerHTML = sheetHTML(sel.skill, sel.mode === "mix" ? makeSet(sel.skill, "mc", n.mc).concat(makeSet(sel.skill, "e2", n.e2)) : makeSet(sel.skill, sel.mode, n)); document.body.classList.add("sheetp"); window.print(); };
+/* phones can report "after printing" while the preview is still being made, so the sheet stays until the next tap or key */
+["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, () => { if (document.body.classList.contains("sheetp")) { document.body.classList.remove("sheetp"); $("paper").innerHTML = ""; } }, true));
 $("saveBtn").onclick = () => {
   const d = new Date(), p2 = (x) => String(x).padStart(2, "0"), a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "gmep", v: 1, saved: Date.now(), progress: prog, types: TY })], { type: "application/json" }));
