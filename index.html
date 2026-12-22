@@ -288,6 +288,21 @@ table.stemplot{border-collapse:collapse;font-variant-numeric:tabular-nums;font-s
 table.stemplot td{padding:1px 8px}table.stemplot.b2b{font-size:15px;margin:0}table.stemplot.b2b td{white-space:nowrap;padding:1px 5px}table.stemplot.b2b td.lv{letter-spacing:.12em}table.stemplot.b2b td.bl{text-align:right}table.stemplot.b2b td.bs{border-left:2px solid #000;text-align:center}table.stemplot.b2b thead td{font-size:14px;padding-bottom:6px;letter-spacing:0}table.stemplot td.st{text-align:right;border-right:2px solid #000;font-weight:600}table.stemplot td.lv{letter-spacing:.35em}
 ul.vlist{margin:0 0 10px;padding-left:22px}ul.vlist li{margin:2px 0}
 /* drop-down areas and groups */
+.snap{--e1:#3d5a9e;--e2:#d9a900;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:12px}
+.snap h2{margin:0;font-size:18px;color:var(--navy)}.snap h3{margin:0 0 8px;font-size:14px;color:var(--navy)}.snap .none{margin:6px 0 0;color:var(--muted)}
+.snap .rings{display:flex;gap:12px;justify-content:space-around;margin:14px 0 18px}
+.snap .ring{flex:1;max-width:210px;text-align:center;font-size:13px;color:var(--muted)}.snap .ring svg{display:block;width:100%;max-width:132px;margin:0 auto 6px}
+.snap .ring b{display:block;font-size:15px;color:var(--navy)}.snap .ring text{font-weight:800;font-size:27px;fill:var(--navy)}.snap .ring text.full{font-size:22px}.snap .ring text.nt{font-size:13px;font-weight:600;fill:var(--muted)}
+.snap .key{display:flex;gap:16px;font-size:13px;color:var(--ink);margin-bottom:6px}.snap .key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.snap .c1{background:var(--e1)}.snap .c2{background:var(--e2)}
+.snap .arow{padding:9px 0;border-top:1px solid var(--line)}.snap .arow>b{display:block;font-size:14px;color:var(--navy);margin-bottom:4px}
+.snap .bl{display:flex;align-items:center;gap:10px;height:20px}.snap .tr{flex:1;height:12px;background:linear-gradient(90deg,transparent calc(50% - 1px),#cfd5e2 calc(50% - 1px),#cfd5e2 50%,transparent 50%) #eef0f5;border-radius:0 4px 4px 0}
+.snap .tr i{display:block;height:100%;min-width:3px;border-radius:0 4px 4px 0}.snap .v{width:112px;flex:none;font-size:13px;color:var(--muted);white-space:nowrap}.snap .v b{color:var(--ink);display:inline-block;min-width:40px;font-size:14px}
+.snap .axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-right:122px;border-top:1px solid var(--line);padding-top:4px}
+.picks{display:grid;gap:10px;margin-top:16px}.pick{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;align-items:flex-start}
+.pick .k{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--muted)}.pick .k svg{width:18px;height:18px;flex:none;color:var(--navy)}
+.pick .s{font-size:16px;font-weight:700;color:var(--navy);line-height:1.3;margin-top:5px}.pick p{margin:3px 0 0;font-size:13.5px;color:var(--ink)}.pick small{color:var(--muted);font-size:13px}.pick .simbtn{margin-top:10px}.pick .simbtn.line{background:#fff;border:1.5px solid var(--navy)}
+@media(min-width:1000px){.snap{padding:20px 22px}.snap .cols{display:grid;grid-template-columns:minmax(300px,2fr) 3fr;gap:36px;align-items:center}.picks{grid-template-columns:repeat(3,1fr)}.pick .simbtn{margin-top:auto}.pick p{margin-bottom:10px}}
 details.area{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-top:12px;overflow:hidden}
 details.area>summary,.area-off{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:15px 16px;font-weight:700;color:var(--navy);font-size:17px}
 details.area>summary::-webkit-details-marker,details.grp>summary::-webkit-details-marker{display:none}
@@ -460,7 +475,7 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
 <section id="scores" class="hide">
   <header class="top"><div class="wrap">
     <div class="logo">GM</div>
-    <div class="ttl"><h1>My scores</h1><p>Best, most recent and your last 10 sets for each skill. Open one to see its results by skill.</p></div>
+    <div class="ttl"><h1>My scores</h1><p>Your overall results, then your best, most recent and last 10 sets for each topic.</p></div>
     <button class="hbtn" data-home>Home</button>
   </div></header>
   <div class="wrap"><div id="scoreBody"></div>
@@ -8676,8 +8691,34 @@ function scoreLine(label, b) {
   const h = b.hist || []; const lastE = h[h.length - 1];
   return `<div class="sline"><span class="nm">${label}</span><span class="nums"><span>Best <b>${b.best}%</b></span><span>Last <b>${b.last}%</b></span><small>${b.sets} set${b.sets === 1 ? "" : "s"}${lastE ? " · last on " + dstr(lastE.d) : ""}</small></span>${spark(h)}</div>`;
 }
+/* the graph at the top of My scores: every finished question counts, as in results by skill */
+const SNAP_MIN = 3; // marks needed before a skill can be named (and in each half, for growth)
+function snapData() {
+  const areas = AREAIDS.map(ar => ({ ar, name: G.AREAS[ar].name, R: MODES.map(m => sumR(SK.filter(s => s.area === ar).map(s => typeRec(s.id, m).all))) }));
+  const all = MODES.map((m, k) => sumR(areas.map(a => a.R[k]))), skills = [];
+  SK.forEach(s => G.TOPICS[s.id].forEach(t => { const R = sumR(MODES.map(m => topicR(s.id, t, m))); if (R.o >= SNAP_MIN) skills.push({ id: s.id, t, R, rate: (R.g + 1) / (R.o + 2) }); }));
+  const by = skills.slice().sort((a, b) => b.rate - a.rate || b.R.o - a.R.o), best = by.length && pctOf(by[0].R) >= 60 ? by[0] : null;
+  const w = by[by.length - 1], weak = w && w !== best && pctOf(w.R) < 80 ? w : null;
+  /* growth: the earlier half of a skill's saved times against the later half */
+  let grow = null; skills.forEach(x => { const h = x.R.h, n = h.length >> 1; if (!n) return; const part = (l) => l.reduce((a, e) => ({ g: a.g + e.g, o: a.o + e.o }), { g: 0, o: 0 }), a = part(h.slice(0, n)), b = part(h.slice(n));
+    if (a.o < SNAP_MIN || b.o < SNAP_MIN) return; const up = pctOf(b) - pctOf(a); if (up >= 5 && (!grow || up > grow.up)) grow = { ...x, up, from: pctOf(a), to: pctOf(b) }; });
+  return { areas, all, best, weak, grow, skills };
+}
+function snapHTML() {
+  const D = snapData(); if (!D.all.some(R => R.o)) return `<div class="snap"><h2>Your results so far</h2><p class="none">Finish a practice set or an exam and your results graph will appear here.</p></div>`;
+  const mk = (R) => `${R.g} of ${R.o} mark${R.o === 1 ? "" : "s"}`, C = 2 * Math.PI * 42;
+  const ring = (R, k) => { const p = R.o ? pctOf(R) : 0; return `<div class="ring"><svg viewBox="0 0 100 100" role="img" aria-label="${EX[MODES[k]]} overall: ${R.o ? p + "%" : "not tried yet"}"><circle cx="50" cy="50" r="42" fill="none" stroke="#eef0f5" stroke-width="11"/>${p ? `<circle cx="50" cy="50" r="42" fill="none" stroke="var(--e${k + 1})" stroke-width="11" stroke-dasharray="${(C * p / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>` : ""}${R.o ? `<text ${p === 100 ? `class="full" y="58"` : `y="59"`} x="50" text-anchor="middle">${p}%</text>` : `<text class="nt" x="50" y="54" text-anchor="middle">Not tried</text>`}</svg><b>${EX[MODES[k]]} overall</b>${R.o ? mk(R) : "Not tried yet"}</div>`; };
+  const bar = (a, k) => { const R = a.R[k], n = `${a.name}, ${EX[MODES[k]]}: `; return R.o ? `<div class="bl" title="${n}${pctOf(R)}%, ${mk(R)}"><div class="tr"><i class="c${k + 1}" style="width:${pctOf(R)}%"></i></div><div class="v"><b>${pctOf(R)}%</b> ${R.g}/${R.o}</div></div>` : `<div class="bl" title="${n}not tried yet"><div class="tr"></div><div class="v">Not tried yet</div></div>`; };
+  const ic = (d) => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const pick = (cls, icon, k, x, line, none, btn) => `<div class="pick ${cls}"><div class="k">${ic(icon)}${k}</div>${x ? `<div class="s">${x.t.name}</div><small>${skillName(x.id)}</small><p>${line(x)}</p><button class="simbtn ${btn ? "" : "line"}" data-types="${x.id}" aria-label="${btn ? "Practise" : "See results for"} ${skillName(x.id)}">${btn || "See results"}</button>` : `<p>${none}</p>`}</div>`;
+  const few = "Answer a few more questions on one skill to see this.", res = (x) => `<b>${pctOf(x.R)}%</b>, ${mk(x.R)}`;
+  return `<div class="snap" id="snap"><h2>Your results so far</h2><div class="cols"><div class="rings">${D.all.map(ring).join("")}</div><div><h3>By area of study</h3><div class="key"><span><i class="c1"></i>Exam 1</span><span><i class="c2"></i>Exam 2</span></div>${D.areas.map(a => `<div class="arow"><b>${a.name}</b>${bar(a, 0)}${bar(a, 1)}</div>`).join("")}<div class="axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div></div></div><div class="picks">` +
+    pick("best", "M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.500 8l5.2-.7z", "Biggest strength", D.best, res, D.skills.length ? "Keep practising. A skill shows here once you reach 60%." : few) +
+    pick("weak", "M10 2.500a7.500 7.500 0 1 0 0 15 7.500 7.500 0 0 0 0-15M10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6", "Area to improve", D.weak, res, D.skills.length > 1 ? "Nothing under 80% so far. Try a skill you have not done yet." : D.skills.length ? "Try some other skills to see this." : few, "Practise this topic") +
+    pick("grow", "M2.500 14.500l5-5 3.500 3.500 6.500-7M12.500 6h5v5", "Biggest growth", D.grow, x => `Up <b>${x.up} percentage points</b>, from ${x.from}% to ${x.to}%`, "Practise a skill more than once to see how much you improve.") + `</div></div>`;
+}
 function renderScores() {
-  let h = "";
+  let h = snapHTML();
   const row = (s) => { const p = prog[s.id] || {}; return `<div class="srow"><h3><span class="code">${s.code}</span>${s.name}</h3>${scoreLine("Exam 1 MC", p.mc)}${scoreLine("Exam 2", p.e2)}${p.mix ? scoreLine("Both", p.mix) : ""}${isMix(s.id) ? "" : `<button class="typelink" data-types="${s.id}"><span>See results by skill</span></button>`}</div>`; };
   for (const ar of ["data", "fin", "mat", "net"]) { let b = `<div class="srows">${row(MIXES.find(m => m.area === ar))}</div>`;
     for (const g of G.AREAS[ar].groups) b += `<div class="sub">${G.GROUPS[g]}</div><div class="srows">` + SK.filter(s => s.grp === g).map(row).join("") + `</div>`;
