@@ -446,6 +446,15 @@ textarea.inp{min-height:70px;resize:vertical}
 .rbt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.rfr{border-top:1px solid var(--line);padding:4px 0}.rfr:first-child{border-top:0}.rfr>label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}.rfr b{font-size:15px;color:var(--navy);line-height:1.35}.rfr small{display:block;color:var(--muted);font-size:13.5px}.simbtn:disabled{opacity:.45;cursor:default}
 .refpv{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px 18px 16px;font-size:14.5px}.refpv h2{font-size:16px;background:var(--yellow-l);border-left:4px solid var(--yellow);padding:5px 10px;margin:12px 0 8px;color:var(--navy)}.refpv h3{font-size:15.5px;margin:12px 0 4px;color:var(--navy)}.refpv ul{margin:0;padding-left:20px}.refpv li{margin:0 0 5px}.refpv svg.fig{max-width:420px}.rfw,.rfn{margin:6px 0 0}.refpv .rfw{background:var(--yellow-l);border-radius:8px;padding:6px 10px}.refpv .rfn{border:1.5px solid var(--navy);border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
 #qrPic{text-align:center}.qrs{width:100%;max-width:min(460px,58vh);display:block;margin:0 auto}#qcOut{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
+.stw{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}.stw b{color:var(--navy)}.stw p{margin:6px 0 0}.stb{height:8px;border-radius:99px;background:#e8ebf2;overflow:hidden;margin-top:6px}.stb i{display:block;height:100%;background:var(--navy)}
+/* board view */
+#board{position:fixed;inset:0;z-index:30;background:#fff;display:flex;flex-direction:column}#board header{background:var(--navy);color:#fff}.bdt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:calc(9px + env(safe-area-inset-top)) 16px 9px}.bdt>div{flex:1 1 200px;min-width:0}.bdt b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.bdt span{font-size:14px;opacity:.85}
+.bdt .hbtn:disabled{opacity:.4}#bdBody{flex:1;overflow:auto;min-height:0}.bdg{zoom:var(--bz);display:grid;gap:18px;padding:16px;font-size:17px;line-height:1.5}@media(min-width:1000px){.bdg{grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:26px;padding:20px 22px}#bdA{border-left:3px solid var(--line);padding-left:22px}}
+#bdQ,#bdA{min-width:0}#bdA{overflow-x:auto}.bdw{color:var(--muted);margin:0}.bop{display:grid;gap:8px}.bop.two{grid-template-columns:1fr 1fr}.bop .opt{align-items:center;padding:8px 12px}.bans{background:var(--good-l);border:2px solid var(--good);border-radius:12px;padding:8px 14px;font-size:1.15em}.bans span{display:block;font-size:.68em;font-weight:700;color:var(--good)}
+#board table.dt{font-size:.95em}#board .part{margin-top:10px}#board .part .mk{font-size:.8em}#board .sol .tip,#board .stw{font-size:.88em}.bl.new{background:var(--yellow-l);border-radius:8px;box-shadow:0 0 0 6px var(--yellow-l)}.bl p:last-child{margin-bottom:0}.bl{margin-bottom:8px}#board .guide{display:none}
+.bdb{border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:.88em;margin-top:8px}.bdb summary{cursor:pointer;font-weight:700;color:var(--navy)}.bdb div{margin:6px 0}.bdb p{margin:2px 0}
+@media(max-width:999px){.bdg{font-size:16px;padding:14px 12px}#board .sol{padding:10px}#board .oneline.lng{font-size:.88em}}
+.bdf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);background:var(--bg);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}.bdf .go{margin:0;width:auto;flex:1 1 220px;max-width:420px;padding:12px}.bdf .simbtn:disabled{opacity:.4;cursor:default}.bdf .simbtn.line{background:#fff;box-shadow:inset 0 0 0 1.5px var(--navy)}.bdf .sp{flex:1}@media(max-width:700px){.bdf .sp{display:none}.bdf .go{order:-1;flex-basis:100%;max-width:none}}
 #paper{display:none}
 @media print{
   /* The page margins live inside the sheet (.pg: a table whose blank head and foot repeat on every page), so the
@@ -665,6 +674,13 @@ textarea.inp{min-height:70px;resize:vertical}
       <button class="go" id="tMake">Make the link</button><p class="inmsg" id="tMsg" role="alert"></p>
       <div id="tOut" class="hide"><label class="fld" for="tLink">Homework link</label><input class="inp" id="tLink" readonly><div class="tbtns"><button class="simbtn" id="tCopy">Copy link</button><button class="simbtn line" id="tQr">Show QR code</button><a class="simbtn line" id="tTry" target="_blank" rel="noopener">Try it as a student</a><button class="simbtn line" id="tPrint">Print with solutions</button></div><p>Paste the link into Teams, Compass or an email. Students who open it go straight to this homework.</p></div>
     </div>
+    <div class="unit">Board view for class</div>
+    <div class="tbox"><p>Show one question at a time in large text. Show the answer, then the working one line at a time. To go through homework, choose Show on the board beside it, under Homework you have made.</p>
+      <div id="bTopics"></div>
+      <div class="fld">Questions</div>
+      <div class="seg"><button data-bs="mc">Multiple choice</button><button data-bs="e2">Short answer</button><button data-bs="both">Both</button></div>
+      <label class="fld" for="bN">How many of each for a topic</label><select class="inp" id="bN"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+      <p id="bSumP" aria-live="polite"></p><button class="go navy" id="bGo">Start board view</button><p class="inmsg" id="bMsg" role="alert"></p></div>
     <div class="unit">Homework results</div>
     <div class="tbox"><p>See how each student went, who has not handed in, and add marks from paper copies.</p><button class="go navy" id="tRes">See homework results</button></div>
     <div class="unit">Homework you have made</div>
@@ -693,6 +709,13 @@ textarea.inp{min-height:70px;resize:vertical}
     </div>
     <p class="foot"><button class="melink" id="tPv">See an example of every question type</button></p>
   </div>
+</section>
+
+<!-- BOARD VIEW (index.html#teacher-board) -->
+<section id="board" class="hide">
+  <header><div class="bdt"><div><b id="bdTitle"></b><span id="bdSub"></span></div><button class="hbtn" id="bdLess" aria-label="Smaller text">A&minus;</button><button class="hbtn" id="bdMore" aria-label="Larger text">A+</button><button class="hbtn" id="bdFull">Full screen</button><button class="hbtn" id="bdX">Close</button></div><div class="prog"><i id="bdBar"></i></div></header>
+  <div id="bdBody"><div class="bdg"><div id="bdQ"></div><div id="bdA" aria-live="polite"></div></div></div>
+  <div class="bdf"><button class="simbtn line" id="bdPrev">Previous</button><span class="sp"></span><button class="go" id="bdGo"></button><button class="simbtn line" id="bdAll">Show all the working</button><span class="sp"></span><button class="simbtn" id="bdNew">New questions</button><button class="simbtn line" id="bdNext">Skip to next</button></div>
 </section>
 
 <!-- TEACHER RESULTS (index.html#teacher-results) -->
@@ -9982,7 +10005,7 @@ const LENS = { mc: [5, 10, 20], e2: [3, 5, 8] }, MIXMAX = { mc: 20, e2: 8 };   /
 let sel = { skill: null, mode: "mc", len: { mc: 10, e2: 3 }, mix: { mc: 5, e2: 2 } }, S = null, tick = null;
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-function show(id){ ["home","quiz","results","scores","types","preview","teach","res","map","refp"].forEach(s => $(s).classList.toggle("hide", s !== id)); if (id !== "home" && id !== "preview" && id !== "teach" && id !== "res") mark(); window.scrollTo(0,0); }
+function show(id){ ["home","quiz","results","scores","types","preview","teach","res","map","refp","board"].forEach(s => $(s).classList.toggle("hide", s !== id)); if (id !== "home" && id !== "preview" && id !== "teach" && id !== "res" && id !== "board") mark(); window.scrollTo(0,0); }
 const skillName = (id) => id === "next" ? "What to practise next" : id === "again" ? "Check it has stuck" : id === "hw" ? "Homework" : (SK.find(s => s.id === id) || EXAMS.find(e => e.id === id) || mixOf(id) || MIXED).name;
 const fmtT = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 const stemFig = (q) => { if (!q.fig) return q.stem; const p = q.stem.split("</p>"); return p[0] + "</p>" + q.fig + p.slice(1).join("</p>"); };
@@ -10527,7 +10550,7 @@ function partFeedback(p, k, v, res, selfVal, it, tk) {
     const ok = res.m === p.marks; const right = p.kind === "num" ? p.answerText : p.opts[p.correct];
     h = `<div class="pres ${ok ? "g" : "b"}">${ok && res.follow ? followTxt(res) + " With the correct earlier answer, the answer is " + right : ok ? "Correct" : (res.msg && res.msg !== "No answer" ? res.msg + " " : (res.msg === "No answer" ? "Not answered. " : "Not quite. ")) + "Answer: " + right} (${res.m}/${p.marks})</div><div class="sol">${solH(p.sol)}${p.solFig || ""}${cp}</div>`;
   }
-  return h;
+  return it ? h + stateHTML(it, p) : h;
 }
 function check() {
   const it = S.items[S.i]; if (S.done) return; const a = S.ans[S.i];
@@ -10551,7 +10574,7 @@ function showMarked() {
     wireSelf(() => S.marked[S.i], (b, k) => S.items[S.i].parts[k], () => { refreshNext(); saveSet(); });
   } else {
     $("answerArea").querySelectorAll(".opt").forEach((b, i) => { b.disabled = true; if (i === it.correct) b.classList.add("right"); else if (i === a) b.classList.add("wrong"); });
-    $("feedback").innerHTML = (M.ok ? `<div class="fb good">Correct</div>` : `<div class="fb bad">Not quite<small>The answer is ${"ABCD"[it.correct]}. ${it.options[it.correct]}</small></div>`) + `<div class="sol"><h4>Worked solution</h4>${solH(it.sol)}${it.solFig || ""}${cpHTML(it)}</div>` + (M.ok ? "" : learnLink(it.skill));
+    $("feedback").innerHTML = (M.ok ? `<div class="fb good">Correct</div>` : `<div class="fb bad">Not quite<small>The answer is ${"ABCD"[it.correct]}. ${it.options[it.correct]}</small></div>`) + `<div class="sol"><h4>Worked solution</h4>${solH(it.sol)}${it.solFig || ""}${cpHTML(it)}</div>` + stateHTML(it) + (M.ok ? "" : learnLink(it.skill));
   }
   refreshNext(); $("checkBtn").classList.add("hide"); $("nextBtn").classList.remove("hide");
 }
@@ -10608,7 +10631,7 @@ function reviewItem(it, i) {
       return `<div class="part"><div class="pq"><span class="pl">${p.label}.</span><div>${p.prompt}</div><span class="mk">${marksTxt(p.marks)}</span></div>${yourHtml}${partFeedback(p, k, v, M.res[k], M.self[k], it, (M.tk || {})[k])}</div>`;
     }).join("");
   } else {
-    body = `<div class="stem">${wrapTables(stemFig(it))}</div><p><b>Your answer:</b> ${a === undefined ? "<i>No answer</i>" : "ABCD"[a] + ". " + it.options[a]}<br><b>Answer:</b> ${"ABCD"[it.correct]}. ${it.options[it.correct]}</p><div class="sol"><h4>Worked solution</h4>${solH(it.sol)}${it.solFig || ""}${cpHTML(it)}</div>`;
+    body = `<div class="stem">${wrapTables(stemFig(it))}</div><p><b>Your answer:</b> ${a === undefined ? "<i>No answer</i>" : "ABCD"[a] + ". " + it.options[a]}<br><b>Answer:</b> ${"ABCD"[it.correct]}. ${it.options[it.correct]}</p><div class="sol"><h4>Worked solution</h4>${solH(it.sol)}${it.solFig || ""}${cpHTML(it)}</div>${stateHTML(it)}`;
   }
   body += (g < o ? learnLink(it.skill) : "") + `<div id="rt${i}"></div><button class="rplink" data-report="${i}">Report a problem with this question</button>`;
   const pend = it.kind === "e2" && it.parts.some((p, k) => p.kind === "txt" && M.self[k] === undefined);
@@ -11054,7 +11077,7 @@ function renderTeach() {
   const row = (id, nm) => { const x = tq[id] || { mc: 0, e2: 0 }; return `<div class="tqr"><b>${nm}</b><label>Multiple choice<select data-tq="${id}" data-tm="mc">${opts(MIXMAX.mc, x.mc)}</select></label><label>Short answer<select data-tq="${id}" data-tm="e2">${opts(MIXMAX.e2, x.e2)}</select></label></div>`; };
   $("tTopics").innerHTML = AREAIDS.map((ar) => `<details class="area" data-ta="${ar}"><summary>${G.AREAS[ar].name}<span class="cnt"></span></summary><div class="area-body">${row(MIXES.find((m) => m.area === ar).id, "Mixed: any skill in this area")}${SK.filter((s) => s.area === ar).map((s) => row(s.id, `${s.code} ${s.name}`)).join("")}</div></details>`).join("");
   $("tExam").innerHTML = EXAMS.map((e) => `<option value="${e.id}">${e.name} (${e.read ? e.read + " + " : ""}${e.mins} minutes)</option>`).join("");
-  fillClassForm(); teachSum(); renderMade();
+  fillClassForm(); teachSum(); renderMade(); renderBoardPick();
 }
 const tPicked = () => MIXES.concat(SK).filter((s) => tq[s.id] && tq[s.id].mc + tq[s.id].e2);
 function teachSum() {
@@ -11082,10 +11105,10 @@ const copyLink = (h, b) => copyText(hwLink(h), b, "Copy link", "Select the link 
 const printHw = (h) => printSheet(h.q, hwItems(h, true), h);   // paper questions are the same for everyone
 $("tCopy").onclick = () => copyLink(tNow, $("tCopy")); $("tPrint").onclick = () => printHw(tNow); $("tLink").onclick = () => $("tLink").select();
 function renderMade() {
-  $("tMade").innerHTML = MADE.length ? MADE.map((h) => `<div class="tmr" data-made="${h.id}"><div><b>${esc(h.t)}</b><span>${h.due ? `Due ${dueTxt(h)}. ` : ""}${hwExam(h) ? hwExam(h).name : hwTopics(h).map((x) => (isMix(x.id) ? "Mixed " + G.AREAS[mixOf(x.id).area].name : SK.find((s) => s.id === x.id).code)).join(", ")}. ${h.own ? "Own numbers" : "Same questions"}.</span></div><div class="tmb"><button class="simbtn" data-mb="copy">Copy link</button><button class="simbtn line" data-mb="qr">QR code</button><button class="simbtn line" data-mb="print">Print</button><button class="melink" data-mb="drop">Remove</button></div></div>`).join("") : `<p class="tnote">Links you make are listed here, on this device, so you can copy or print them again.</p>`;
+  $("tMade").innerHTML = MADE.length ? MADE.map((h) => `<div class="tmr" data-made="${h.id}"><div><b>${esc(h.t)}</b><span>${h.due ? `Due ${dueTxt(h)}. ` : ""}${hwExam(h) ? hwExam(h).name : hwTopics(h).map((x) => (isMix(x.id) ? "Mixed " + G.AREAS[mixOf(x.id).area].name : SK.find((s) => s.id === x.id).code)).join(", ")}. ${h.own ? "Own numbers" : "Same questions"}.</span></div><div class="tmb"><button class="simbtn" data-mb="copy">Copy link</button><button class="simbtn line" data-mb="qr">QR code</button><button class="simbtn line" data-mb="board">Show on the board</button><button class="simbtn line" data-mb="print">Print</button><button class="melink" data-mb="drop">Remove</button></div></div>`).join("") : `<p class="tnote">Links you make are listed here, on this device, so you can copy or print them again.</p>`;
 }
 $("tMade").addEventListener("click", (e) => { const b = e.target.closest("[data-mb]"); if (!b) return; const h = MADE.find((x) => x.id === b.closest("[data-made]").dataset.made);
-  if (b.dataset.mb === "copy") copyLink(h, b); else if (b.dataset.mb === "qr") openQR(h); else if (b.dataset.mb === "print") printHw(h); else { MADE = MADE.filter((x) => x !== h); store(HWMADE, MADE); renderMade(); } });
+  if (b.dataset.mb === "copy") copyLink(h, b); else if (b.dataset.mb === "qr") openQR(h); else if (b.dataset.mb === "print") printHw(h); else if (b.dataset.mb === "board") location.hash = bHash(h); else { MADE = MADE.filter((x) => x !== h); store(HWMADE, MADE); renderMade(); } });
 $("tTopics").addEventListener("change", (e) => { const s = e.target.closest("[data-tq]"); if (!s) return; const x = tq[s.dataset.tq] = tq[s.dataset.tq] || { mc: 0, e2: 0 }; x[s.dataset.tm] = +s.value; teachSum(); });
 $("teach").addEventListener("click", (e) => { const k = e.target.closest("[data-tk],[data-to]"); if (!k) return; if (k.dataset.tk) tKind = k.dataset.tk; else tOwn = +k.dataset.to; teachSum(); });
 ["tTitle", "tDue", "tExam"].forEach((id) => $(id).addEventListener("input", () => { $("tOut").classList.add("hide"); $("tMsg").textContent = ""; }));
@@ -11476,6 +11499,320 @@ function qrSVG(text, label) {
   const M = qrMake(text); if (!M) return ""; const n = M.length + 8; let d = ""; M.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (r[x]) { let w = 1; while (r[x + w]) w++; d += `M${x + 4} ${y + 4}h${w}v1h-${w}z`; x += w; } });
   return `<svg class="qrs" viewBox="0 0 ${n} ${n}" role="img" aria-label="${esc(label)}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
 }
+/* ---------- how the state went ----------
+   Made by tests/makestate.py. Do not edit it here: change tests/statemap.txt or tests/statedata.json and run that again.
+   STATE_RES: the percentage of students with full marks, and the marks, for each VCAA question used. STATE_MAP: the app's question types it is like. */
+const STATE_RES = {"23-1-1":[90,1],"23-1-3":[89,1],"23-1-4":[82,1],"23-1-5":[84,1],"23-1-6":[54,1],"23-1-10":[59,1],"23-1-11":[60,1],"23-1-12":[76,1],"23-1-14":[37,1],"23-1-17":[43,1],"23-1-18":[60,1],"23-1-20":[82,1],"23-1-21":[48,1],"23-1-22":[39,1],"23-1-23":[37,1],"23-1-24":[27,1],"23-1-25":[89,1],"23-1-27":[39,1],"23-1-29":[62,1],"23-1-30":[39,1],"23-1-31":[74,1],"23-1-32":[18,1],"23-1-35":[74,1],"23-1-36":[75,1],"23-1-39":[62,1],"23-1-40":[40,1],"23-2-1a":[50,1],"23-2-1bi":[86,1],"23-2-1bii":[39,1],"23-2-1ci":[88,1],"23-2-1cii":[27,1],"23-2-1d":[37,2],"23-2-1e":[29,2],"23-2-2ai":[95,1],"23-2-2aii":[84,1],"23-2-2bii":[50,2],"23-2-3a":[40,1],"23-2-3b":[69,1],"23-2-3c":[58,1],"23-2-3d":[43,1],"23-2-3e":[75,1],"23-2-3f":[41,1],"23-2-4a":[26,1],"23-2-4b":[72,1],"23-2-5b":[51,1],"23-2-5c":[25,1],"23-2-6b":[40,1],"23-2-6c":[41,1],"23-2-7a":[32,1],"23-2-7bi":[47,1],"23-2-7bii":[40,1],"23-2-7c":[32,1],"23-2-8a":[48,1],"23-2-10a":[74,1],"23-2-11a":[34,1],"23-2-11b":[39,1],"23-2-12a":[76,1],"23-2-12bi":[90,1],"23-2-12bii":[81,1],"23-2-13a":[71,1],"23-2-14a":[73,1],"23-2-14b":[59,1],"23-2-14c":[35,1],"24-1-2":[79,1],"24-1-3":[71,1],"24-1-5":[80,1],"24-1-6":[53,1],"24-1-7":[82,1],"24-1-11":[59,1],"24-1-13":[72,1],"24-1-14":[68,1],"24-1-21":[56,1],"24-1-22":[70,1],"24-1-25":[79,1],"24-1-26":[76,1],"24-1-27":[50,1],"24-1-29":[49,1],"24-1-30":[78,1],"24-1-33":[75,1],"24-1-34":[85,1],"24-1-35":[52,1],"24-1-36":[83,1],"24-1-37":[40,1],"24-2-1aii":[77,1],"24-2-1b":[84,1],"24-2-1c":[76,2],"24-2-1e":[52,1],"24-2-2a":[86,1],"24-2-3a":[90,1],"24-2-3b":[51,1],"24-2-3c":[57,1],"24-2-3d":[78,1],"24-2-3e":[54,1],"24-2-3f":[42,2],"24-2-3gi":[47,1],"24-2-3gii":[40,1],"24-2-3h":[50,1],"24-2-4a":[55,1],"24-2-4b":[24,1],"24-2-5b":[72,1],"24-2-5c":[59,1],"24-2-6a":[51,1],"24-2-6b":[26,1],"24-2-7a":[49,1],"24-2-7b":[42,1],"24-2-7c":[56,1],"24-2-7d":[47,1],"24-2-9a":[88,1],"24-2-10a":[54,1],"24-2-13a":[88,1],"24-2-13bi":[88,1],"24-2-13bii":[75,1],"24-2-14a":[78,1],"24-2-14b":[29,1],"24-2-14c":[22,1],"24-2-15a":[65,1],"24-2-15b":[34,1],"25-1-1":[75,1],"25-1-3":[82,1],"25-1-6":[79,1],"25-1-7":[86,1],"25-1-8":[79,1],"25-1-10":[63,1],"25-1-11":[81,1],"25-1-13":[76,1],"25-1-14":[85,1],"25-1-15":[81,1],"25-1-16":[50,1],"25-1-18":[52,1],"25-1-22":[68,1],"25-1-26":[84,1],"25-1-27":[76,1],"25-1-28":[93,1],"25-1-29":[84,1],"25-1-30":[73,1],"25-1-31":[70,1],"25-1-33":[76,1],"25-1-34":[85,1],"25-1-35":[65,1],"25-1-36":[77,1],"25-1-37":[73,1],"25-1-38":[47,1],"25-1-39":[71,1],"25-1-40":[39,1],"25-2-1a":[84,1],"25-2-1ci":[69,1],"25-2-1cii":[47,1],"25-2-2a":[85,1],"25-2-2b":[82,1],"25-2-3":[47,2],"25-2-4a":[94,1],"25-2-4b":[21,1],"25-2-4c":[73,1],"25-2-4d":[27,1],"25-2-4e":[65,2],"25-2-4fi":[41,1],"25-2-4fii":[45,1],"25-2-5a":[28,2],"25-2-5b":[44,1],"25-2-6a":[32,2],"25-2-6b":[12,2],"25-2-7b":[65,1],"25-2-7c":[40,1],"25-2-8ai":[73,1],"25-2-8aii":[50,1],"25-2-10":[11,2],"25-2-11a":[96,1],"25-2-11b":[57,1],"25-2-12a":[53,1],"25-2-12b":[13,1],"25-2-14a":[65,1],"25-2-14b":[27,1],"25-2-14c":[11,1],"25-2-15a":[88,1],"25-2-15b":[91,1],"25-2-15c":[53,1],"25-2-17a":[40,1],"25-2-17b":[27,1],"25-2-18b":[46,1],"25-2-18c":[47,1],"25-2-18d":[21,1]};
+const STATE_MAP = [["types:pair","","24-1-2"],
+  ["numd:dot","median","23-1-1"],
+  ["numd:discMed","","25-1-1"],
+  ["logs:modal","","23-1-6"],
+  ["logs:logMedClass","median","24-1-3"],
+  ["stats:target","","23-1-3"],
+  ["stats:tsMean","","24-1-14"],
+  ["norm:count","between","23-1-4"],
+  ["z:findx","","23-1-5"],
+  ["z:findsd","standard deviation[^.]* is$","24-1-7"],
+  ["box:countOut","","25-1-6"],
+  ["box:smallOut","","24-1-6"],
+  ["box:rawTF","","24-1-5"],
+  ["twoway:colpct","","25-1-7"],
+  ["twoway:display","","25-1-8"],
+  ["parallel:true","","25-1-3"],
+  ["assoc:cause","","25-1-10 23-1-10"],
+  ["trans:fit","1/","23-1-11"],
+  ["trans:fit","log","24-1-11 25-1-11"],
+  ["trans:solve","","23-1-12"],
+  ["tsf:tsMedianVal","","23-1-14"],
+  ["tsf:identify","","25-1-14"],
+  ["smooth:smoothread","median","25-1-13 24-1-13"],
+  ["smooth:centred","four","25-1-15"],
+  ["season:percent","approximately what percentage","25-1-16"],
+  ["recur:terms","","23-1-17"],
+  ["recur:classify","","25-1-18"],
+  ["flat:rule","","23-1-18"],
+  ["flat:rate","","23-1-20"],
+  ["rbd:rateFrom","","23-1-21"],
+  ["loan:final","","23-1-22"],
+  ["loan:totalInt","","24-1-21"],
+  ["loan:amort","","24-1-22"],
+  ["eff:fromBal","","23-1-23"],
+  ["perp:R","","23-1-24"],
+  ["inv:invRate","","25-1-22"],
+  ["mintro:represent","","23-1-25"],
+  ["mintro:rule","","23-1-29"],
+  ["mintro:negcount","","25-1-30"],
+  ["mops:scalar","reduced|increased","24-1-26"],
+  ["mmult:ordsum","","24-1-25"],
+  ["mmult:elem","","25-1-26"],
+  ["mmult:tdefined","","25-1-31"],
+  ["minv:statements","","23-1-30"],
+  ["minv:singular","","25-1-27 24-1-27"],
+  ["mbin:rotate","","24-1-29"],
+  ["mcomm:path","","25-1-28"],
+  ["tmat:camefrom","","23-1-32"],
+  ["mequil:absorb","","23-1-27"],
+  ["mapply:lread","survive","23-1-31"],
+  ["mapply:lform","","24-1-30"],
+  ["mapply:lcycle","","25-1-29"],
+  ["ngraph:degsum","","24-1-33"],
+  ["ngraph:bridges","","25-1-34"],
+  ["neuler:redraw","","24-1-35"],
+  ["nwalk:eulertrail","","24-1-34"],
+  ["nwalk:hamcycles","","25-1-33"],
+  ["nmst:mstw","","25-1-35 23-1-35"],
+  ["nmst:mstpick","","24-1-36"],
+  ["nflow:cutcap","","25-1-36"],
+  ["nflow:maxflow","","25-1-37 23-1-39"],
+  ["nflow:increase","","23-1-40"],
+  ["npath:shortest","","25-1-38"],
+  ["npath:unknown","","24-1-37"],
+  ["nmatch:mintotal","","23-1-36"],
+  ["nmatch:reduce","","25-1-39"],
+  ["ncpa:float","","25-1-40"],
+  ["types:sampleTable#0","","23-2-1a"],
+  ["types:sampleTable#2","","23-2-1bi"],
+  ["types:sampleTable#3","","23-2-1bii"],
+  ["types:surveyTable#0","categorical","23-2-1a"],
+  ["catd:freqSeg#0","","23-2-2ai"],
+  ["catd:freqSeg#1","","23-2-2aii"],
+  ["numd:namedTable#1","","25-2-1a"],
+  ["numd:namedTable#2","","24-2-1aii"],
+  ["box:tableBox#1","","24-2-1c"],
+  ["box:tableBox#2","","24-2-2a"],
+  ["box:constructBox#2","","24-2-1c"],
+  ["box:freqBox#3","","24-2-1c"],
+  ["box:readPlot#0","","25-2-2a"],
+  ["box:readPlot#1","","25-2-2b"],
+  ["box:readPlot#2","","24-2-2a"],
+  ["box:namedFive#2","","24-2-2a"],
+  ["stats:typeSd#1","","25-2-1ci"],
+  ["stats:typeSd#2","","25-2-1cii"],
+  ["stats:dayTable#0","","23-2-1bi"],
+  ["stats:listStats#0","","23-2-1bi"],
+  ["norm:twoPctItem#0","","23-2-1e"],
+  ["norm:twoPctItem#1","","23-2-1e"],
+  ["norm:findSdThenRule#1","","25-2-3"],
+  ["norm:ruleItem#3","","24-2-1b"],
+  ["norm:sampleCounts#2","","24-2-1b"],
+  ["z:compareZ#0","","24-2-1b"],
+  ["z:compareZ#1","","24-2-1b"],
+  ["z:findValues#0","","24-2-1b"],
+  ["twoway:assocTable#2","","23-2-2bii"],
+  ["twoway:segAssoc#3","","23-2-2bii"],
+  ["twoway:completeTwoWay#3","","23-2-2bii"],
+  ["twoway:pctColumnTable#1","","23-2-2bii"],
+  ["assoc:scatterPart#0","","25-2-4e 23-2-3c"],
+  ["assoc:scatterPart#1","","25-2-4e 23-2-3c"],
+  ["assoc:scatterPart#2","","23-2-3c"],
+  ["assoc:negScatter#0","","25-2-4a"],
+  ["assoc:negScatter#1","","25-2-4e"],
+  ["assoc:negScatter#2","","25-2-4e"],
+  ["assoc:negScatter#3","","24-2-3c"],
+  ["assoc:negScatter#4","","25-2-5b 24-2-1e"],
+  ["assoc:rFromData#0","","24-2-3a 23-2-1ci"],
+  ["assoc:rFromData#2","","25-2-4e 24-2-3d"],
+  ["assoc:compareTwo#3","","25-2-5b 24-2-1e"],
+  ["lsrl:fromEquation#0","","25-2-4a"],
+  ["lsrl:fromEquation#1","","25-2-4b 23-2-3b"],
+  ["lsrl:fromEquation#2","","25-2-4e 24-2-3d"],
+  ["lsrl:fromEquation#3","","25-2-4e 24-2-3d"],
+  ["lsrl:fromEquation#4","","25-2-4c 23-2-3e"],
+  ["lsrl:fromEquation#5","","25-2-4d 23-2-3f"],
+  ["lsrl:fromEquation#6","","25-2-4fi 24-2-3f"],
+  ["lsrl:fromEquation#7","","24-2-3e"],
+  ["lsrl:fromData#0","","25-2-5a 23-2-1d"],
+  ["lsrl:fromData#1","","25-2-5a 23-2-1d"],
+  ["lsrl:fromData#3","","25-2-5b 24-2-1e"],
+  ["lsrl:fromData#4","","25-2-4c 23-2-3e"],
+  ["lsrl:fromSummary#2","","23-2-1cii"],
+  ["lsrl:fromSummary#3","","23-2-3d"],
+  ["lsrl:meansOnLine#0","","25-2-4c 23-2-3e"],
+  ["lsrl:meansOnLine#2","","25-2-4fi 24-2-3f"],
+  ["lsrl:meansOnLine#3","","24-2-3e"],
+  ["resid:residItem#0","","25-2-4fi 24-2-3f"],
+  ["resid:residItem#2","","24-2-3gii"],
+  ["resid:plotResidual#0","","25-2-4fi 24-2-3f"],
+  ["resid:plotResidual#1","","25-2-4fii 24-2-3gi"],
+  ["trans:fitItem#3","","25-2-4d"],
+  ["fore:forecast#3","","24-2-3h"],
+  ["fore:reseasonForecast#3","","24-2-3h"],
+  ["fore:targetYear#3","","24-2-3h"],
+  ["fore:monthlyForecast#3","","23-2-3f"],
+  ["tsf:features#1","","25-2-6a 24-2-4b"],
+  ["tsf:seasonPlot#2","","23-2-4a"],
+  ["tsf:seasonEvidence#3","","23-2-4a"],
+  ["smooth:smoothPlot#1","","24-2-4a"],
+  ["season:twoYears#0","","25-2-6b"],
+  ["season:twoYears#2","","23-2-4b"],
+  ["season:deseasonTable#0","","23-2-4b"],
+  ["season:pctAdjust#2","","23-2-4b"],
+  ["recur:stepCalc#0","","24-2-7a 23-2-5b"],
+  ["flat:unitItem#0","","24-2-5b"],
+  ["flat:unitItem#1","","25-2-8ai 24-2-5c"],
+  ["flat:unitItem#2","","25-2-8aii"],
+  ["flat:flatItem#1","","24-2-5b"],
+  ["flat:flatItem#2","","25-2-8ai 24-2-5c"],
+  ["eff:nominalItem#0","","24-2-6a"],
+  ["eff:nominalItem#3","","24-2-6b"],
+  ["loan:loanRec#1","","23-2-5b"],
+  ["loan:loanRec#2","","24-2-7c 23-2-7a"],
+  ["loan:loanRec#3","","23-2-5c"],
+  ["loan:solverLoan#0","","23-2-7bii"],
+  ["loan:describeToRec#2","","24-2-7a 23-2-5b"],
+  ["loan:amortLine#0","","25-2-7c 23-2-6b"],
+  ["loan:amortLine#2","","25-2-7b"],
+  ["loan:leftoverFinal#1","","23-2-5c"],
+  ["loan:changedRepayment#1","","23-2-7c"],
+  ["iol:iolBasic#0","","23-2-7bi"],
+  ["iol:iolThenReduce#0","","23-2-7bi"],
+  ["iol:iolThenReduce#2","","23-2-7bii"],
+  ["ann:annItem#0","","24-2-7b"],
+  ["ann:solverAnn#3","","23-2-6c"],
+  ["ann:halfwayRec#2","","25-2-10"],
+  ["ann:annToPerp#1","","24-2-7d"],
+  ["perp:perpItem#0","","24-2-7d"],
+  ["perp:perpCompare#0","","24-2-7d"],
+  ["mintro:info#0","","25-2-11a"],
+  ["mintro:info#3","","23-2-8a"],
+  ["mintro:ruleMatrix#2","","24-2-10a"],
+  ["mintro:transposeItem#1","","24-2-9a"],
+  ["mmult:summingItem#4","","25-2-11b"],
+  ["mbin:rotation#0","","25-2-14a"],
+  ["mbin:rotation#1","","25-2-14b"],
+  ["mbin:rotation#3","","25-2-14c"],
+  ["mcomm:newLink#2","","23-2-10a"],
+  ["tmat:previousState#0","","25-2-12a"],
+  ["mapply:keepConstant#0","","23-2-11a"],
+  ["mapply:keepConstant#2","","23-2-11b"],
+  ["mapply:plusB#2","","25-2-12b"],
+  ["ngraph:mapGraph#1","","25-2-15a 23-2-12a"],
+  ["ngraph:floorPlan#1","","24-2-13a"],
+  ["ngraph:floorPlan#3","","24-2-13bi"],
+  ["ngraph:floorPlan#4","","25-2-15c 24-2-13bii"],
+  ["neuler:drawnEuler#1","","25-2-15b 23-2-12bi"],
+  ["neuler:drawnEuler#2","","23-2-12bii"],
+  ["neuler:drawnEuler#3","","25-2-15a 23-2-12a"],
+  ["nwalk:inspect#0","","25-2-17a"],
+  ["nwalk:inspect#3","","25-2-17b"],
+  ["nwalk:repeatRoute#3","","25-2-17b"],
+  ["npath:delivery#0","","23-2-13a"],
+  ["npath:compare#0","","23-2-13a"],
+  ["npath:fewestEdges#1","","23-2-13a"],
+  ["nflow:pipes#0","","24-2-14a"],
+  ["nflow:pipes#1","","24-2-14b"],
+  ["nflow:pipes#3","","24-2-14c"],
+  ["nflow:flows#1","","24-2-14a"],
+  ["nflow:flows#2","","24-2-14a"],
+  ["nflow:flows#3","","24-2-14b"],
+  ["nflow:threeCuts#0","","24-2-14a"],
+  ["nflow:threeCuts#1","","24-2-14a"],
+  ["nflow:threeCuts#2","","24-2-14a"],
+  ["nflow:threeCuts#5","","24-2-14b"],
+  ["nflow:blocked#0","","24-2-14b"],
+  ["nflow:reversePipe#0","","24-2-14a"],
+  ["nflow:reversePipe#1","","24-2-14b"],
+  ["nprec:readNetwork#0","","23-2-14a"],
+  ["ncpa:scheduleNet#0","","23-2-14b"],
+  ["ncpa:scheduleNet#2","","24-2-15a"],
+  ["ncpa:scheduleNet#3","","25-2-18b"],
+  ["ncpa:scheduleNet#5","","25-2-18c 24-2-15b"],
+  ["ncpa:startTable#2","","24-2-15a"],
+  ["ncpa:startTable#3","","25-2-18c 24-2-15b"],
+  ["ncpa:scheduleTable#1","","23-2-14c"],
+  ["ncpa:scheduleTable#2","","25-2-18b"],
+  ["ncrash:crashing#1","","25-2-18d"],
+  ["lsrl:drawLine#0","intercept","25-2-5a 23-2-1d"],
+  ["lsrl:drawLine#0","draw the least","24-2-3b 23-2-3a"],
+  ["lsrl:drawLine#1","slope","25-2-5a 23-2-1d"],
+  ["lsrl:drawLine#1","to predict","25-2-4c 23-2-3e"],
+  ["lsrl:drawLine#2","draw the least","24-2-3b 23-2-3a"],
+  ["lsrl:drawLine#2","residual","25-2-4fi 24-2-3f"],
+  ["lsrl:drawLine#3","interpret the slope","24-2-3e"]];
+const stateRef = (r) => { const [y, e, q] = r.split("-"), m = q.match(/^(\d+)([a-h]?)([iv]*)$/); return [`20${y} Exam ${e}`, `Question ${m[1]}${m[2]}${m[3] ? ` part ${m[3]}` : ""}`]; };
+/* the results for similar VCAA questions: whole question q for multiple choice, part p for short answer. Empty when there is no close match. */
+function stateFor(q, p) {
+  const k = `${q.skill}:${q.type}${p ? "#" + p.src : ""}`, L = STATE_MAP.filter((x) => x[0] === k); if (!L.length) return []; const t = plain(p ? p.prompt : q.stem);
+  const m = L.find((x) => !x[1] || new RegExp(x[1], "i").test(t)); return m ? m[2].split(" ").slice(0, 2).map((r) => ({ r, p: STATE_RES[r][0], m: STATE_RES[r][1] })) : [];
+}
+function stateHTML(q, p) {
+  const L = stateFor(q, p); if (!L.length) return ""; const one = (x) => stateRef(x.r).join(", ");
+  return `<div class="stw"><b>How the state went</b><div class="stb" aria-hidden="true"><i style="width:${L[0].p}%"></i></div><p>${L[0].p}% of students got ${L[0].m > 1 ? "both marks for a similar question" : "a similar question right"} (VCAA ${one(L[0])}).${L[1] ? ` For another one, it was ${L[1].p}%${L[1].m > 1 && L[0].m < 2 ? " for both marks" : ""} (${one(L[1])}).` : ""}</p></div>`;
+}
+/* ---------- board view for class (index.html#teacher-board&hw=...&q=...&t=...) ----------
+   One question at a time for a projector: the question, then the answer, then the working a line at a time. The address holds the same
+   parts as a homework link, so a refresh gives the same questions. &new=1 means the topics were chosen for the board, so a fresh set can be made. */
+let B = null, bPick = [], bStyle = "both", bFit = 1, bZoom = Math.min(2, Math.max(0.6, +fetchKey("gmep_board_v1") || 1));   // bFit: the size that fits this question on the screen. bZoom: the teacher's own change to it
+const bHash = (h, fresh) => `#teacher-board&hw=${h.id}&q=${h.q}&t=${enc(h.t)}${fresh ? "&new=1" : ""}`;
+/* each multiple choice question is one card, and so is each part of a short answer question */
+const bCards = (items) => items.flatMap((q, n) => q.kind === "e2" ? q.parts.map((p, k) => ({ q, p, k, n })) : [{ q, n }]);
+const bAnswer = (p) => p.kind === "num" ? p.answerText : p.kind === "sel" ? p.opts[p.correct] : p.kind === "txt" ? "" : p.kind === "draw" ? "Shown on the graph" : "Shown in the table";
+/* the working, one line at a time, then the ClassPad steps */
+function bLines(c) {
+  const p = c.p, e = document.createElement("div"); e.innerHTML = p && p.kind === "txt" ? p.model : solH((p || c.q).sol || "") + ((p || c.q).solFig || ""); if (p && p.kind === "txt") return [];
+  const L = [...e.childNodes].map((x) => x.nodeType === 1 ? x.outerHTML : x.textContent.trim()).filter(Boolean), cp = p && p.kind === "draw" ? "" : cpHTML(c.q, p); return cp ? L.concat(cp.replace("<details", "<details open")) : L;
+}
+function openBoard() {
+  const h = parseHw(location.hash.replace("#teacher-board&", "#")); if (!h) { location.replace("#teacher"); return; }
+  const key = location.hash; if (!B || B.key !== key) { const items = hwItems(h, true); B = { key, h, fresh: /&new=1/.test(key), items, cards: bCards(items), i: 0, s: [] }; B.lines = B.cards.map(bLines); }
+  document.querySelectorAll(".shade.on").forEach((s) => s.classList.remove("on")); show("board"); bMeasure(); renderBoard();
+}
+const bStep = () => B.s[B.i] || 0, bMax = () => 1 + B.lines[B.i].length;
+function renderBoard(top) {
+  const c = B.cards[B.i], { q, p } = c, s = bStep(), on = s > 0, last = B.i === B.cards.length - 1, done = s >= bMax(), sk = SK.find((x) => x.id === q.skill);
+  $("bdTitle").textContent = B.h.t; $("bdSub").textContent = `Question ${c.n + 1} of ${B.items.length}${p ? `, part ${p.label}` : ""} · ${sk.code} ${sk.name}`; $("bdBar").style.width = Math.round((B.i + (done ? 1 : 0)) / B.cards.length * 100) + "%";
+  const short = !p && q.options.every((o) => !/<(?!\/?(sub|sup|i|b)>)/.test(o) && plain(o).length < 16), opts = () => `<div class="bop${short ? " two" : ""}">${q.options.map((o, i) => `<div class="opt${on && i === q.correct ? " right" : ""}"><span class="L">${"ABCD"[i]}</span><div>${o}</div></div>`).join("")}</div>`;
+  const before = p ? q.parts.slice(0, c.k) : [], first = B.i - c.k;
+  const part = () => (before.length ? `<details class="bdb"><summary>Earlier part${before.length > 1 ? "s" : ""}</summary>${before.map((x, j) => `<div><b>${x.label}.</b> ${x.prompt}${B.s[first + j] ? `<p><b>Answer:</b> ${x.kind === "txt" ? plain(x.model) : bAnswer(x)}</p>` : ""}</div>`).join("")}</details>` : "") +
+    `<div class="part"><div class="pq"><span class="pl">${p.label}.</span><div>${p.prompt}</div><span class="mk">${marksTxt(p.marks)}</span></div>${p.kind === "sel" ? `<div class="chips">${p.opts.map((o, i) => `<span class="chip${on && i === p.correct ? " right" : ""}">${o}</span>`).join("")}</div>` : p.kind === "draw" ? `<div class="draw">${G.draw.svg(p, undefined, on).replace(/<text[^>]*>Your boxplot<\/text>/, "")}</div>` : p.kind === "tab" ? `<div class="ftabw">${on ? G.tab.html(p, 0, null, "answer") : G.tab.html(p, 0, undefined, "live").replace(/<input[^>]*>/g, "&emsp;&emsp;&emsp;")}</div>` : ""}</div>`;
+  $("bdQ").innerHTML = `<div class="stem">${p ? wrapTables(q.stim.join("")) + (q.fig || "") : wrapTables(stemFig(q))}</div>${p ? part() : opts()}`;
+  const ans = p ? bAnswer(p) : `${"ABCD"[q.correct]}. ${q.options[q.correct].includes("<svg") ? "" : q.options[q.correct]}`;
+  $("bdA").classList.toggle("on", on);
+  $("bdA").innerHTML = !on ? `<p class="bdw">The answer and working show here.</p>` : `${p && p.kind === "txt" ? `<div class="model"><h4>Model answer</h4>${p.model}</div>` : `<div class="bans"><span>Answer</span><b>${ans}</b></div>`}${s > 1 ? `<div class="sol"><h4>Worked solution</h4>${B.lines[B.i].slice(0, s - 1).map((x, j) => `<div class="bl${j === s - 2 ? " new" : ""}">${x}</div>`).join("")}</div>` : ""}${stateHTML(q, p)}`;
+  $("bdGo").textContent = !on ? "Show the answer" : !done ? "Next line of working" : last ? "Start again" : p && c.k < q.parts.length - 1 ? "Next part" : "Next question"; $("bdAll").classList.toggle("hide", done);
+  $("bdPrev").disabled = !B.i; $("bdNext").disabled = last; $("bdNew").classList.toggle("hide", !(B.fresh && last)); bSet(bFit); $("bdLess").disabled = bZoom <= 0.6; $("bdMore").disabled = bZoom >= 2;
+  if (top) $("bdBody").scrollTop = 0; else if (s > 1) { const n = $("bdA").querySelector(".bl.new"); if (n) n.scrollIntoView({ block: "nearest" }); }
+}
+const bSet = (z) => $("board").style.setProperty("--bz", Math.round(z * bZoom * 100) / 100);
+/* the largest text that shows the whole question without scrolling. The working is in place while it is measured, so that its lines fit across too. */
+function bMeasure() {
+  bFit = 1; if (window.innerWidth < 1000) return; const s = bStep(), z = bZoom, b = $("bdBody"), Q = $("bdQ"), A = $("bdA"); bZoom = 1; B.s[B.i] = bMax(); renderBoard();
+  for (bFit = 2; bFit > 0.9; bFit -= 0.1) { bSet(bFit); if (Q.scrollWidth <= Q.clientWidth + 1 && A.scrollWidth <= A.clientWidth + 1 && Q.getBoundingClientRect().bottom - b.firstElementChild.getBoundingClientRect().top <= b.clientHeight - 12) break; }
+  B.s[B.i] = s; bZoom = z;
+}
+const bGo = (i) => { B.i = Math.max(0, Math.min(B.cards.length - 1, i)); bMeasure(); renderBoard(1); };
+window.addEventListener("resize", () => { if (B && !$("board").classList.contains("hide")) { bMeasure(); renderBoard(); } });
+function bForward() { if (bStep() < bMax()) { B.s[B.i] = bStep() + 1; renderBoard(); } else if (B.i < B.cards.length - 1) bGo(B.i + 1); }
+function bBack() { if (bStep()) { B.s[B.i] = bStep() - 1; renderBoard(); } else if (B.i) bGo(B.i - 1); }
+const bFull = () => { try { if (document.fullscreenElement) document.exitFullscreen(); else $("board").requestFullscreen().catch(() => {}); } catch (e) {} };
+const bSize = (d) => { bZoom = Math.round(Math.min(2, Math.max(0.6, bZoom + d)) * 100) / 100; store("gmep_board_v1", bZoom); renderBoard(); };
+$("bdGo").onclick = () => { if (bStep() >= bMax() && B.i === B.cards.length - 1) { B.s = []; bGo(0); } else bForward(); };
+$("bdAll").onclick = () => { B.s[B.i] = bMax(); renderBoard(); }; $("bdPrev").onclick = () => bGo(B.i - 1); $("bdNext").onclick = () => bGo(B.i + 1);
+$("bdLess").onclick = () => bSize(-0.1); $("bdMore").onclick = () => bSize(0.1); $("bdFull").onclick = bFull; if (!document.documentElement.requestFullscreen) $("bdFull").classList.add("hide");
+$("bdX").onclick = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = "#teacher"; };
+$("bdNew").onclick = () => { location.replace(bHash(Object.assign({}, B.h, { id: newId() }), 1)); };
+document.addEventListener("fullscreenchange", () => { $("bdFull").textContent = document.fullscreenElement ? "Leave full screen" : "Full screen"; });
+/* in full screen, a click anywhere on the question steps forward. Keys work at any time, and so does a slide clicker (Page Down and Page Up). */
+$("bdBody").addEventListener("click", (e) => { if (document.fullscreenElement && !e.target.closest("details,button,a") && !String(getSelection())) bForward(); });
+document.addEventListener("keydown", (e) => {
+  if (!B || $("board").classList.contains("hide") || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key, on = e.target.closest && e.target.closest("button,summary");
+  if (["ArrowRight", "PageDown"].includes(k) || (!on && (k === " " || k === "Enter"))) { e.preventDefault(); bForward(); } else if (["ArrowLeft", "PageUp"].includes(k)) { e.preventDefault(); bBack(); } else if (k === "f" || k === "F") bFull();
+});
+/* teacher page: choose topics for the board */
+function renderBoardPick() {
+  $("bTopics").innerHTML = AREAIDS.map((ar) => `<details class="area" data-ba="${ar}"><summary>${G.AREAS[ar].name}<span class="cnt"></span></summary><div class="area-body">${[{ id: MIXES.find((m) => m.area === ar).id, t: "Mixed: any skill in this area" }].concat(SK.filter((s) => s.area === ar).map((s) => ({ id: s.id, t: `${s.code} ${s.name}` }))).map((s) => `<label class="rfo"><input type="checkbox" data-bt="${s.id}"${bPick.includes(s.id) ? " checked" : ""}><span>${s.t}</span></label>`).join("")}</div></details>`).join(""); bSum();
+}
+function bSum() {
+  document.querySelectorAll("[data-bs]").forEach((x) => { x.classList.toggle("sel", x.dataset.bs === bStyle); x.setAttribute("aria-pressed", x.dataset.bs === bStyle); });
+  AREAIDS.forEach((ar) => { const n = MIXES.concat(SK).filter((s) => s.area === ar && bPick.includes(s.id)).length; $("bTopics").querySelector(`[data-ba="${ar}"] .cnt`).textContent = n ? `${n} chosen` : ""; });
+  const n = +$("bN").value, t = bPick.length * n * (bStyle === "both" ? 2 : 1); $("bSumP").textContent = !t ? "No topics chosen yet." : `${count(t, "question")} from ${count(bPick.length, "topic")}.`; $("bMsg").textContent = "";
+}
+$("bTopics").addEventListener("change", (e) => { const b = e.target.closest("[data-bt]"); if (!b) return; bPick = MIXES.concat(SK).map((s) => s.id).filter((id) => id === b.dataset.bt ? b.checked : bPick.includes(id)); bSum(); });
+$("teach").addEventListener("click", (e) => { const b = e.target.closest("[data-bs]"); if (b) { bStyle = b.dataset.bs; bSum(); } }); $("bN").onchange = bSum;
+$("bGo").onclick = () => {
+  const n = +$("bN").value, mc = bStyle === "e2" ? 0 : n, e2 = bStyle === "mc" ? 0 : n, tot = bPick.length * (mc + e2), bad = !bPick.length ? "Choose at least one topic." : bPick.length > HWLIM.topics ? `Choose up to ${HWLIM.topics} topics.` : tot > HWLIM.n ? `That is ${tot} questions. Choose up to ${HWLIM.n}.` : ""; $("bMsg").textContent = bad; if (bad) return;
+  const one = bPick.length === 1 && bPick[0]; location.hash = bHash({ id: newId(), q: bPick.map((id) => `${id}-${mc}-${e2}`).join("_"), t: one ? (isMix(one) ? mixOf(one).name : SK.find((s) => s.id === one).name) : "Class questions" }, 1);
+};
 
 /* ---------- teacher preview ---------- */
 let pvMode = "mc";
@@ -11510,7 +11847,7 @@ window.addEventListener("popstate", () => {
   if (!$("quiz").classList.contains("hide") && S && !S.finished) { if (S.exam) saveRun(); else if (S.ans.length || S.marked.length) saveSet(); }
   clearInterval(tick); S = null; renderHome(); show("home");
 });
-function route() { if (location.hash.startsWith("#hw=")) routeHw(); else if (location.hash.startsWith("#teacher-results")) { openRes(); show("res"); } else if (location.hash.startsWith("#teacher")) { renderTeach(); show("teach"); } else if (location.hash.startsWith("#preview")) { renderPreview(); show("preview"); } else { renderHome(); show("home"); } }
+function route() { if (location.hash.startsWith("#hw=")) routeHw(); else if (location.hash.startsWith("#teacher-results")) { openRes(); show("res"); } else if (location.hash.startsWith("#teacher-board&")) openBoard(); else if (location.hash.startsWith("#teacher")) { renderTeach(); show("teach"); } else if (location.hash.startsWith("#preview")) { renderPreview(); show("preview"); } else { renderHome(); show("home"); } }
 $("tHome").onclick = () => { location.hash = ""; }; $("tPv").onclick = () => { location.hash = "#preview"; };
 window.addEventListener("hashchange", route);
 route(); loadClasses();
