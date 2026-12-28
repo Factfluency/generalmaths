@@ -101,7 +101,7 @@ table.dt tbody th{background:#f6f7fb;text-align:left;font-weight:600}
 .opt.wrong{border-color:var(--bad);background:var(--bad-l)}.opt.wrong .L{background:var(--bad);border-color:var(--bad);color:#fff}
 .opt:disabled{cursor:default}
 .ans{display:flex;align-items:center;gap:8px;margin-top:8px}
-.ans .box{flex:1;display:flex;align-items:center;border:2px solid #b9bfcd;border-radius:12px;background:#fff;padding:0 12px}
+.ans .box{flex:1;min-width:0;display:flex;align-items:center;border:2px solid #b9bfcd;border-radius:12px;background:#fff;padding:0 12px}
 .ans .box:focus-within{border-color:var(--navy)}
 .ans input{flex:1;border:0;outline:0;font:inherit;font-size:19px;padding:11px 0;min-width:0;background:transparent;font-variant-numeric:tabular-nums}
 .ans .u{color:var(--muted);font-weight:700}
@@ -355,7 +355,7 @@ details.grp>.grid{padding:12px}
   #scoreBody .srows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
 }
 @media(min-width:1400px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:1000px){#home .home-actions{max-width:520px}#exams .soon{grid-column:1/-1}}
+@media(min-width:1000px){#home .home-actions{max-width:820px}#exams .soon{grid-column:1/-1}}
 /* Matrices: bracketed matrices (mx), rows of matrices (mxp) */
 .mx{display:inline-grid;align-items:center;vertical-align:middle;margin:4px 6px;font-variant-numeric:tabular-nums;line-height:1.3;font-weight:400}
 .mx .mxc{padding:2px 8px;text-align:right;white-space:nowrap}
@@ -435,6 +435,17 @@ textarea.inp{min-height:70px;resize:vertical}
 @media(max-width:520px){.tbox{padding:6px 12px 16px}.tbox .area-body{padding:8px 10px 12px}.tqr{gap:6px 10px}.tqr>b{flex-basis:100%}.tqr label{font-size:13px;gap:5px;white-space:nowrap}}
 #tOut{border-top:1px solid var(--line);margin-top:18px;padding-top:4px}.tbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tbtns a.simbtn{text-decoration:none}
 .tmr{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.tmr:first-child{border-top:0}.tmr>div:first-child{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}.tmr b{display:block;color:var(--navy)}.tmr span{font-size:14px;color:var(--muted)}.tmb{display:flex;gap:8px;align-items:center}
+.home-actions{display:grid;grid-template-columns:1fr 1fr}@media(min-width:620px){.home-actions{grid-template-columns:repeat(4,1fr)}.home-actions .go{font-size:15.5px;padding:13px 6px}}
+.self.ck{display:block;font-weight:400}.ckh{display:block;margin-bottom:4px}.ckm{font-weight:700;margin:10px 0 2px}.self.ck label,.rfo{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;font-size:15px;color:var(--ink);cursor:pointer;line-height:1.4}
+.self.ck input,.rfo input,.rfr input[type=checkbox]{flex:none;width:21px;height:21px;margin:0;accent-color:var(--navy)}.ckn{margin:4px 0 0;font-size:13.5px;color:var(--muted)}.ckf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;font-weight:700;font-size:15px}.ckl{display:grid;gap:8px;margin-top:4px}.ckl button{text-align:left;padding:10px 12px}
+.rplink{display:block;background:none;border:0;padding:10px 0 0;margin-top:8px;font:inherit;font-size:13.5px;color:var(--muted);text-decoration:underline;cursor:pointer}#rpMsg{min-height:170px;font-size:14px;background:var(--bg)}
+.mapkey{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.mapkey button{display:flex;align-items:center;gap:7px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14.5px;font-weight:600;color:var(--navy)}.mapkey button[aria-pressed=true]{border-color:var(--navy)}.mapkey button:disabled{opacity:.5;cursor:default}.mapkey i{width:13px;height:13px;border-radius:4px;border:1.5px solid}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:9px}.tile{display:flex;flex-direction:column;gap:2px;text-align:left;border:1.5px solid;border-radius:12px;padding:10px 11px;color:var(--ink);min-width:0}.tile .tc{font-size:12.5px;font-weight:700;color:var(--navy)}.tile b{font-size:14.5px;line-height:1.3;color:var(--navy);overflow-wrap:break-word;flex:1}.tile .tl{font-size:13px;font-weight:600;margin-top:4px;display:flex;justify-content:space-between;gap:6px}.tile em{font-style:normal;font-weight:800}
+.mk-new{background:#fff;border-color:#c3c9d8!important}.mk-low{background:var(--bad-l);border-color:#d98b84!important}.mk-mid{background:var(--yellow-l);border-color:var(--yellow-d)!important}.mk-top{background:var(--good-l);border-color:#7dbb9b!important}.tile.mk-low .tl{color:var(--bad)}.tile.mk-mid .tl{color:var(--yellow-ink)}.tile.mk-top .tl{color:#17653c}.tile.mk-new .tl{color:var(--muted)}
+#tiBody .ex{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}#tiBody .en{color:var(--navy);flex:0 0 60px}
+.rbt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.rfr{border-top:1px solid var(--line);padding:4px 0}.rfr:first-child{border-top:0}.rfr>label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}.rfr b{font-size:15px;color:var(--navy);line-height:1.35}.rfr small{display:block;color:var(--muted);font-size:13.5px}.simbtn:disabled{opacity:.45;cursor:default}
+.refpv{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px 18px 16px;font-size:14.5px}.refpv h2{font-size:16px;background:var(--yellow-l);border-left:4px solid var(--yellow);padding:5px 10px;margin:12px 0 8px;color:var(--navy)}.refpv h3{font-size:15.5px;margin:12px 0 4px;color:var(--navy)}.refpv ul{margin:0;padding-left:20px}.refpv li{margin:0 0 5px}.refpv svg.fig{max-width:420px}.rfw,.rfn{margin:6px 0 0}.refpv .rfw{background:var(--yellow-l);border-radius:8px;padding:6px 10px}.refpv .rfn{border:1.5px solid var(--navy);border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
+#qrPic{text-align:center}.qrs{width:100%;max-width:min(460px,58vh);display:block;margin:0 auto}#qcOut{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
 #paper{display:none}
 @media print{
   /* The page margins live inside the sheet (.pg: a table whose blank head and foot repeat on every page), so the
@@ -481,6 +492,7 @@ textarea.inp{min-height:70px;resize:vertical}
   .done .pq1.long .pst:last-child{break-after:auto}.done .pp.w{break-after:avoid}
   .done .po .me>b{background:#1e2a4a;color:#fff;border-color:#1e2a4a}.done .you{margin:3pt 0 5pt;overflow-wrap:anywhere}.done .qn small{font-weight:400;font-size:9.5pt;color:#444;margin-left:8pt}.done .pp{margin-bottom:5pt}
   .done .ps{background:#f6f7fa;padding:5pt 8pt;margin:0 0 10pt!important}.done .ps h4{margin:0 0 3pt;font-size:10.5pt;color:#1e2a4a}.done .ln span{overflow-wrap:anywhere}.done .ph .ln span.s{flex:0 0 150pt}
+  .refpr .rfs{break-inside:avoid;margin:0 0 12pt}.sheetp #paper .refpr h3{font-size:11.5pt;color:#1e2a4a;margin:0 0 3pt;break-after:avoid}.refpr ul{margin:0;padding-left:15pt}.refpr li{margin:0 0 2.5pt}.refpr svg.fig{max-width:300pt;max-height:170pt;margin:3pt auto 5pt}.refpr .rfw{border-left:3pt solid #ffde59;padding:1pt 0 1pt 7pt;margin:4pt 0 0!important}.refpr .rfn{border:.8pt solid #1e2a4a;padding:4pt 7pt;margin:5pt 0 0!important;overflow-wrap:anywhere}
   .solp .cpx{margin:3pt 0;font-size:10pt;color:#222}.solp .cpx b{color:#1e2a4a}
 }
 </style>
@@ -494,7 +506,7 @@ textarea.inp{min-height:70px;resize:vertical}
     <div class="ttl"><h1>General Maths Exam Practice</h1><p>VCE General Mathematics Units 3 &amp; 4</p></div>
   </div></header>
   <div class="wrap">
-    <div class="actions home-actions" style="margin-top:14px"><button class="go navy" data-scores>My scores</button><button class="go navy" data-formula>Formula sheet</button></div>
+    <div class="actions home-actions" style="margin-top:14px"><button class="go navy" data-scores>My scores</button><button class="go navy" data-map>Skills map</button><button class="go navy" data-formula>Formula sheet</button><button class="go navy" data-ref>Reference pages</button></div>
     <div class="mebox" id="meBox"></div>
     <div id="hwBox"></div>
     <p class="intro">Pick a key skill, then choose Exam 1 multiple choice, Exam 2 short answer or a mix of both. Every set has new questions, written like the VCAA exams, with worked solutions.</p>
@@ -506,7 +518,7 @@ textarea.inp{min-height:70px;resize:vertical}
     <div class="unit" id="examTop" style="margin-top:26px">Exam practice</div>
     <p class="intro">Timed exams with answers and solutions at the end: full exams, or one area of study at a time.</p>
     <div id="exams"></div>
-    <p class="foot">Your details, answers and scores are saved on this device only. Nothing is sent anywhere.</p>
+    <p class="foot">Your details, answers and scores are saved on this device. Nothing is sent unless you send your homework results to your teacher.</p>
   </div>
 </section>
 
@@ -530,6 +542,7 @@ textarea.inp{min-height:70px;resize:vertical}
       <div id="feedback"></div>
       <div class="actions" id="pActions"><button class="go" id="checkBtn" disabled>Check answer</button><button class="go hide" id="moreBtn">One more like this</button><button class="go navy hide" id="nextBtn">Next question</button></div>
       <div class="actions hide" id="xActions"><button class="go navy" id="prevBtn">Previous</button><button class="go navy" id="fwdBtn">Next</button></div>
+      <button class="rplink" id="rpLink" data-report="">Report a problem with this question</button>
     </div>
     <div class="actions hide" id="finishRow"><button class="go" id="finishBtn">Finish exam</button></div>
     <div class="warn hide" id="finishWarn"><p id="finishMsg"></p><div class="actions" style="margin-top:0"><button class="go" id="finishYes">Finish and mark</button><button class="go navy" id="finishNo">Keep working</button></div></div>
@@ -547,7 +560,7 @@ textarea.inp{min-height:70px;resize:vertical}
     <div class="keep one hide" id="sendBox"><div><h3>Send your results</h3><p id="sendP"></p><a class="simbtn" id="sendBtn" target="_blank" rel="noopener" role="button">Send to my teacher</a></div></div>
     <div id="secBreak"></div>
     <details class="area hide" id="typeBreak"><summary>See results by skill</summary><div class="area-body" id="typeBody"></div></details>
-    <div class="warn hide" id="selfNote"><p>Some answers are written responses. Compare yours with the model answer below and choose the marks you earned. Your score updates as you go.</p></div>
+    <div class="warn hide" id="selfNote"><p>Some answers are written responses. Compare yours with the model answer below and tick what your answer has. Your score updates as you go.</p></div>
     <div class="actions"><button class="go" id="again">New set</button><button class="go navy" id="home2">Back to menu</button></div>
     <p class="redohint hide" id="redoHint"></p>
     <div class="keep one"><div><h3 id="doneT">Save your finished work</h3><p id="doneP"></p><div class="who" id="rwho"></div><button class="simbtn" id="doneBtn">Save as PDF</button></div></div>
@@ -588,6 +601,38 @@ textarea.inp{min-height:70px;resize:vertical}
   </div>
 </section>
 
+<!-- SKILLS MAP -->
+<section id="map" class="hide">
+  <header class="top"><div class="wrap">
+    <div class="logo">GM</div>
+    <div class="ttl"><h1>Skills map</h1><p>Every skill in Units 3 and 4, from all your questions so far</p></div>
+    <button class="hbtn" data-home>Home</button>
+  </div></header>
+  <div class="wrap"><div class="mapkey" id="mapKey" role="group" aria-label="Skills to show"></div><div id="mapBody"></div>
+    <p class="foot">Needs work is under 50%. Getting there is 50% to 79%. Strong is 80% or more. Exam 1 and Exam 2 marks are added together.</p></div>
+</section>
+
+<!-- PAGES FOR THE BOUND REFERENCE -->
+<section id="refp" class="hide">
+  <header class="top"><div class="wrap">
+    <div class="logo">GM</div>
+    <div class="ttl"><h1>Reference pages</h1><p>Print key ideas and your own notes for your bound reference</p></div>
+    <button class="hbtn" data-home>Home</button>
+  </div></header>
+  <div class="wrap">
+    <div class="unit">1. Choose your skills</div>
+    <div class="rbt"><button class="simbtn" id="refLow">Choose my lowest skills</button><button class="simbtn line" id="refAll">Choose all</button><button class="simbtn line" id="refNone">Clear</button></div>
+    <p class="tnote" id="refLowP"></p>
+    <div id="refList"></div>
+    <div class="unit">2. Print them</div>
+    <div class="tbox"><label class="rfo"><input type="checkbox" id="refFig"><span>Include pictures</span></label><label class="rfo"><input type="checkbox" id="refWatch"><span>Include the "Watch out" lines</span></label>
+      <p id="refSum" aria-live="polite"></p><button class="go" id="refPrint">Print my pages</button>
+      <p><b>Exam rule:</b> your reference must be one bound book with no loose pages. Glue, tape or staple these pages in firmly. Check with your teacher if you are not sure.</p></div>
+    <div class="unit">Preview</div>
+    <div class="refpv" id="refPv"></div>
+  </div>
+</section>
+
 <!-- TEACHER PREVIEW (index.html#preview) -->
 <section id="preview" class="hide">
   <header class="top"><div class="wrap">
@@ -618,12 +663,16 @@ textarea.inp{min-height:70px;resize:vertical}
       <div class="seg"><button data-to="0">Same for everyone</button><button data-to="1">Different numbers each</button></div>
       <p id="tOwnP"></p>
       <button class="go" id="tMake">Make the link</button><p class="inmsg" id="tMsg" role="alert"></p>
-      <div id="tOut" class="hide"><label class="fld" for="tLink">Homework link</label><input class="inp" id="tLink" readonly><div class="tbtns"><button class="simbtn" id="tCopy">Copy link</button><a class="simbtn line" id="tTry" target="_blank" rel="noopener">Try it as a student</a><button class="simbtn line" id="tPrint">Print with solutions</button></div><p>Paste the link into Teams, Compass or an email. Students who open it go straight to this homework.</p></div>
+      <div id="tOut" class="hide"><label class="fld" for="tLink">Homework link</label><input class="inp" id="tLink" readonly><div class="tbtns"><button class="simbtn" id="tCopy">Copy link</button><button class="simbtn line" id="tQr">Show QR code</button><a class="simbtn line" id="tTry" target="_blank" rel="noopener">Try it as a student</a><button class="simbtn line" id="tPrint">Print with solutions</button></div><p>Paste the link into Teams, Compass or an email. Students who open it go straight to this homework.</p></div>
     </div>
     <div class="unit">Homework results</div>
     <div class="tbox"><p>See how each student went, who has not handed in, and add marks from paper copies.</p><button class="go navy" id="tRes">See homework results</button></div>
     <div class="unit">Homework you have made</div>
     <div class="tbox" id="tMade"></div>
+    <div class="unit">Reported questions</div>
+    <div class="tbox"><p>When a student reports a problem, paste their message here to see the same question with its answer.</p>
+      <label class="fld" for="qcIn">Message or question code</label><textarea class="inp" id="qcIn" spellcheck="false" autocomplete="off"></textarea>
+      <div class="tbtns"><button class="simbtn" id="qcGo">Show the question</button><button class="simbtn line" id="qcClear">Clear</button></div><div id="qcOut" class="hide" role="status"></div></div>
     <div class="unit">Classes and teachers</div>
     <div class="tbox">
       <p>These are the choices students see. Each year, change them here, save the file, then upload it to GitHub in the same place as index.html. "Other" is always added for you.</p>
@@ -705,7 +754,7 @@ textarea.inp{min-height:70px;resize:vertical}
 
 <!-- STUDENT DETAILS -->
 <div class="shade" id="me"><form class="sheet" id="meForm" role="dialog" aria-modal="true" aria-labelledby="meTitle" novalidate>
-  <h2 id="meTitle">Your details</h2><p class="sub">These go on the work and results you save or print. They stay on this device.</p>
+  <h2 id="meTitle">Your details</h2><p class="sub">These go on the work and results you save or print. They stay on this device unless you send your homework results to your teacher.</p>
   <label class="fld" for="meName">First and last name</label><input class="inp" id="meName" maxlength="60" autocomplete="off">
   <label class="fld" for="meClass" id="meClassL">Class</label><select class="inp" id="meClass"></select>
   <div id="meOtherW" class="hide"><label class="fld" for="meOther">Your class (optional)</label><input class="inp" id="meOther" maxlength="40" autocomplete="off" placeholder="For example, your Year 11 class"></div>
@@ -725,6 +774,35 @@ textarea.inp{min-height:70px;resize:vertical}
   <button class="go line" id="hwAgain"></button>
   <button class="ghost" data-close>Close</button>
   <button class="ghost" id="hwDrop"></button>
+</div></div>
+
+<!-- ONE SKILL, FROM THE SKILLS MAP -->
+<div class="shade" id="tileSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tiTitle">
+  <h2 id="tiTitle"></h2><p class="sub" id="tiSub"></p><div id="tiBody"></div>
+  <button class="go" id="tiGo">Practise this skill</button>
+  <button class="go line" id="tiLearn" data-learn="">Learn this skill</button>
+  <button class="go line" id="tiRes">See results by skill</button>
+  <button class="ghost" data-close>Close</button>
+</div></div>
+
+<!-- REPORT A PROBLEM -->
+<div class="shade" id="report"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rpTitle">
+  <h2 id="rpTitle">Report a problem</h2><p class="sub" id="rpSub"></p>
+  <label class="fld" for="rpWhy">What is wrong?</label><select class="inp" id="rpWhy"></select>
+  <div id="rpPartW"><label class="fld" for="rpPart">Which part?</label><select class="inp" id="rpPart"></select></div>
+  <label class="fld" for="rpNote">Anything else? (optional)</label><textarea class="inp" id="rpNote" maxlength="400"></textarea>
+  <label class="fld" for="rpMsg">Message for your teacher</label><textarea class="inp" id="rpMsg" rows="7" readonly></textarea>
+  <button class="go" id="rpCopy">Copy the message</button>
+  <p class="prnote">Paste it into an email or a Teams message to your teacher. Nothing is sent from here.</p>
+  <button class="ghost" data-close>Close</button>
+</div></div>
+
+<!-- QR CODE FOR HOMEWORK -->
+<div class="shade" id="qr"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <h2 id="qrTitle"></h2><p class="sub" id="qrSub"></p><div id="qrPic"></div>
+  <p class="prnote">Students scan this with their phone camera to open the homework.</p>
+  <button class="go" id="qrCopy">Copy a message for students</button>
+  <button class="ghost" data-close>Close</button>
 </div></div>
 
 <!-- LEARN THIS SKILL -->
@@ -782,21 +860,41 @@ textarea.inp{min-height:70px;resize:vertical}
   /* deal(): like pick(), but works through a shuffled "bag" so every item comes up once before any repeats
      (contexts, names, question types). Bags last for the page session. Pass a key for arrays built on the fly. */
   const BAGS = new Map();
+  /* Question codes. Every question carries a code (q.rc) that makes exactly the same question again, so a reported fault can be looked at.
+     It holds the skill, the type, the state of the random numbers when the question was started, the answer-letter counts and what deal() gave.
+     VER goes in the code: change it whenever a question generator changes, so that an old code is not trusted. */
+  const VER = "b1"; let RS = null, LOG = null, PLAY = null;
+  const stream = (R) => () => { R.h = (R.h + 0x6D2B79F5) | 0; let t = Math.imul(R.h ^ (R.h >>> 15), 1 | R.h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  function traced(skill, mode, type, make) {
+    const own = !RS, real = Math.random, was = LOG; if (own) { RS = { h: (real() * 4294967296) | 0 }; Math.random = stream(RS); }
+    const h = (RS.h >>> 0).toString(36), low = Math.min(...PLACED), pl = PLACED.map((x) => (x - low).toString(36)).join("-"), log = LOG = [];
+    try { const q = make(); if (q) q.rc = [VER, skill, mode, type, h, mode === "mc" ? pl : "0", log.join("-") || "n"].join("."); return q; } finally { LOG = was; if (own) { Math.random = real; RS = null; } }
+  }
+  /* the question a code stands for, or null. `old` is true when it was made by a different version of the questions. */
+  function fromCode(code) {
+    const [v, skill, mode, type, h, pl, log] = String(code).trim().split("."), sk = SKILLS.find((s) => s.id === skill); if (!log || !sk || !/^[0-9a-z]{1,7}$/.test(h)) return null;
+    const g = mode === "mc" ? sk.gens.find((x) => x.id === type) : mode === "e2" ? sk.e2.find((f) => f.name === type) : null; if (!g) return null;
+    const real = Math.random, placed = PLACED.slice(), bags = new Map(BAGS), rs = RS; RS = { h: parseInt(h, 36) | 0 }; Math.random = stream(RS); PLAY = log === "n" ? [] : log.split("-");
+    if (mode === "mc") pl.split("-").forEach((x, i) => { if (i < 4) PLACED[i] = parseInt(x, 36) || 0; });
+    try { const q = mode === "mc" ? oneMC(skill, "mc", g) : oneE2(skill, type, g); if (!q || PLAY.length) return null; q.rc = String(code).trim(); return { q, old: v !== VER }; } catch (e) { return null; }
+    finally { Math.random = real; RS = rs; PLAY = null; BAGS.clear(); bags.forEach((v2, k) => BAGS.set(k, v2)); placed.forEach((x, i) => { PLACED[i] = x; }); }
+  }
   function deal(a, key) {
-    const k = key || a; let b = BAGS.get(k);
+    if (PLAY) { const [x, f] = String(PLAY.shift()).split("F"), i = parseInt(x, 36); if (!(i < a.length)) throw new Error("code"); if (f !== undefined) shuffle(a.map((_, j) => j)); return a[i]; }
+    const k = key || a; let b = BAGS.get(k), fresh = 0;
     if (!b || !b.left.length || b.n !== a.length) {
       const last = b ? b.last : -1; const s = shuffle(a.map((_, i) => i)); if (s.length > 1 && s[0] === last) s.push(s.shift());
-      b = { left: s, n: a.length, last }; BAGS.set(k, b);
+      b = { left: s, n: a.length, last }; BAGS.set(k, b); fresh = 1;
     }
-    const i = b.left.shift(); b.last = i; return a[i];
+    const i = b.left.shift(); b.last = i; if (LOG) LOG.push(i.toString(36) + (fresh ? "F" : "")); return a[i];
   }
   /* seeded(): runs make() with random numbers that depend only on the seed, so a homework link gives every student the same questions.
      The bags and answer-letter counts start fresh for it and are put back afterwards, so earlier practice makes no difference. */
   function seeded(seed, make) {
     let h = 2166136261; for (const ch of String(seed)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
     const real = Math.random, bags = new Map(BAGS), placed = PLACED.slice(); BAGS.clear(); PLACED.fill(0);
-    Math.random = () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-    try { return make(); } finally { Math.random = real; BAGS.clear(); bags.forEach((v, k) => BAGS.set(k, v)); placed.forEach((v, i) => { PLACED[i] = v; }); }
+    const rs = RS; RS = { h }; Math.random = stream(RS);
+    try { return make(); } finally { Math.random = real; RS = rs; BAGS.clear(); bags.forEach((v, k) => BAGS.set(k, v)); placed.forEach((v, i) => { PLACED[i] = v; }); }
   }
   const r = (x, dp) => { const f = Math.pow(10, dp); return Math.round((x + Math.sign(x) * 1e-9) * f) / f; };
   const sfDp = (x, n) => (x === 0 ? 0 : Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(x)))));
@@ -4184,22 +4282,29 @@ textarea.inp{min-height:70px;resize:vertical}
 
   // 2024 Exam 2 Q1c: construct a boxplot from a table of two-decimal values
   const OLY_CTX = [
-    { lead: "The table below lists the Olympic year, <i>year</i>, and the gold medal-winning height for the men's high jump, <i>Mgold</i>, in metres, for each Olympic Games held from 1928 to 2024. No Olympic Games were held in 1940 or 1944, and the 2020 Olympic Games were held in 2021.", v: "Mgold", u: "m", a: 1.94, b: 2.39 },
-    { lead: "The table below lists the Olympic year, <i>year</i>, and the gold medal-winning distance for the men's long jump, <i>Mlong</i>, in metres, for each Olympic Games held from 1928 to 2024. No Olympic Games were held in 1940 or 1944.", v: "Mlong", u: "m", a: 7.40, b: 8.60 },
+    { lead: "The table below lists the Olympic year, <i>year</i>, and the gold medal-winning height for the men's high jump, <i>Mgold</i>, in metres, for each Olympic Games held from {from} to 2024.{gap} The 2020 Olympic Games were held in 2021.", v: "Mgold", u: "m", a: 1.94, b: 2.39 },
+    { lead: "The table below lists the Olympic year, <i>year</i>, and the gold medal-winning distance for the men's long jump, <i>Mlong</i>, in metres, for each Olympic Games held from {from} to 2024.{gap}", v: "Mlong", u: "m", a: 7.40, b: 8.60 },
   ];
   const OLY_YEARS = [1928, 1932, 1936].concat(Array.from({ length: 20 }, (_, i) => 1948 + 4 * i));
   E2_BOX.push(function tableBox() {
     const c = deal(OLY_CTX); const yrs = OLY_YEARS.slice(pick([0, 4])); const n = yrs.length;
-    const v = yrs.map((y, i) => r(c.a + (c.b - c.a) * Math.min(1, Math.pow(i / (n - 1), 0.6) * (0.92 + Math.random() * 0.12)), 2));
-    const s = v.slice().sort((a, b) => a - b); const Q = quart(s); const iqr = r(Q.q3 - Q.q1, 6); const uf = Q.q3 + 1.5 * iqr, lf = Q.q1 - 1.5 * iqr; const outs = s.filter((x) => x > uf + 1e-9 || x < lf - 1e-9);
-    if (outs.length > 2 || new Set(s).size < n - 6) throw new Error("retry"); const body = s.filter((x) => !outs.includes(x)); const vals = [body[0], Q.q1, Q.med, Q.q3, body[body.length - 1]];
+    /* the shape must be clear to a student: the box and the whole boxplot lean the same way, or neither leans much */
+    let v, s, Q, iqr, uf, lf, outs, shape = -1; const pw = pick([0.45, 0.6, 0.95, 1.05, 1.7]);
+    for (let t = 0; t < 400 && shape < 0; t++) {
+      v = yrs.map((y, i) => r(c.a + (c.b - c.a) * Math.min(1, Math.pow(i / (n - 1), pw) * (0.92 + Math.random() * 0.12)), 2));
+      s = v.slice().sort((a, b) => a - b); Q = quart(s); iqr = r(Q.q3 - Q.q1, 6); uf = Q.q3 + 1.5 * iqr; lf = Q.q1 - 1.5 * iqr; outs = s.filter((x) => x > uf + 1e-9 || x < lf - 1e-9);
+      if (outs.length > 2 || new Set(s).size < n - 6) continue;
+      const lo = Q.med - Q.q1, hi = Q.q3 - Q.med, L = Q.med - s[0], H = s[n - 1] - Q.med;
+      shape = Math.max(lo, hi) <= 1.25 * Math.min(lo, hi) + 1e-9 && Math.max(L, H) <= 1.35 * Math.min(L, H) + 1e-9 ? 0 : hi >= 1.6 * lo && H >= 1.3 * L ? 1 : lo >= 1.6 * hi && L >= 1.3 * H ? 2 : -1;
+    }
+    if (shape < 0) throw new Error("retry"); const body = s.filter((x) => !outs.includes(x)); const vals = [body[0], Q.q1, Q.med, Q.q3, body[body.length - 1]];
     const st = (c.b - c.a) > 1 ? 0.2 : 0.04; const xa = { a: r(Math.floor(s[0] / st) * st, 6), b: r(Math.ceil((s[n - 1] + 0.001) / st) * st, 6), st, mi: st === 0.2 ? 0.05 : 0.01, sn: 0.01 };
     const sp = { type: "box", x: xa, xlab: `${c.v} (${c.u})`, label: "grid for your boxplot", xdp: 2 };
-    return item([`<p>${c.lead} The values have been adapted for this exercise.</p>` + dataTbl(["<i>year</i>", `<i>${c.v}</i> (${c.u})`], yrs.map((y, i) => [y === 2020 && c.v === "Mgold" ? "2020" : String(y), fmt(v[i], 2)]))], [
+    return item([`<p>${c.lead.replace("{from}", yrs[0]).replace("{gap}", yrs[0] < 1940 ? " No Olympic Games were held in 1940 or 1944." : "")} The values have been adapted for this exercise.</p>` + dataTbl(["<i>year</i>", `<i>${c.v}</i> (${c.u})`], yrs.map((y, i) => [y === 2020 && c.v === "Mgold" ? "2020" : String(y), fmt(v[i], 2)]))], [
       PN(`Determine the median value of <i>${c.v}</i>, in metres.`, { v: Q.med, dp: 2 }, `<p>There are ${n} values, so the median is the ${ordW((n + 1) / 2)} value in order: <b>${fmt(Q.med, 2)}</b></p>`),
       PD(`Construct a boxplot for the <i>${c.v}</i> data on the grid below${outs.length ? ", showing any outliers" : ""}.`, "box", sp, { vals, outs },
         `<p>In order, with n = ${n}: minimum ${fmt(s[0], 2)}, Q<sub>1</sub> = ${fmt(Q.q1, 2)} (the ${ordW((Math.floor(n / 2) + 1) / 2)} value), median = ${fmt(Q.med, 2)}, Q<sub>3</sub> = ${fmt(Q.q3, 2)}, maximum ${fmt(s[n - 1], 2)}.</p><p>Fences: ${fmt(r(lf, 3), 3)} and ${fmt(r(uf, 3), 3)}. ${outs.length ? `${outs.map((x) => fmt(x, 2)).join(" and ")} ${outs.length === 1 ? "is an outlier, so the whisker stops at " : "are outliers, so the whisker stops at "}${fmt(outs[0] < Q.q1 ? vals[0] : vals[4], 2)}.` : "There are no outliers."}</p>`, { marks: 2 }),
-      PS(`Describe the shape of the distribution of <i>${c.v}</i>.`, SHAPES, Q.q3 - Q.med < Q.med - Q.q1 ? 2 : Q.q3 - Q.med > (Q.med - Q.q1) * 1.6 ? 1 : 0, `<p>Q<sub>3</sub> ${MINUS} median = ${fmt(r(Q.q3 - Q.med, 2), 2)} and median ${MINUS} Q<sub>1</sub> = ${fmt(r(Q.med - Q.q1, 2), 2)}. ${Q.q3 - Q.med < Q.med - Q.q1 ? "The lower part is longer, so the distribution is <b>negatively skewed</b>." : Q.q3 - Q.med > (Q.med - Q.q1) * 1.6 ? "The upper part is longer, so it is <b>positively skewed</b>." : "The two parts are similar, so it is <b>approximately symmetric</b>."}</p>`),
+      PS(`Describe the shape of the distribution of <i>${c.v}</i>.`, SHAPES, shape, `<p>Q<sub>3</sub> ${MINUS} median = ${fmt(r(Q.q3 - Q.med, 2), 2)} and median ${MINUS} Q<sub>1</sub> = ${fmt(r(Q.med - Q.q1, 2), 2)}. ${["The two parts of the box are about the same length, and so are the two sides of the whole boxplot, so it is <b>approximately symmetric</b>.", "The upper part of the box is clearly longer and the data stretches further above the median, so it is <b>positively skewed</b>.", "The lower part of the box is clearly longer and the data stretches further below the median, so the distribution is <b>negatively skewed</b>."][shape]}</p>`),
     ], "", 2, 3);
   });
 
@@ -8627,12 +8732,18 @@ textarea.inp{min-height:70px;resize:vertical}
     const sk = SKILLS.find((s) => s.id === skillId);
     for (let tries = 0; tries < 60; tries++) {
       const pool = sk.gens.filter((g) => !(mode === "sa" && g.mcOnly) && (!typeId || g.id === typeId));
-      const g = typeId ? pool[0] : deal(pool, skillId + ":" + mode); const q = g.gen();
-      if (mode === "sa" && (q.mcOnly || q.textOpts)) continue;
+      const g = typeId ? pool[0] : deal(pool, skillId + ":" + mode), q = traced(skillId, mode, g.id, () => oneMC(skillId, mode, g)); if (q) return q;
+    }
+    throw new Error("could not build " + skillId);
+  }
+  /* one try at a question of type g, or null */
+  function oneMC(skillId, mode, g) {
+      const q = g.gen();
+      if (mode === "sa" && (q.mcOnly || q.textOpts)) return null;
       q.skill = skillId; q.type = g.id; q.mode = mode;
       if (mode === "mc") {
         if (q.textOpts) {
-          const opts = [...new Set(q.textOpts)]; if (opts.length < 4) continue;
+          const opts = [...new Set(q.textOpts)]; if (opts.length < 4) return null;
           const sh = shuffle(opts.slice(0, 4)); q.options = sh; q.correct = sh.indexOf(q.ans.text);
         } else {
           if (q.only) { const v = [q.ans.v, ...q.dist.slice(0, 3)].sort((x, y) => x - y); q.options = v.map((x) => optText(q.ans, x)); q.correct = v.indexOf(q.ans.v); return q; }   // these exact options, 0 included
@@ -8642,7 +8753,7 @@ textarea.inp{min-height:70px;resize:vertical}
           cand = shuffle(cand).filter((v) => { const t = optText(a, v); if (seen.has(t) || !okV(v)) return false; seen.add(t); return true; });
           vals.push(...pickDist(a, cand, (v) => !seen.has(optText(a, v)) && okV(v) && !(pctCap && v > 100), (v) => seen.add(optText(a, v))));
           let k = 1; while (vals.length < 4 && k < 20) { for (const v of near(a.v, a.dp, k)) { const t = optText(a, v); if (vals.length < 4 && !seen.has(t) && (a.v < 0 || v >= 0)) { seen.add(t); vals.push(v); } } k++; }
-          if (vals.length < 4) continue;
+          if (vals.length < 4) return null;
           vals.sort((x, y) => x - y); q.options = vals.map((v) => optText(a, v)); q.correct = vals.indexOf(a.v);
         }
       } else {
@@ -8651,17 +8762,14 @@ textarea.inp{min-height:70px;resize:vertical}
         if (q.round && !q.stem.includes(q.round)) q.stem += `<p class="round">${q.round}</p>`;   // the rounding instruction must survive in short answer
       }
       return q;
-    }
-    throw new Error("could not build " + skillId);
   }
+  function oneE2(skillId, type, fn) { const it = fn(); it.skill = skillId; it.type = type; it.parts.forEach((p) => { if (p.kind === "num") p.answerText = optText(p.ans, p.ans.v); }); return it; }
 
   function buildE2(skillId) {
     const sk = SKILLS.find((s) => s.id === skillId);
     for (let t = 0; t < 40; t++) {
       try {
-        const fn = deal(sk.e2, skillId + ":e2"); const it = fn(); it.skill = skillId; it.type = fn.name;
-        it.parts.forEach((p) => { if (p.kind === "num") p.answerText = optText(p.ans, p.ans.v); });
-        return it;
+        const fn = deal(sk.e2, skillId + ":e2"); return traced(skillId, "e2", fn.name, () => oneE2(skillId, fn.name, fn));
       } catch (e) { if (t > 30) throw e; }
     }
   }
@@ -8670,7 +8778,7 @@ textarea.inp{min-height:70px;resize:vertical}
     if (mode === "mc") return build(skillId, "mc", type);
     const fn = SKILLS.find((s) => s.id === skillId).e2.find((f) => f.name === type);
     for (let t = 0; ; t++) {
-      try { const it = fn(); it.skill = skillId; it.type = type; it.parts.forEach((p) => { if (p.kind === "num") p.answerText = optText(p.ans, p.ans.v); }); return it; } catch (e) { if (t > 30) throw e; }
+      try { return traced(skillId, "e2", type, () => oneE2(skillId, type, fn)); } catch (e) { if (t > 30) throw e; }
     }
   }
   /* a fresh question like `q`: same skill and style, new numbers. `differs(x)` says whether x is new to the student;
@@ -8684,7 +8792,7 @@ textarea.inp{min-height:70px;resize:vertical}
     const need = e2 ? wrong.map((k) => q.parts[k].src).filter((x) => x !== undefined) : [], ask = e2 ? null : askOf(q);
     const found = [], t0 = Date.now();
     for (let t = 0; t < 40 && found.length < 8 && (!found.length || Date.now() - t0 < 80); t++) {
-      let x; try { if (e2) { x = fn(); x.skill = q.skill; x.type = q.type; } else x = build(q.skill, "mc", q.type); } catch (e) { continue; }
+      let x; try { if (e2) x = traced(q.skill, "e2", q.type, () => oneE2(q.skill, q.type, fn)); else x = build(q.skill, "mc", q.type); } catch (e) { continue; }
       if (!differs(x)) continue;
       const fit = e2 ? need.filter((s) => x.parts.some((p) => p.src === s)).length : overlap(ask, askOf(x));
       if (e2 && fit === need.length) { found.length = 0; found.push({ x, fit }); break; }
@@ -9839,7 +9947,7 @@ const TOPICS = (() => {
     })());
   })();
 
-  const API = { seeded, SKILLS, GROUPS, AREAS, TOPICS, build, buildE2, buildType, buildLike, buildExam, buildFull, check, cleanNum, follow: FOLLOW, cp: CP, learn: LEARN, fmt, draw: DRAW, tab: TAB, _r: r, _M: M, _permOrder: permOrder, _net: { planarG, flowG, randCut, project, cpa, preds, critPaths, allProjPaths, maxFlow, minCutBrute, mst, kruskalCheck, dijkstra, allPaths, assignAll, rowRed, colRed, zeroLines, hamPaths, walkKind, eulerTrail, isEulerTrail, degs, adjMat, bridges, connected, widest, crashAll, crashSet, drawClash, CCTX } };
+  const API = { seeded, fromCode, SKILLS, GROUPS, AREAS, TOPICS, build, buildE2, buildType, buildLike, buildExam, buildFull, check, cleanNum, follow: FOLLOW, cp: CP, learn: LEARN, fmt, draw: DRAW, tab: TAB, _r: r, _M: M, _permOrder: permOrder, _net: { planarG, flowG, randCut, project, cpa, preds, critPaths, allProjPaths, maxFlow, minCutBrute, mst, kruskalCheck, dijkstra, allPaths, assignAll, rowRed, colRed, zeroLines, hamPaths, walkKind, eulerTrail, isEulerTrail, degs, adjMat, bridges, connected, widest, crashAll, crashSet, drawClash, CCTX } };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else root.GMEP = API;
 })(typeof window !== "undefined" ? window : globalThis);
 
@@ -9874,7 +9982,7 @@ const LENS = { mc: [5, 10, 20], e2: [3, 5, 8] }, MIXMAX = { mc: 20, e2: 8 };   /
 let sel = { skill: null, mode: "mc", len: { mc: 10, e2: 3 }, mix: { mc: 5, e2: 2 } }, S = null, tick = null;
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-function show(id){ ["home","quiz","results","scores","types","preview","teach","res"].forEach(s => $(s).classList.toggle("hide", s !== id)); if (id !== "home" && id !== "preview" && id !== "teach" && id !== "res") mark(); window.scrollTo(0,0); }
+function show(id){ ["home","quiz","results","scores","types","preview","teach","res","map","refp"].forEach(s => $(s).classList.toggle("hide", s !== id)); if (id !== "home" && id !== "preview" && id !== "teach" && id !== "res") mark(); window.scrollTo(0,0); }
 const skillName = (id) => id === "next" ? "What to practise next" : id === "again" ? "Check it has stuck" : id === "hw" ? "Homework" : (SK.find(s => s.id === id) || EXAMS.find(e => e.id === id) || mixOf(id) || MIXED).name;
 const fmtT = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 const stemFig = (q) => { if (!q.fig) return q.stem; const p = q.stem.split("</p>"); return p[0] + "</p>" + q.fig + p.slice(1).join("</p>"); };
@@ -10079,7 +10187,7 @@ function openTypes(id, back) {
   h += `<p class="foot">Each skill's result joins your Exam 1 and Exam 2 marks. Lowest results are listed first. Small bars show your last 10 times; the yellow bar is the most recent. Every question you finish counts, including timed exams and similar questions.</p>`;
   $("tyBody").innerHTML = h; show("types");
 }
-function closeTypes() { if (V.back) { S = V.back; showResults(); $("typeBreak").scrollIntoView({ block: "start" }); } else { renderScores(); show("scores"); const b = document.querySelector(`[data-types="${V.id}"]`); if (b) b.scrollIntoView({ block: "center" }); } }
+function closeTypes() { if (V.back) { S = V.back; showResults(); $("typeBreak").scrollIntoView({ block: "start" }); } else if (V.map) { renderMap(); show("map"); const b = document.querySelector(`[data-tile="${V.id}"]`); if (b) b.scrollIntoView({ block: "center" }); } else { renderScores(); show("scores"); const b = document.querySelector(`[data-types="${V.id}"]`); if (b) b.scrollIntoView({ block: "center" }); } }
 $("tyBack").onclick = $("tyBack2").onclick = closeTypes;
 $("tySet").onclick = () => openSetup(V.id);
 $("tyBody").addEventListener("click", (e) => { const b = e.target.closest("[data-drill]"); if (b) startDrill(b.dataset.dmode, G.TOPICS[V.id][+b.dataset.drill]); });
@@ -10138,7 +10246,7 @@ $("lMore").onclick = () => {
   learnLast = q.kind + q.type; $("lEx").innerHTML = `<div class="lbl">Worked example, ${EX[q.kind === "e2" ? "e2" : "mc"]} style</div>${exampleHTML(q)}`; $("lMore").textContent = "Show another worked example"; $("lEx").scrollIntoView({ block: "start" });
 };
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-resume],[data-review],[data-setresume],[data-setdrop],[data-skill],[data-exam],[data-mode],[data-len],[data-close],[data-formula],[data-scores],[data-types],[data-home],[data-learn]"); if (!t) return;
+  const t = e.target.closest("[data-resume],[data-review],[data-setresume],[data-setdrop],[data-skill],[data-exam],[data-mode],[data-len],[data-close],[data-formula],[data-scores],[data-types],[data-home],[data-learn],[data-map],[data-ref]"); if (!t) return;
   if (t.dataset.resume) resumeRun();
   else if (t.dataset.review) openRev(+t.dataset.review);
   else if (t.dataset.setresume) resumeSet();
@@ -10152,6 +10260,8 @@ document.addEventListener("click", (e) => {
   else if (t.hasAttribute("data-scores")) { renderScores(); show("scores"); }
   else if (t.dataset.types) openTypes(t.dataset.types, t.closest("#results") ? S : null);
   else if (t.dataset.learn) openLearn(t.dataset.learn);
+  else if (t.hasAttribute("data-map")) { renderMap(); show("map"); }
+  else if (t.hasAttribute("data-ref")) { renderRef(); show("refp"); }
   else if (t.hasAttribute("data-home")) { renderHome(); show("home"); }
 });
 document.querySelectorAll(".shade").forEach(s => s.addEventListener("click", e => { if (e.target === s) s.classList.remove("on"); }));
@@ -10286,7 +10396,7 @@ function render() {
     const cur = S.ans[S.i];
     $("answerArea").innerHTML = `<div class="opts">${it.options.map((o, i) => `<button class="opt ${cur === i ? "sel" : ""}" data-i="${i}"><span class="L">${"ABCD"[i]}</span><span>${o}</span></button>`).join("")}</div>`;
   }
-  wireInputs(it); readingLock();
+  wireInputs(it); readingLock(); $("rpLink").classList.toggle("hide", ex);   // no reports in the middle of a timed exam: they are in the review
   if (ex) {
     $("palette").innerHTML = S.items.map((q, i) => (q.sec && (i === 0 || S.items[i - 1].sec !== q.sec) ? `<span class="psec">${G.AREAS[q.sec].name}</span>` : "") + `<button class="${i === S.i ? "cur" : ""} ${answered(i) ? "done" : ""} ${flagged(i) ? "flag" : ""}" data-go="${i}" aria-label="Question ${i + 1}${flagged(i) ? ", flagged" : ""}">${i + 1}</button>`).join("");
     renderFlag();
@@ -10403,10 +10513,10 @@ function markPart(p, v) {
 }
 const markAll = (it, a) => G.follow.markAll(it, a, markPart);   // every part, with follow-on marks
 const followTxt = (res) => `Follow-on mark: correct using your answer${res.follow.length === 1 ? "" : "s"} to part${res.follow.length === 1 ? "" : "s"} ${res.follow.join(" and ")}.`;
-function partFeedback(p, k, v, res, selfVal, it) {
+function partFeedback(p, k, v, res, selfVal, it, tk) {
   let h = ""; const cp = it ? cpHTML(it, p) : "";
   if (p.kind === "txt") {
-    h = `<div class="model"><h4>Model answer</h4>${p.model}${p.guide ? `<p class="guide">${p.guide}</p>` : ""}</div><div class="self">Your mark:${Array.from({ length: p.marks + 1 }, (_, j) => `<button data-self="${k}" data-v="${j}" class="${selfVal === j ? "sel" : ""}">${j}</button>`).join("")}<span>/ ${p.marks}</span></div>`;
+    h = `<div class="model"><h4>Model answer</h4>${p.model}</div>${selfHTML(p, k, selfVal, tk)}`;
   } else if (p.kind === "tab") {
     const ok = res.m === p.marks;
     h = `<div class="pres ${ok ? "g" : "b"}">${ok ? "Correct." : res.msg === "No answer" ? "Not answered." : "Not quite. " + (res.msg || "")}${ok ? "" : " The correct values are shown in bold."} (${res.m}/${p.marks})</div><div class="sol">${solH(p.sol)}${cp}</div>`;
@@ -10436,20 +10546,14 @@ function showMarked() {
       if (p.kind === "txt") $("pt" + k).readOnly = true;
       if (p.kind === "draw") $("pd" + k).innerHTML = G.draw.svg(p, a ? a[k] : undefined, true) + `<div class="dread">${G.draw.read(p, a ? a[k] : undefined)}</div>`;
       if (p.kind === "tab") $("pd" + k).innerHTML = G.tab.html(p, k, a ? a[k] : undefined, "marked");
-      $("pf" + k).innerHTML = partFeedback(p, k, a ? a[k] : undefined, res[k], M.self[k], it);
+      $("pf" + k).innerHTML = partFeedback(p, k, a ? a[k] : undefined, res[k], M.self[k], it, (M.tk || {})[k]);
     });
-    wireSelf(() => S.marked[S.i], () => { refreshNext(); saveSet(); });
+    wireSelf(() => S.marked[S.i], (b, k) => S.items[S.i].parts[k], () => { refreshNext(); saveSet(); });
   } else {
     $("answerArea").querySelectorAll(".opt").forEach((b, i) => { b.disabled = true; if (i === it.correct) b.classList.add("right"); else if (i === a) b.classList.add("wrong"); });
     $("feedback").innerHTML = (M.ok ? `<div class="fb good">Correct</div>` : `<div class="fb bad">Not quite<small>The answer is ${"ABCD"[it.correct]}. ${it.options[it.correct]}</small></div>`) + `<div class="sol"><h4>Worked solution</h4>${solH(it.sol)}${it.solFig || ""}${cpHTML(it)}</div>` + (M.ok ? "" : learnLink(it.skill));
   }
   refreshNext(); $("checkBtn").classList.add("hide"); $("nextBtn").classList.remove("hide");
-}
-function wireSelf(getM, after, root = document) {
-  root.querySelectorAll("[data-self]").forEach(b => b.onclick = () => {
-    const k = +b.dataset.self, v = +b.dataset.v; const M = getM(b); M.self[k] = v;
-    b.parentElement.querySelectorAll("[data-self]").forEach(x => x.classList.toggle("sel", x === b)); after(b);
-  });
 }
 function itemScore(it, M) {
   if (it.kind !== "e2") return [M && M.ok ? 1 : 0, 1];
@@ -10471,7 +10575,7 @@ let quitArm = 0;
 $("quit").onclick = () => {
   if ((S.ans.length || S.marked.length) && Date.now() - quitArm > 3000) { quitArm = Date.now(); $("qskill").textContent = S.root ? "Tap × again to go back to your review." : S.drill ? "Tap × again to go back to your results." : "Tap × again to quit. " + (S.hw ? "You can continue this homework from the home page." + (S.exam ? " The clock keeps running." : "") : S.exam ? "This exam and your answers will be deleted." : "You can resume this set from the home page."); return; }
   if (S && S.root) { quitArm = 0; backToReview(); return; }
-  if (S && S.drill) { quitArm = 0; clearInterval(tick); S.closed = 1; dropSet(); openTypes(V.id, V.back); return; }
+  if (S && S.drill) { quitArm = 0; clearInterval(tick); S.closed = 1; dropSet(); const was = V.map; openTypes(V.id, V.back); V.map = was; return; }
   clearInterval(tick); if (S && S.hw) saveHw(); else if (S && S.exam) dropRun(); else if (S && !S.ans.length && !S.marked.length) dropSet(); S = null; quitArm = 0; renderHome(); show("home");
 };
 $("finishBtn").onclick = () => { const left = S.items.filter((_, i) => !answered(i)).length; const fl = flagList().map(i => i + 1), fm = fl.length ? `You flagged question${fl.length === 1 ? "" : "s"} ${fl.length === 1 ? fl[0] : fl.slice(0, -1).join(", ") + " and " + fl[fl.length - 1]} to come back to. ` : ""; $("finishMsg").textContent = fm + (left ? `You have ${left} question${left === 1 ? "" : "s"} with no answer. Finish anyway?` : fl.length ? "Finish anyway?" : "Finish the exam and see your results?"); $("finishWarn").classList.remove("hide"); $("finishWarn").scrollIntoView({ block: "center" }); };
@@ -10501,12 +10605,12 @@ function reviewItem(it, i) {
     body = `<div class="stem">${wrapTables(it.stim.join(""))}${it.fig || ""}</div>` + it.parts.map((p, k) => {
       const v = a ? a[k] : undefined; const yours = v === undefined || v === "" ? "<i>No answer</i>" : p.kind === "sel" ? p.opts[v] : p.kind === "draw" ? "" : esc(v);
       const yourHtml = p.kind === "tab" ? `<div class="ftabw">${G.tab.html(p, k, v, "marked")}</div>` : p.kind === "draw" ? `<div class="draw">${G.draw.svg(p, v, true)}<div class="dread">${G.draw.read(p, v)}</div></div>` : `<p style="margin:6px 0 0"><b>Your answer:</b> ${yours}</p>`;
-      return `<div class="part"><div class="pq"><span class="pl">${p.label}.</span><div>${p.prompt}</div><span class="mk">${marksTxt(p.marks)}</span></div>${yourHtml}${partFeedback(p, k, v, M.res[k], M.self[k], it)}</div>`;
+      return `<div class="part"><div class="pq"><span class="pl">${p.label}.</span><div>${p.prompt}</div><span class="mk">${marksTxt(p.marks)}</span></div>${yourHtml}${partFeedback(p, k, v, M.res[k], M.self[k], it, (M.tk || {})[k])}</div>`;
     }).join("");
   } else {
     body = `<div class="stem">${wrapTables(stemFig(it))}</div><p><b>Your answer:</b> ${a === undefined ? "<i>No answer</i>" : "ABCD"[a] + ". " + it.options[a]}<br><b>Answer:</b> ${"ABCD"[it.correct]}. ${it.options[it.correct]}</p><div class="sol"><h4>Worked solution</h4>${solH(it.sol)}${it.solFig || ""}${cpHTML(it)}</div>`;
   }
-  body += (g < o ? learnLink(it.skill) : "") + `<div id="rt${i}"></div>`;
+  body += (g < o ? learnLink(it.skill) : "") + `<div id="rt${i}"></div><button class="rplink" data-report="${i}">Report a problem with this question</button>`;
   const pend = it.kind === "e2" && it.parts.some((p, k) => p.kind === "txt" && M.self[k] === undefined);
   return `<details class="rev" data-i="${i}" ${pend && S.exam ? "open" : ""}><summary><span class="dot ${g === o ? "g" : "b"}" id="rd${i}">${g === o ? "✓" : g > 0 ? "½" : "✗"}</span><span class="t">Question ${i + 1}: ${skillName(it.skill)}<div id="rs${i}">${g} / ${o} mark${o === 1 ? "" : "s"}${pend ? " · mark your written answer" : ""}</div></span></summary><div class="in">${body}</div></details>`;
 }
@@ -10567,7 +10671,7 @@ function showResults() {
   const anyTxt = S.items.some((it) => it.kind === "e2" && it.parts.some((p) => p.kind === "txt")) && !!S.exam;
   $("selfNote").classList.toggle("hide", !anyTxt);
   $("review").innerHTML = S.items.map(reviewItem).join("");
-  wireSelf((b) => S.marked[+b.closest("[data-i]").dataset.i], (b) => {
+  wireSelf((b) => S.marked[+b.closest("[data-i]").dataset.i], (b, k) => S.items[+b.closest("[data-i]").dataset.i].parts[k], (b) => {
     const i = +b.closest("[data-i]").dataset.i, it = S.items[i]; const [g, o] = itemScore(it, S.marked[i]);
     const pend = it.parts.some((p, k) => p.kind === "txt" && S.marked[i].self[k] === undefined);
     $("rs" + i).textContent = `${g} / ${o} marks${pend ? " · mark your written answer" : ""}`; $("rd" + i).className = "dot " + (g === o ? "g" : "b"); $("rd" + i).textContent = g === o ? "✓" : g > 0 ? "½" : "✗";
@@ -10744,7 +10848,7 @@ $("doneBtn").onclick = () => {
 ["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, () => { if (document.body.classList.contains("sheetp")) { document.body.classList.remove("sheetp"); $("paper").innerHTML = ""; document.title = APPNAME; } }, true));
 $("saveBtn").onclick = () => {
   const d = new Date(), p2 = (x) => String(x).padStart(2, "0"), a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "gmep", v: 1, saved: Date.now(), progress: prog, types: TY, again: AG, me: ME })], { type: "application/json" }));
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "gmep", v: 1, saved: Date.now(), progress: prog, types: TY, again: AG, me: ME, ref: REF })], { type: "application/json" }));
   a.download = `General Maths scores ${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 };
 /* read a backup: only known topics, question types and sensible numbers are kept, so a damaged or edited file can't break the app */
@@ -10764,7 +10868,7 @@ function readBackup(txt) {
     (T[s.id] = T[s.id] || {})[m] = Object.assign({ all, t }, r.old ? { old: 1 } : {}); n++;
   }
   if (!n) throw new Error("empty"); const seen = new Set(), A = (Array.isArray(v.again) ? v.again : []).filter(x => agKnown(x) && num(x.d, 4e12) !== null && !seen.has(agKey(x)) && seen.add(agKey(x))).slice(0, AGMAX).map(x => ({ s: x.s, m: x.m, t: x.t, d: x.d, n: x.n === 1 ? 1 : 0, l: (Array.isArray(x.l) ? x.l : []).filter(k => typeof k === "number" || typeof k === "string").slice(0, 12) }));
-  return { P, T, A, M: v.me && typeof v.me === "object" ? readMe(v.me) : null, saved: day(v.saved) };
+  return { P, T, A, M: v.me && typeof v.me === "object" ? readMe(v.me) : null, N: v.ref && typeof v.ref === "object" ? readRef(v.ref) : null, saved: day(v.saved) };
 }
 let held = null; const loadSay = (msg, ok) => { $("loadMsg").textContent = msg; $("loadYes").classList.toggle("hide", !ok); $("loadNo").textContent = ok ? "Cancel" : "OK"; $("loadWarn").classList.remove("hide"); $("loadWarn").scrollIntoView({ block: "center" }); };
 $("loadBtn").onclick = () => $("loadFile").click();
@@ -10774,7 +10878,7 @@ $("loadFile").onchange = async () => {
   catch (e) { loadSay("That file is not a General Maths backup, or it has no scores in it. Nothing has changed.", false); }
 };
 $("loadNo").onclick = () => { held = null; $("loadWarn").classList.add("hide"); };
-$("loadYes").onclick = () => { if (!held) return; prog = held.P; TY = held.T; AG = held.A; if (held.M) { ME = held.M; store(MEKEY, ME); renderMe(); } held = null; save(); saveTypes(); saveAgain(); dropKept(); $("loadWarn").classList.add("hide"); renderScores(); window.scrollTo(0, 0); };
+$("loadYes").onclick = () => { if (!held) return; prog = held.P; TY = held.T; AG = held.A; if (held.M) { ME = held.M; store(MEKEY, ME); renderMe(); } if (held.N) { REF = held.N; saveRef(); } held = null; save(); saveTypes(); saveAgain(); dropKept(); $("loadWarn").classList.add("hide"); renderScores(); window.scrollTo(0, 0); };
 
 /* ---------- student details: name, class and teacher ----------
    Kept on this device only (gmep_me_v1) and put on printed work. The choices come from classes.txt, a small file that sits beside
@@ -10865,6 +10969,7 @@ const enc = (s) => encodeURIComponent(s).replace(/[!'()*~]/g, (c) => "%" + c.cha
 const hwLink = (h) => (/^https?:$/.test(location.protocol) && /(^|\.)github\.io$|^localhost$/.test(location.hostname) ? location.href.split("#")[0] : LIVE) + `#hw=${h.id}&q=${h.q}&t=${enc(h.t)}${h.due ? "&due=" + h.due : ""}${h.own ? "&own=1" : ""}`;
 function parseHw(hash) {
   const o = {}; try { hash.replace(/^#/, "").replace(/&amp;/g, "&").split("&").forEach((p) => { const i = p.indexOf("="); if (i > 0) o[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); }); } catch (e) { return null; }
+  if (!o.t) return null;   // every link has a title after its questions, so without one the end of the link is missing, and perhaps some questions
   return readHw({ id: o.hw, q: o.q, t: o.t, due: o.due, own: o.own === "1" });
 }
 const count = (n, one, many) => `${n} ${n === 1 ? one : many || one + "s"}`;
@@ -10969,17 +11074,18 @@ $("tMake").onclick = () => {
   tNow.d = Date.now(); MADE = [tNow].concat(MADE).slice(0, 40); store(HWMADE, MADE); renderMade(); $("tLink").value = hwLink(tNow); $("tTry").href = location.href.split("#")[0] + "#" + hwLink(tNow).split("#")[1];   // the copy of the app that is open now, so it can be tried before it is uploaded
   $("tCopy").textContent = "Copy link"; $("tOut").classList.remove("hide"); $("tOut").scrollIntoView({ block: "nearest" });
 };
-async function copyLink(h, b) {
-  let ok = false; try { await navigator.clipboard.writeText(hwLink(h)); ok = true; } catch (e) { const i = document.createElement("textarea"); i.value = hwLink(h); i.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(i); i.select(); try { ok = document.execCommand("copy"); } catch (x) {} i.remove(); }
-  const was = "Copy link"; b.textContent = ok ? "Copied" : "Select the link and copy it"; setTimeout(() => { b.textContent = was; }, 2500);
+async function copyText(t, b, was, fail) {
+  let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { const i = document.createElement("textarea"); i.value = t; i.style.cssText = "position:fixed;opacity:0"; (document.querySelector(".shade.on .sheet") || document.body).appendChild(i); i.select(); try { ok = document.execCommand("copy"); } catch (x) {} i.remove(); }
+  b.textContent = ok ? "Copied" : fail; setTimeout(() => { b.textContent = was; }, 2500);
 }
+const copyLink = (h, b) => copyText(hwLink(h), b, "Copy link", "Select the link and copy it");
 const printHw = (h) => printSheet(h.q, hwItems(h, true), h);   // paper questions are the same for everyone
 $("tCopy").onclick = () => copyLink(tNow, $("tCopy")); $("tPrint").onclick = () => printHw(tNow); $("tLink").onclick = () => $("tLink").select();
 function renderMade() {
-  $("tMade").innerHTML = MADE.length ? MADE.map((h) => `<div class="tmr" data-made="${h.id}"><div><b>${esc(h.t)}</b><span>${h.due ? `Due ${dueTxt(h)}. ` : ""}${hwExam(h) ? hwExam(h).name : hwTopics(h).map((x) => (isMix(x.id) ? "Mixed " + G.AREAS[mixOf(x.id).area].name : SK.find((s) => s.id === x.id).code)).join(", ")}. ${h.own ? "Own numbers" : "Same questions"}.</span></div><div class="tmb"><button class="simbtn" data-mb="copy">Copy link</button><button class="simbtn line" data-mb="print">Print</button><button class="melink" data-mb="drop">Remove</button></div></div>`).join("") : `<p class="tnote">Links you make are listed here, on this device, so you can copy or print them again.</p>`;
+  $("tMade").innerHTML = MADE.length ? MADE.map((h) => `<div class="tmr" data-made="${h.id}"><div><b>${esc(h.t)}</b><span>${h.due ? `Due ${dueTxt(h)}. ` : ""}${hwExam(h) ? hwExam(h).name : hwTopics(h).map((x) => (isMix(x.id) ? "Mixed " + G.AREAS[mixOf(x.id).area].name : SK.find((s) => s.id === x.id).code)).join(", ")}. ${h.own ? "Own numbers" : "Same questions"}.</span></div><div class="tmb"><button class="simbtn" data-mb="copy">Copy link</button><button class="simbtn line" data-mb="qr">QR code</button><button class="simbtn line" data-mb="print">Print</button><button class="melink" data-mb="drop">Remove</button></div></div>`).join("") : `<p class="tnote">Links you make are listed here, on this device, so you can copy or print them again.</p>`;
 }
 $("tMade").addEventListener("click", (e) => { const b = e.target.closest("[data-mb]"); if (!b) return; const h = MADE.find((x) => x.id === b.closest("[data-made]").dataset.made);
-  if (b.dataset.mb === "copy") copyLink(h, b); else if (b.dataset.mb === "print") printHw(h); else { MADE = MADE.filter((x) => x !== h); store(HWMADE, MADE); renderMade(); } });
+  if (b.dataset.mb === "copy") copyLink(h, b); else if (b.dataset.mb === "qr") openQR(h); else if (b.dataset.mb === "print") printHw(h); else { MADE = MADE.filter((x) => x !== h); store(HWMADE, MADE); renderMade(); } });
 $("tTopics").addEventListener("change", (e) => { const s = e.target.closest("[data-tq]"); if (!s) return; const x = tq[s.dataset.tq] = tq[s.dataset.tq] || { mc: 0, e2: 0 }; x[s.dataset.tm] = +s.value; teachSum(); });
 $("teach").addEventListener("click", (e) => { const k = e.target.closest("[data-tk],[data-to]"); if (!k) return; if (k.dataset.tk) tKind = k.dataset.tk; else tOwn = +k.dataset.to; teachSum(); });
 ["tTitle", "tDue", "tExam"].forEach((id) => $(id).addEventListener("input", () => { $("tOut").classList.add("hide"); $("tMsg").textContent = ""; }));
@@ -11174,6 +11280,202 @@ $("lClass").onchange = () => { $("lMsg").textContent = ""; $("lBox").value = lis
 $("lSave").onclick = () => { const c = $("lClass").value, l = [...new Set($("lBox").value.split(/\n/).map((x) => clean(x, 60)).filter((x) => words(x).length))].slice(0, 60); if (l.length) LS[c] = l; else delete LS[c]; store(LSKEY, LS); $("lMsg").textContent = l.length ? `Saved ${count(l.length, "student")} for ${c}, on this device.` : `The list for ${c} is empty.`; renderLists(); pNames(); renderRes(); };
 function openRes() { renderPaper(true); renderLists(); renderRes(); }
 $("tRes").onclick = () => { location.hash = "#teacher-results"; }; $("rBack").onclick = () => { location.hash = "#teacher"; };
+/* ---------- marking a written answer with a checklist ----------
+   Every written part has a marking guide such as "1 mark: 'yes' and a comparison of the medians, with both values quoted."
+   Here each mark of the guide becomes the points a marker looks for. The student ticks the points their answer has, and earns a mark when
+   every point for it is ticked. The mark is kept in M.self[k], as before, and the ticks in M.tk[k] as "mark-point".
+   A guide with no rule below becomes one tick with the guide's own words, so a new question works without a new rule. */
+const CK_START = "((?:V|P|A|D|B)\\s?(?:<sub>)?\\s?0\\s?(?:</sub>)?)";
+const CK = [
+  [/^two correct percentages for the same (response )?category across two groups$/, (m) => ["Quotes a correct percentage for one group", `Quotes a correct percentage for another group, for the same ${m[1] || ""}category`]],
+  [/^'yes' with a (?:clear )?statement that (?:they|the percentages) differ$/, () => ["Says yes, there is an association", "Says that the percentages are different"]],
+  [/^'no' with a statement that they are about the same$/, () => ["Says no, there is no association", "Says that the percentages are about the same"]],
+  [/^'(yes|no)' with a reason that uses the degrees$/, (m) => [`Says ${m[1]}`, "Gives a reason that uses the degrees of the vertices"]],
+  [/^'yes' and a comparison of the medians, with (both|the) values quoted$/, (m) => ["Says yes, there is an association", "Compares the medians", m[1] === "both" ? "Quotes both medians" : "Quotes the values of the medians"]],
+  [/^correct comparison with both IQRs quoted$/, () => ["Says which one is more spread out", "Quotes both IQRs"]],
+  [/^'on average', the correct direction and amount, and both variables in the right order$/, (m, p) => ["Says 'on average'", `Says ${ckWay(p)}`, "Gives the correct amount", "Names both variables, in the right order"]],
+  [/^the correct direction \((increases|decreases)\), the size of the slope and both variables$/, (m) => [`Says ${m[1]}`, "Gives the correct size of the slope", "Names both variables, in the right order"]],
+  [/^correct amount and direction per year, in context$/, (m, p) => [`Says ${ckWay(p)}, in context`, "Gives the correct amount for each year"]],
+  [/^(?:correct )?percentage,? .*variation.* explained by .*explanatory variable/, () => ["Gives the correct percentage", "Says it is the variation in the response variable", "Says it is explained by the variation in the explanatory variable"]],
+  [/^when the explanatory variable is zero, the predicted response is the intercept, in context$/, () => ["Says when the explanatory variable is 0, by name", "Gives the intercept as the predicted value of the response variable, by name"]],
+  [/^correct upper fence (?:calculated and )?compared with the value$/, () => ["Has the correct upper fence", "Says that the value is greater than the upper fence"]],
+  [/^the data is skewed \(or has outliers\) and the median is not affected by these values, while the mean is$/, () => ["Says that the data is skewed or has outliers", "Says that these values affect the mean but not the median"]],
+  [/^the data spans several orders of magnitude \(powers of ten\) and a log scale makes the distribution easier to see$/, () => ["Says that the values cover a very wide range, or several powers of ten", "Says that a log scale makes the distribution easier to see"]],
+  [/^says that the student is (not )?correct and that the median is in the interval (.+)$/, (m) => [`Says that the student is ${m[1] || ""}correct`, `Says that the median is in the interval ${m[2]}`]],
+  [/^correct subject with both standardised scores/, () => ["Names the correct subject", "Compares both standardised scores"]],
+  [/^correct decision with a reason comparing the z-score with 2/, () => ["Makes the correct decision", "Compares the z-score with 2, or says that 95% of values are within 2 standard deviations of the mean"]],
+  [/^correct yes\/no with a reason based on whether there is a clear pattern$/, (m, p) => [`Says ${/^\W*(?:<[^>]+>)*\s*yes/i.test(p.model) ? "yes" : "no"}`, `Says that there is ${/^\W*(?:<[^>]+>)*\s*yes/i.test(p.model) ? "no clear" : "a clear"} pattern in the residual plot`]],
+  [/^correct choice with a reason referring to the range of the explanatory variable$/, (m, p) => [`Says ${/extrapolation/i.test(p.model) ? "extrapolation" : "interpolation"}`, "Compares the value with the range of the explanatory variable in the data"]],
+  [/^categorical, with categories that have a natural order$/, () => ["Says that the values are categories", "Says that the categories have a natural order"]],
+  [/^two correct features named/, () => ["The first feature is correct", "The second feature is correct"]],
+  [/^a sensible one-off cause and that it is a single value that does not persist$/, () => ["Gives a sensible one-off cause", "Says that it is not expected to happen again"]],
+  [/^an even number of points means the mean falls between two time periods; centring aligns it with a time period$/, () => ["Says that with an even number of points the mean falls between two time periods", "Says that centring lines it up with a time period"]],
+  [/^structural change persists; an outlier is a single unusual value$/, () => ["Says that structural change continues", "Says that an outlier is a single unusual value"]],
+  [/^the seasonal index is (less|greater|more) than 1.*dividing by it (increases|decreases) the value$/, (m) => [`Says that the seasonal index is ${m[1]} than 1`, `Says that dividing by it ${m[2]} the value`]],
+  [/^the correct percentage, 'above' or 'below', and 'seasonal average' in context$/, (m, p) => ["Gives the correct percentage", `Says ${/\babove\b/.test(p.model) ? "above" : "below"} the seasonal average`, "Names the season and what is measured"]],
+  [/^the percentage, the starting state \(column\) and the next state \(row\)$/, () => ["Gives the correct percentage", "Says where they are now (the column)", "Says where they are next (the row)"]],
+  [/^both the row and the column are described in context$/, () => ["Describes the row in context", "Describes the column in context"]],
+  [/^every element correct, columns add to 1$/, () => ["Every element is correct", "Each column adds to 1"]],
+  [/^calculates TS and shows it equals S$/, () => ["Calculates TS", "Shows that it equals S"]],
+  [/^the balance decreases and interest is calculated on the balance$/, () => ["Says that the balance decreases", "Says that the interest is calculated on the balance"]],
+  [/^(\d) labelled vertices and these (\d+) edges: (.+)$/, (m) => [`Has ${m[1]} labelled vertices`, `Has these ${m[2]} edges and no others: ${m[3]}`]],
+  [/^starts (?:at|and finishes at) .+/, (m) => m[0].split(", ").map((x) => x === "no other vertex or edge repeated" ? "Does not repeat any other vertex or edge" : /^edges of the graph only$/.test(x) ? "Uses only edges of the graph" : x)],
+  [/^B0 is the balance when the repayment changes, R is correct and the new repayment is subtracted$/, () => ["B0 is the balance when the repayment changes", "R is correct", "The new repayment is subtracted"]],
+  [/^(.*\S) with the correct R and (V\s?(?:<sub>)?\s?0\s?(?:<\/sub>)?)$/, (m) => [`Has the form ${m[1]}`, "R is correct", `${m[2]} is correct`]],
+  [new RegExp(`^correct ${CK_START}(?:,| and) (.+)$`), (m) => [`${m[1]} is correct`].concat(m[2].split(/, | and /).map((x) => x === "R" ? "R is correct" : x === "+ d" || x === "d added" ? "The correct d is added" : /^d\b/.test(x) ? "The value of d is correct, with the correct sign" : /subtracted$/.test(x) ? x.replace(/^(the )?(correct )?(.*) subtracted$/, "The correct $3 is subtracted") : `The rule is ${x}`))]
+];
+const ckWay = (p) => (/\bdecreases?\b/.test(p.model) ? "decreases" : "increases"), ckCap = (s) => s.replace(/^[a-z]/, (c) => c.toUpperCase());
+/* { levels: [[mark, words]] } for "2 marks: every row correct. 1 mark: one error.", otherwise { seg: [{ m: marks, t: [points] }], note } */
+function checklist(p) {
+  const g = String(p.guide || "").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim(), L = g.split(/(?=\b\d marks?: )/).map((x) => x.trim().match(/^(\d) marks?: (.+)$/)); if (!g || L.some((x) => !x)) return null;
+  if (+L[0][1] === p.marks && p.marks > 1 && L.length > 1) return { levels: L.map((x) => [+x[1], ckCap(x[2].replace(/\.$/, ""))]).concat([[0, "More than one error"]]) };
+  if (L.reduce((a, x) => a + +x[1], 0) !== p.marks) return null; const note = [];
+  const seg = L.map((x) => { const s = x[2].split(/\. (?=[A-Z])/), t = s[0].replace(/\.$/, ""), r = CK.find((c) => c[0].test(t)); if (s.length > 1) note.push(s.slice(1).join(". ").replace(/\.?$/, ".")); return { m: +x[1], t: (r ? r[1](t.match(r[0]), p) : [t]).map(ckCap) }; });
+  return { seg, note: note.join(" ") };
+}
+const ckAll = (C) => C.seg.flatMap((s, i) => s.t.map((_, j) => i + "-" + j)), ckMark = (C, on) => C.seg.reduce((a, s, i) => a + (s.t.every((_, j) => on.includes(i + "-" + j)) ? s.m : 0), 0);
+/* the marking box under a model answer. mk: the mark so far (undefined until the student has marked it), tk: their ticks */
+function selfHTML(p, k, mk, tk) {
+  const C = checklist(p), btn = (v, words, cls = "") => `<button type="button" data-self="${k}" data-v="${v}" class="${cls}${mk === v ? " sel" : ""}">${words}</button>`;
+  if (!C) return `<div class="self" data-of="${p.marks}">Your mark:${Array.from({ length: p.marks + 1 }, (_, j) => btn(j, j)).join("")}<span>/ ${p.marks}</span></div>`;
+  if (C.levels) return `<div class="self ck" data-of="${p.marks}"><b class="ckh">Which one is your answer?</b><div class="ckl">${C.levels.map(([v, t]) => btn(v, `${t} (${marksTxt(v)})`)).join("")}</div></div>`;
+  const on = tk || (mk === p.marks ? ckAll(C) : []), all = ckAll(C).length;   // a full mark given before there was a checklist shows every tick
+  return `<div class="self ck" data-of="${p.marks}" data-ck="${k}"><b class="ckh">Tick what your answer has</b>` + C.seg.map((s, i) => `${C.seg.length > 1 ? `<div class="ckm">For ${marksTxt(s.m)}</div>` : ""}${s.t.map((t, j) => `<label><input type="checkbox" data-tk="${i}-${j}"${on.includes(i + "-" + j) ? " checked" : ""}><span>${t}</span></label>`).join("")}`).join("") +
+    `${C.note ? `<p class="ckn">${C.note}</p>` : ""}${all > C.seg.length ? `<p class="ckn">You need every point to get ${C.seg.length > 1 ? "each" : "the"} mark.</p>` : ""}<div class="ckf">${btn(0, "None of these", tk && tk.length ? "part" : "")}<span aria-live="polite">${ckTxt(p, mk)}</span></div></div>`;
+}
+const ckTxt = (p, mk) => (mk === undefined || mk === null ? "" : `Your mark: ${mk} out of ${p.marks}`);
+/* getM(b) is the marking and getP(b, k) the part that a box belongs to */
+function wireSelf(getM, getP, after, root = document) {
+  root.querySelectorAll("[data-self]").forEach((b) => { b.onclick = () => {
+    const k = +b.dataset.self, v = +b.dataset.v, M = getM(b), box = b.closest(".self"); M.self[k] = v; if (box.dataset.ck) { (M.tk = M.tk || {})[k] = []; box.querySelectorAll("[data-tk]").forEach((x) => { x.checked = false; }); box.querySelector(".ckf span").textContent = ckTxt(getP(b, k), v); }
+    box.querySelectorAll("[data-self]").forEach((x) => { x.classList.remove("part"); x.classList.toggle("sel", x === b); }); after(b);
+  }; });
+  root.querySelectorAll("[data-tk]").forEach((b) => { b.onchange = () => {
+    const box = b.closest("[data-ck]"), k = +box.dataset.ck, M = getM(b), p = getP(b, k), on = [...box.querySelectorAll("[data-tk]")].filter((x) => x.checked).map((x) => x.dataset.tk);
+    (M.tk = M.tk || {})[k] = on; M.self[k] = ckMark(checklist(p), on); box.querySelector(".ckf span").textContent = ckTxt(p, M.self[k]); const z = box.querySelector("[data-self]"); z.classList.toggle("sel", !on.length); z.classList.toggle("part", !!on.length); after(b);
+  }; });
+}
+/* ---------- skills map: every skill at a glance ---------- */
+const LEVELS = [["new", "Not tried"], ["low", "Needs work"], ["mid", "Getting there"], ["top", "Strong"]];
+const mapR = (id) => sumR(MODES.map((m) => typeRec(id, m).all)), levelOf = (R) => (!R.o ? "new" : pctOf(R) < 50 ? "low" : pctOf(R) < 80 ? "mid" : "top");
+let mapOn = "", mapId = null;
+function renderMap() {
+  const L = SK.map((s) => { const R = mapR(s.id); return { s, R, lv: levelOf(R) }; }), n = (k) => L.filter((x) => x.lv === k).length; if (mapOn && !n(mapOn)) mapOn = "";
+  $("mapKey").innerHTML = `<button data-mapk="" aria-pressed="${!mapOn}">All ${L.length} skills</button>` + LEVELS.map(([k, w]) => `<button data-mapk="${k}" aria-pressed="${mapOn === k}"${n(k) ? "" : " disabled"}><i class="mk-${k}"></i>${w}: ${n(k)}</button>`).join("");
+  $("mapBody").innerHTML = AREAIDS.map((ar) => { const l = L.filter((x) => x.s.area === ar && (!mapOn || x.lv === mapOn)); return l.length ? `<div class="unit">${G.AREAS[ar].name}</div><div class="tiles">${l.map((x) => `<button class="tile mk-${x.lv}" data-tile="${x.s.id}"><span class="tc">${x.s.code}</span><b>${x.s.name}</b><span class="tl">${LEVELS.find((y) => y[0] === x.lv)[1]}${x.R.o ? ` <em>${pctOf(x.R)}%</em>` : ""}</span></button>`).join("")}</div>` : ""; }).join("");
+}
+function openTile(id) {
+  mapId = id; const s = SK.find((x) => x.id === id), R = mapR(id);
+  $("tiTitle").textContent = s.name; $("tiSub").textContent = `${s.code} · ${LEVELS.find((y) => y[0] === levelOf(R))[1]}${R.o ? `, ${pctOf(R)}% overall` : ""}`;
+  $("tiBody").innerHTML = MODES.map((m) => { const r = sumR([typeRec(id, m).all]); return `<div class="ex"><b class="en">${EX[m]}</b><div class="ei">${r.o ? `<b>${pctOf(r)}%</b> <span>${r.g} of ${marksTxt(r.o)}</span> <span>${lastOf(r)}</span>` : "<span>Not tried yet</span>"}</div></div>`; }).join("");
+  $("tiRes").classList.toggle("hide", !R.o); $("tiLearn").dataset.learn = id; $("tileSheet").classList.add("on");
+}
+$("mapKey").addEventListener("click", (e) => { const b = e.target.closest("[data-mapk]"); if (b) { mapOn = b.dataset.mapk; renderMap(); $("mapKey").querySelector(`[data-mapk="${mapOn}"]`).focus(); } });
+$("mapBody").addEventListener("click", (e) => { const b = e.target.closest("[data-tile]"); if (b) openTile(b.dataset.tile); });
+$("tiGo").onclick = () => { $("tileSheet").classList.remove("on"); openSetup(mapId); };
+$("tiLearn").addEventListener("click", () => $("tileSheet").classList.remove("on"));
+$("tiRes").onclick = () => { $("tileSheet").classList.remove("on"); openTypes(mapId); V.map = 1; };
+
+/* ---------- pages for the bound reference ----------
+   The student's choices and notes are kept on this device under gmep_ref_v1: { s: [skill ids], n: { id: note }, f: pictures, w: watch outs }. */
+const REFKEY = "gmep_ref_v1", NOTEMAX = 600;
+function readRef(v) {
+  const o = v && typeof v === "object" ? v : {}, known = (id) => SK.some((s) => s.id === id), n = {}; Object.keys(o.n && typeof o.n === "object" ? o.n : {}).forEach((id) => { const t = String(o.n[id] || "").slice(0, NOTEMAX); if (known(id) && t.trim()) n[id] = t; });
+  return { s: SK.map((s) => s.id).filter((id) => Array.isArray(o.s) && o.s.includes(id)), n, f: o.f === 0 ? 0 : 1, w: o.w === 0 ? 0 : 1 };
+}
+let REF = readRef(fetchKey(REFKEY)); const saveRef = () => { REF = readRef(REF); store(REFKEY, REF); };
+/* up to 6 skills with the lowest results, from at least 3 marks and under 80% */
+const refLow = () => SK.map((s) => ({ id: s.id, R: mapR(s.id) })).filter((x) => x.R.o >= SNAP_MIN && pctOf(x.R) < 80).sort((a, b) => a.R.g / a.R.o - b.R.g / b.R.o).slice(0, 6).map((x) => x.id);
+function refHTML() {
+  return AREAIDS.map((ar) => { const l = SK.filter((s) => s.area === ar && REF.s.includes(s.id)); return l.length ? `<h2>${G.AREAS[ar].name}</h2>` + l.map((s) => { const N = G.learn[s.id], t = (REF.n[s.id] || "").trim();
+    return `<div class="rfs"><h3>${s.code} ${s.name}</h3>${REF.f && N.fig ? `<div class="rff">${N.fig}</div>` : ""}<ul>${N.key.map((x) => `<li>${x}</li>`).join("")}</ul>${REF.w ? N.watch.map((x) => `<p class="rfw"><b>Watch out.</b> ${x}</p>`).join("") : ""}${t ? `<p class="rfn"><b>My note.</b> ${esc(t).replace(/\n/g, "<br>")}</p>` : ""}</div>`; }).join("") : ""; }).join("");
+}
+function refSum() {
+  const n = REF.s.length; $("refSum").textContent = n ? `${count(n, "skill")} chosen.` : "No skills chosen yet."; $("refPrint").disabled = !n; $("refPv").innerHTML = n ? refHTML() : `<p class="tnote">Your pages show here once you choose a skill.</p>`;
+  AREAIDS.forEach((ar) => { const k = SK.filter((s) => s.area === ar && REF.s.includes(s.id)).length; $("refList").querySelector(`[data-ra="${ar}"] .cnt`).textContent = k ? `${k} chosen` : ""; });
+}
+function renderRef() {
+  const was = [...$("refList").querySelectorAll("details[open]")].map((d) => d.dataset.ra), low = refLow().length;
+  $("refList").innerHTML = AREAIDS.map((ar) => `<details class="area" data-ra="${ar}"${was.includes(ar) ? " open" : ""}><summary>${G.AREAS[ar].name}<span class="cnt"></span></summary><div class="area-body">${SK.filter((s) => s.area === ar).map((s) => { const on = REF.s.includes(s.id), R = mapR(s.id);
+    return `<div class="rfr"><label><input type="checkbox" data-rs="${s.id}"${on ? " checked" : ""}><span><b>${s.code} ${s.name}</b>${R.o ? `<small>Your result: ${pctOf(R)}%</small>` : ""}</span></label><div class="${on ? "" : "hide"}"><label class="fld" for="rn-${s.id}">Your own note (optional)</label><textarea class="inp" id="rn-${s.id}" data-rn="${s.id}" maxlength="${NOTEMAX}">${esc(REF.n[s.id] || "")}</textarea></div></div>`; }).join("")}</div></details>`).join("");
+  $("refFig").checked = !!REF.f; $("refWatch").checked = !!REF.w; $("refLow").disabled = !low; $("refLowP").textContent = low ? "" : "Your lowest skills can be chosen for you once you have done some practice."; $("refLowP").classList.toggle("hide", !!low); refSum();
+}
+$("refList").addEventListener("change", (e) => { const b = e.target.closest("[data-rs]"); if (!b) return; const id = b.dataset.rs; REF.s = REF.s.filter((x) => x !== id).concat(b.checked ? id : []); saveRef(); b.closest(".rfr").lastElementChild.classList.toggle("hide", !b.checked); refSum(); });
+$("refList").addEventListener("input", (e) => { const b = e.target.closest("[data-rn]"); if (!b) return; REF.n[b.dataset.rn] = b.value; saveRef(); refSum(); });
+$("refFig").onchange = () => { REF.f = $("refFig").checked ? 1 : 0; saveRef(); refSum(); }; $("refWatch").onchange = () => { REF.w = $("refWatch").checked ? 1 : 0; saveRef(); refSum(); };
+$("refLow").onclick = () => { REF.s = REF.s.concat(refLow()); saveRef(); renderRef(); }; $("refAll").onclick = () => { REF.s = SK.map((s) => s.id); saveRef(); renderRef(); }; $("refNone").onclick = () => { REF.s = []; saveRef(); renderRef(); };
+$("refPrint").onclick = () => { $("paper").innerHTML = pg(printHead("My reference pages", "") + refHTML(), "refpr"); document.body.classList.remove("paper"); document.body.classList.add("sheetp"); document.title = "General Maths reference pages"; window.print(); };
+
+/* ---------- report a problem with a question ----------
+   Nothing is sent. The student copies a message and gives it to their teacher. The question code in it makes the same question again on the teacher page. */
+const RPT = ["The answer looks wrong", "My answer is right but was marked wrong", "The question is hard to understand", "The picture or table is wrong or missing", "Something else"];
+let rpNow = null; const plain = (h) => { const d = document.createElement("div"); d.innerHTML = String(h).replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<\/(p|td|th|tr|div|li|table)>/g, " $&"); return d.textContent.replace(/\s+/g, " ").trim(); };
+const rpAns = (q, a, k) => { if (q.kind !== "e2") return a === undefined ? "" : `${"ABCD"[a]}. ${plain(q.options[a])}`; const p = q.parts[k], v = (a || [])[k]; return !p || v === undefined || v === null || v === "" || p.kind === "draw" || p.kind === "tab" ? "" : p.kind === "sel" ? plain(p.opts[v]) : clean(v, 300); };
+function rpText() {
+  const q = rpNow.q, s = SK.find((x) => x.id === q.skill), e2 = q.kind === "e2", k = e2 ? $("rpPart").value : "", a = rpAns(q, rpNow.a, k === "" ? -1 : +k), note = clean($("rpNote").value, 400);
+  return ["General Maths question report", `Topic: ${s.code} ${s.name}`, `${EX[e2 ? "e2" : "mc"]}, question ${rpNow.n}${k === "" ? "" : `, part ${q.parts[+k].label}`}`, `Problem: ${$("rpWhy").value}`, note && `Note: ${note}`, a && `My answer: ${a}`, q.rc ? `Question code: ${q.rc}` : `The question starts: ${plain(e2 ? q.stim.join(" ") : q.stem).slice(0, 220)}`].filter(Boolean).join("\n");
+}
+const rpShow = () => { $("rpMsg").value = rpText(); $("rpCopy").textContent = "Copy the message"; };
+function openReport(i) {
+  const q = S.items[i]; rpNow = { q, a: S.ans[i], n: i + 1 }; const e2 = q.kind === "e2"; $("rpSub").textContent = `Question ${i + 1}: ${skillName(q.skill)}`; $("rpWhy").innerHTML = RPT.map((x) => `<option>${x}</option>`).join(""); $("rpPartW").classList.toggle("hide", !e2);
+  $("rpPart").innerHTML = e2 ? `<option value="">The whole question</option>${q.parts.map((p, k) => `<option value="${k}">Part ${p.label}</option>`).join("")}` : ""; $("rpNote").value = ""; rpShow(); $("report").classList.add("on");
+}
+["rpWhy", "rpPart", "rpNote"].forEach((id) => $(id).addEventListener("input", rpShow)); $("rpCopy").onclick = () => copyText(rpText(), $("rpCopy"), "Copy the message", "Select the message and copy it"); $("rpMsg").onclick = () => $("rpMsg").select();
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-report]"); if (b && S) openReport(b.dataset.report === "" ? S.i : +b.dataset.report); });
+/* teacher page: the question a report is about */
+$("qcGo").onclick = () => {
+  const m = $("qcIn").value.match(/\b[a-z]\d+\.[a-z0-9]+\.(?:mc|e2)\.\w+\.[0-9a-z]+\.[0-9a-z-]+\.[0-9a-zF-]+/), r = m && G.fromCode(m[0]), out = $("qcOut"); out.classList.remove("hide");
+  if (!r) { out.innerHTML = `<p class="inmsg">${m ? "That question code does not match a question in this version. Check that all of it was copied." : "There is no question code in that. Paste the whole message, or the code on its own."}</p>`; return; }
+  const s = SK.find((x) => x.id === r.q.skill); out.innerHTML = `${r.old ? `<p class="inmsg">This report is from a different version of the app, so this may not be the exact question the student saw.</p>` : ""}<div class="lbl">${s.code} ${s.name}, ${EX[r.q.kind === "e2" ? "e2" : "mc"]}</div>${exampleHTML(r.q)}`;
+};
+$("qcClear").onclick = () => { $("qcIn").value = ""; $("qcOut").classList.add("hide"); $("qcOut").innerHTML = ""; };
+
+/* ---------- QR code for a homework link ---------- */
+let qrNow = null; const hwMsg = (h) => `${h.t}${h.due ? `\nDue ${dueTxt(h)}` : ""}\n${hwLink(h)}`;
+function openQR(h) { qrNow = h; $("qrTitle").textContent = h.t; $("qrSub").textContent = h.due ? `Due ${dueTxt(h)}` : "Homework"; $("qrPic").innerHTML = qrSVG(hwLink(h), "QR code for " + h.t); $("qrCopy").textContent = "Copy a message for students"; $("qr").classList.add("on"); }
+$("qrCopy").onclick = () => copyText(hwMsg(qrNow), $("qrCopy"), "Copy a message for students", "Copy did not work. Use Copy link"); $("tQr").onclick = () => openQR(tNow);
+/* ---------- QR codes ----------
+   Made here, so no website is used. qrMake(text) gives the squares as rows of 0 and 1: byte mode, error correction level M, the smallest size that fits. */
+const QR_EC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28];
+const QR_BL = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49];
+function qrMake(text) {
+  const by = [...new TextEncoder().encode(text)], bit = (x, i) => (x >>> i) & 1;
+  const raw = (v) => { let n = (16 * v + 128) * v + 64; if (v > 1) { const a = Math.floor(v / 7) + 2; n -= (25 * a - 10) * a - 55; if (v > 6) n -= 36; } return n >> 3; };   // bytes that fit in version v
+  let v = 1; while (v <= 40 && by.length + (v < 10 ? 2 : 3) > raw(v) - QR_EC[v] * QR_BL[v]) v++; if (v > 40) return null;
+  /* the message as bytes, filled up to the size */
+  const cap = raw(v) - QR_EC[v] * QR_BL[v], bits = [], put = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push(bit(x, i)); };
+  put(4, 4); put(by.length, v < 10 ? 8 : 16); by.forEach((b) => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(""), 2)); for (let i = 0; data.length < cap; i++) data.push(i % 2 ? 17 : 236);
+  /* error correction bytes for each block, then the blocks mixed together */
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11d); z ^= bit(y, i) * x; } return z; };
+  const ec = QR_EC[v], nb = QR_BL[v], div = Array(ec).fill(0); div[ec - 1] = 1; for (let i = 0, root = 1; i < ec; i++, root = mul(root, 2)) for (let j = 0; j < ec; j++) { div[j] = mul(div[j], root); if (j + 1 < ec) div[j] ^= div[j + 1]; }
+  const rem = (d) => { const r = Array(ec).fill(0); d.forEach((b) => { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= mul(c, f); }); }); return r; };
+  const short = nb - (raw(v) % nb), len = Math.floor(raw(v) / nb) - ec, D = [], E = []; for (let i = 0, k = 0; i < nb; i++) { const n = len + (i < short ? 0 : 1); D.push(data.slice(k, k + n)); E.push(rem(D[i])); k += n; }
+  const all = []; for (let i = 0; i <= len; i++) D.forEach((d) => { if (i < d.length) all.push(d[i]); }); for (let i = 0; i < ec; i++) E.forEach((e) => all.push(e[i]));
+  /* the fixed patterns */
+  const n = v * 4 + 17, M = Array.from({ length: n }, () => Array(n).fill(0)), F = Array.from({ length: n }, () => Array(n).fill(0)), set = (x, y, on) => { if (x >= 0 && y >= 0 && x < n && y < n) { M[y][x] = on ? 1 : 0; F[y][x] = 1; } };
+  for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  [[3, 3], [n - 4, 3], [3, n - 4]].forEach(([a, b]) => { for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) { const d = Math.max(Math.abs(x), Math.abs(y)); set(a + x, b + y, d !== 2 && d !== 4); } });
+  if (v > 1) { const a = Math.floor(v / 7) + 2, step = v === 32 ? 26 : Math.ceil((v * 4 + 4) / (a * 2 - 2)) * 2, P = [6]; for (let p = n - 7; P.length < a; p -= step) P.splice(1, 0, p);
+    P.forEach((cx, i) => P.forEach((cy, j) => { if ((!i && !j) || (!i && j === a - 1) || (i === a - 1 && !j)) return; for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) set(cx + x, cy + y, Math.max(Math.abs(x), Math.abs(y)) !== 1); })); }
+  const form = (m) => { let r = m; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537); const b = ((m << 10) | r) ^ 0x5412;   // level M is 00, so the five bits are only the mask
+    for (let i = 0; i <= 5; i++) set(8, i, bit(b, i)); set(8, 7, bit(b, 6)); set(8, 8, bit(b, 7)); set(7, 8, bit(b, 8)); for (let i = 9; i < 15; i++) set(14 - i, 8, bit(b, i));
+    for (let i = 0; i < 8; i++) set(n - 1 - i, 8, bit(b, i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, bit(b, i)); set(8, n - 8, 1); };
+  form(0); if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1f25); const b = (v << 12) | r; for (let i = 0; i < 18; i++) { const a = n - 11 + (i % 3), c = Math.floor(i / 3); set(a, c, bit(b, i)); set(c, a, bit(b, i)); } }
+  /* the message, in columns of two from the bottom right corner */
+  let k = 0; for (let right = n - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (let t = 0; t < n; t++) for (let j = 0; j < 2; j++) { const x = right - j, y = ((right + 1) & 2) === 0 ? n - 1 - t : t; if (!F[y][x] && k < all.length * 8) { M[y][x] = bit(all[k >> 3], 7 - (k & 7)); k++; } } }
+  /* the mask that gives the most even picture */
+  const MK = [(x, y) => (x + y) % 2, (x, y) => y % 2, (x) => x % 3, (x, y) => (x + y) % 3, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2, (x, y) => ((x * y) % 2) + ((x * y) % 3), (x, y) => (((x * y) % 2) + ((x * y) % 3)) % 2, (x, y) => (((x + y) % 2) + ((x * y) % 3)) % 2];
+  const flip = (m) => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!F[y][x] && !MK[m](x, y)) M[y][x] ^= 1; };
+  const bad = () => { let s = 0, dark = 0; const line = (g) => { let run = 0, last = -1, h = 0; for (let i = 0; i < n; i++) { const c = g(i); if (c === last) { run++; if (run === 5) s += 3; else if (run > 5) s++; } else { last = c; run = 1; } h = ((h << 1) | c) & 0x7ff; if (i >= 10 && (h === 0x5d0 || h === 0x05d)) s += 40; } };
+    for (let i = 0; i < n; i++) { line((j) => M[i][j]); line((j) => M[j][i]); } for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { dark += M[y][x]; if (x && y && M[y][x] === M[y][x - 1] && M[y][x] === M[y - 1][x] && M[y][x] === M[y - 1][x - 1]) s += 3; } return s + Math.floor(Math.abs(dark * 20 - n * n * 10) / (n * n)) * 10; };
+  let best = 0, low = Infinity; for (let m = 0; m < 8; m++) { flip(m); form(m); const s = bad(); if (s < low) { low = s; best = m; } flip(m); } flip(best); form(best); return M;
+}
+/* the picture, with the white border of four squares that phones need */
+function qrSVG(text, label) {
+  const M = qrMake(text); if (!M) return ""; const n = M.length + 8; let d = ""; M.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (r[x]) { let w = 1; while (r[x + w]) w++; d += `M${x + 4} ${y + 4}h${w}v1h-${w}z`; x += w; } });
+  return `<svg class="qrs" viewBox="0 0 ${n} ${n}" role="img" aria-label="${esc(label)}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
 
 /* ---------- teacher preview ---------- */
 let pvMode = "mc";
