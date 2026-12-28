@@ -421,7 +421,7 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
 .rbars>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14.5px;margin:5px 0;max-width:720px}.rbars i{height:12px;border-radius:4px;background:#e8ebf3}.rbars u{display:block;height:12px;border-radius:4px;background:var(--navy)}
 .rscroll{overflow-x:auto;margin-top:16px}.rt{border-collapse:collapse;font-size:14.5px;min-width:100%}.rt th,.rt td{text-align:center;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}.rt thead th{font-size:13px;line-height:1.25;color:var(--muted);vertical-align:bottom;min-width:84px;max-width:130px}.rt th:first-child{text-align:left;position:sticky;left:0;background:#fff;min-width:112px;max-width:180px;color:var(--navy)}.rt th small{display:block;font-weight:400;color:var(--muted)}.rt .w{text-align:left;min-width:130px}
 .rc{display:inline-block;min-width:44px;border-radius:7px;padding:2px 8px;font-weight:650}.rc.g{background:var(--good-l);color:#17653c}.rc.half{background:#ffeda3;color:#594400}.rc.b{background:var(--bad-l);color:var(--bad)}.rc.x{background:#eef0f5;color:var(--muted)}#pMsg.yes{color:var(--good)}@media(max-width:520px){.rfig{gap:10px 20px;font-size:13.5px}}.rtag{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:650;font-size:13px;border-radius:6px;padding:1px 7px}
-.rmiss{background:var(--yellow-l);border-radius:10px;padding:10px 14px;margin-top:14px}.rmiss p{margin:4px 0 0}
+.rt.sk th:first-child{max-width:260px;min-width:130px}.rt .melink{padding:0;text-align:left;font-size:14.5px}.rex{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0;white-space:nowrap}.rex small{color:var(--muted);font-size:12.5px}.rmiss{background:var(--yellow-l);border-radius:10px;padding:10px 14px;margin-top:14px}.rmiss p{margin:4px 0 0}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}.pgrid label{font-size:13.5px;color:var(--muted)}.pgrid span{display:flex;align-items:center;gap:5px;color:var(--ink);font-size:15px}.pgrid input{width:56px;font:inherit;font-size:16px;padding:8px;border:1.5px solid #c3c9d8;border-radius:8px;text-align:center}.pgrid input.bad{border-color:var(--bad);background:var(--bad-l)}
 .ptot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px;font-size:15px}.ptot .inp{width:80px}
 .fld{display:block;font-size:14.5px;font-weight:600;color:var(--navy);margin:12px 0 4px}
@@ -659,7 +659,8 @@ textarea.inp{min-height:70px;resize:vertical}
       <div class="tbtns"><button class="simbtn" id="rOpen">Open the Excel file</button></div><input type="file" id="rFile" class="hide" accept=".xlsx" aria-label="Excel file"><p id="rNote" role="status"></p></div>
     <div class="unit">Results</div>
     <div class="tbox">
-      <div class="rfil"><div><label class="fld" for="rHw">Homework</label><select class="inp" id="rHw"></select></div><div><label class="fld" for="rClass">Class</label><select class="inp" id="rClass"></select></div><div><label class="fld" for="rTeach">Teacher</label><select class="inp" id="rTeach"></select></div><div><label class="fld" for="rOrder">Order</label><select class="inp" id="rOrder"><option value="low">Lowest score first</option><option value="name">Last name</option></select></div></div>
+      <div class="seg" style="margin-top:12px"><button data-rv="hw">By homework</button><button data-rv="sk">By skill</button></div>
+      <div class="rfil"><div id="rHwW"><label class="fld" for="rHw">Homework</label><select class="inp" id="rHw"></select></div><div id="rSkW" class="hide"><label class="fld" for="rSk">Skill</label><select class="inp" id="rSk"></select></div><div><label class="fld" for="rClass">Class</label><select class="inp" id="rClass"></select></div><div><label class="fld" for="rTeach">Teacher</label><select class="inp" id="rTeach"></select></div><div><label class="fld" for="rOrder">Order</label><select class="inp" id="rOrder"><option value="low">Lowest score first</option><option value="name">Name or skill order</option></select></div></div>
       <div id="rView"></div></div>
     <div class="unit">Add marks from paper</div>
     <form class="tbox" id="pForm" novalidate>
@@ -10985,7 +10986,7 @@ $("teach").addEventListener("click", (e) => { const k = e.target.closest("[data-
 function fillClassForm() { $("cYear").value = CL.year; $("cClasses").value = CL.classes.join(", "); $("cTeachers").value = CL.teachers.join(", "); $("cForm").value = CL.form || ""; formTry(); $("cMsg").textContent = ""; }
 /* what is wrong with the form link, or "" */
 function formWrong(v) { if (!v.trim()) return ""; const f = readForm(v); if (!f) return "That is not a pre-filled link from Microsoft Forms. It starts with https://forms.office.com or https://forms.cloud.microsoft and is quite long."; const m = formMiss(f); return m.length ? `The form link is missing ${m.join(", ")}. In the form's pre-filled link page, type each of the eight words as the answer to its question, then copy the link again.` : ""; }
-function formTry() { const v = $("cForm").value, ok = v.trim() && !formWrong(v); $("cTry").classList.toggle("hide", !ok); if (ok) $("cTry").href = formFor({ id: "test1", t: "Test homework", due: "" }, { n: "Test Student", c: CL.classes[0], t: CL.teachers[0] }, "F", 3, 4, "Reading a boxplot 1/2; Fences and outliers 2/2", readForm(v)); }
+function formTry() { const v = $("cForm").value, ok = v.trim() && !formWrong(v); $("cTry").classList.toggle("hide", !ok); if (ok) $("cTry").href = formFor({ id: "test1", t: "Test homework", due: "" }, { n: "Test Student", c: CL.classes[0], t: CL.teachers[0] }, "F", 3, 4, "Reading a boxplot, Exam 1: 0/1, Exam 2: 1/1; Fences and outliers, Exam 1: 2/2", readForm(v)); }
 $("cForm").oninput = () => { formTry(); $("cMsg").textContent = $("cForm").value.trim() ? formWrong($("cForm").value) || "The form link looks right. Try it, then save classes.txt." : ""; };
 $("cSave").onclick = () => {
   const bad = formWrong($("cForm").value); if (bad) { $("cMsg").textContent = bad; $("cForm").focus(); return; }
@@ -11000,13 +11001,25 @@ $("cSave").onclick = () => {
    Marks typed in from paper stay on the teacher's device (gmep_paper_v1) and can be added to the form too. Class lists: gmep_lists_v1. */
 const PPKEY = "gmep_paper_v1", LSKEY = "gmep_lists_v1";
 const flat = (s) => String(s === undefined || s === null ? "" : s).toLowerCase().normalize("NFD").replace(/[^a-z0-9/]/g, "");
-/* marks by skill, for the form: key skills, or topics or areas when there would be more than 12 */
+/* Marks by skill, for the form, with Exam 1 and Exam 2 apart: "Reading a boxplot, Exam 1: 1/2, Exam 2: 3/4; ...". Key skills, or topics or areas when that would
+   make the form's link too long. Three key skills share a name with one in another topic, so those have the topic's code after them. */
+const SKTOP = (() => { const m = new Map(); SK.forEach((s, i) => G.TOPICS[s.id].forEach((t) => m.set(t.name, (m.get(t.name) || []).concat(i)))); return m; })();
+const skName = (q) => { const t = topicOf(q.skill, q.kind === "e2" ? "e2" : "mc", q.type); return !t ? skillName(q.skill) : SKTOP.get(t.name).length > 1 ? `${t.name} (${SK.find((s) => s.id === q.skill).code})` : t.name; };
 function skillText(rows) {
-  const ways = [(q) => (topicOf(q.skill, q.kind === "e2" ? "e2" : "mc", q.type) || { name: skillName(q.skill) }).name, (q) => skillName(q.skill), (q) => G.AREAS[SK.find((s) => s.id === q.skill).area].name]; let m;
-  for (const f of ways) { m = new Map(); rows.forEach(({ q, g, o }) => { const k = f(q).replace(/;/g, ","), v = m.get(k) || [0, 0]; m.set(k, [v[0] + g, v[1] + o]); }); if (m.size <= 12) break; }
-  return [...m].map(([k, [g, o]]) => `${k} ${g}/${o}`).join("; ");
+  let out = ""; for (const f of [skName, (q) => skillName(q.skill), (q) => G.AREAS[SK.find((s) => s.id === q.skill).area].name]) {
+    const m = new Map(); rows.forEach(({ q, g, o }) => { const k = f(q).replace(/;/g, ","), x = q.kind === "e2" ? 2 : 1, v = m.get(k) || {}; v[x] = v[x] || [0, 0]; v[x][0] += g; v[x][1] += o; m.set(k, v); });
+    out = [...m].map(([k, v]) => k + [1, 2].filter((x) => v[x]).map((x) => `, Exam ${x}: ${v[x][0]}/${v[x][1]}`).join("")).join("; "); if (enc(out).length <= 1300) break;
+  } return out;
 }
-const readSkills = (t) => String(t || "").split(";").map((x) => x.trim().match(/^(.+?)\s+(\d{1,3})\s*\/\s*(\d{1,3})$/)).filter((m) => m && +m[3] && +m[2] <= +m[3]).map((m) => [m[1], +m[2], +m[3]]);
+/* gives [skill, marks, out of, exam]. Exam is 0 in results sent by the first version, which did not record it. */
+function readSkills(t) {
+  return String(t || "").split(";").flatMap((x) => {
+    x = x.trim(); const N = "(\\d{1,3}(?:\\.5)?)\\s*/\\s*(\\d{1,3})", E = x.match(new RegExp(`^(.+?)((?:,\\s*Exam [12]:\\s*${N})+)$`)), L = E ? [...E[2].matchAll(new RegExp(`Exam ([12]):\\s*${N}`, "g"))].map((m) => [E[1], +m[2], +m[3], +m[1]]) : [x.match(new RegExp(`^(.+?)\\s+${N}$`))].filter(Boolean).map((m) => [m[1], +m[2], +m[3], 0]);
+    return L.filter((m) => m[2] && m[1] <= m[2]);
+  });
+}
+/* the same, with the two exams added together */
+const joinEx = (l) => { const m = new Map(); l.forEach(([n, g, o]) => { const v = m.get(n) || [n, 0, 0]; v[1] += g; v[2] += o; m.set(n, v); }); return [...m.values()]; };
 /* The result code is the homework id, its due date, F (form) or P (paper), and a check that changes when a mark is edited. It catches casual edits only. */
 function checkOf(id, due, kind, g, o, sk) { let a = 7, b = 3; for (const c of [id, due, kind, +g, +o, flat(sk)].join("|")) { a = (a * 31 + c.charCodeAt(0)) % 2147483647; b = (b * 37 + c.charCodeAt(0)) % 1000003; } return ((a % 60466176) + b).toString(36).slice(-5).padStart(5, "0"); }
 const codeOf = (h, kind, g, o, sk) => { const d = h.due ? h.due.slice(2).replace(/-/g, "") : "0"; return `${h.id}-${d}-${kind}-${checkOf(h.id, d, kind, g, o, sk)}`; };
@@ -11027,7 +11040,7 @@ function printPaper(h) { h.pr = Date.now(); saveHwList(); renderHw(); $("hwSheet
 $("hwPaper").onclick = () => { const h = hwNow; if (meOK()) printPaper(h); else { $("hwSheet").classList.remove("on"); openMe(() => printPaper(h)); } };
 
 /* ---------- teacher results page ---------- */
-let XR = [], xNote = "", rF = { c: "", t: "", h: "", o: "low" }, pNow = null;
+let XR = [], xNote = "", rF = { c: "", t: "", h: "", o: "low", v: "hw", s: "" }, pNow = null;
 let PP = (() => { const l = fetchKey(PPKEY); return (Array.isArray(l) ? l : []).filter((e) => e && typeof e === "object" && /^[a-z0-9]{4,16}$/i.test(e.id) && +e.o > 0 && +e.g >= 0 && +e.g <= +e.o).map((e) => ({ id: e.id, hw: clean(e.hw, 80), due: DUE.test(e.due || "") ? e.due : "", n: clean(e.n, 60), c: clean(e.c, 50), t: clean(e.t, 40), g: +e.g, o: +e.o, sk: clean(e.sk, 1500), m: Array.isArray(e.m) ? e.m.map((x) => (typeof x === "number" ? x : null)) : null, d: +e.d || 0, sent: +e.sent || 0 })); })();
 let LS = (() => { const v = fetchKey(LSKEY), o = {}; if (v && typeof v === "object") for (const k of Object.keys(v)) if (Array.isArray(v[k])) o[clean(k, 40)] = v[k].map((x) => clean(x, 60)).filter(Boolean).slice(0, 60); return o; })();
 const savePP = () => store(PPKEY, PP);
@@ -11064,7 +11077,7 @@ function person(r) { const l = listFor(r.c), hit = (n) => { if (!n) return ""; c
 /* every result, one for each student and homework: the latest, with how many tries and the first score */
 function allResults() {
   const dev = PP.map((e) => ({ kind: "P", n: e.n, c: e.c, t: e.t, hw: e.hw, id: e.id, due: e.due, g: e.g, o: e.o, sk: readSkills(e.sk), d: e.d, acct: "", bad: false })), key = (r) => [r.id, words(person(r)).join(""), r.c].join("|"), mine = new Set(dev.map(key));
-  const M = new Map(); XR.filter((r) => !(r.kind === "P" && mine.has(key(r)))).concat(dev).sort((a, b) => a.d - b.d).forEach((r) => { const k = key(r), w = M.get(k); M.set(k, Object.assign({}, r, { p: person(r), tries: w ? w.tries + 1 : 1, first: w ? w.first : [r.g, r.o] })); });
+  const M = new Map(); XR.filter((r) => !(r.kind === "P" && mine.has(key(r)))).concat(dev).sort((a, b) => a.d - b.d).forEach((r) => { const k = key(r), w = M.get(k); M.set(k, Object.assign({}, r, { sx: r.sk, sk: joinEx(r.sk), p: person(r), tries: w ? w.tries + 1 : 1, first: w ? w.first : [r.g, r.o] })); });
   return [...M.values()];
 }
 const hwNames = (R) => { const m = new Map(); MADE.forEach((h) => m.set(h.id, { id: h.id, t: h.t, due: h.due, d: h.d })); R.forEach((r) => { const v = m.get(r.id); if (!v) m.set(r.id, { id: r.id, t: r.hw, due: r.due, d: r.d }); }); const at = (h) => (h.due ? new Date(h.due + "T12:00").getTime() : h.d); return [...m.values()].sort((a, b) => at(b) - at(a)); };
@@ -11074,8 +11087,10 @@ function renderRes() {
   const R = allResults(), H = hwNames(R), cs = [...new Set(CL.classes.concat(OTHER, R.map((r) => r.c)))], ts = [...new Set(CL.teachers.concat(R.map((r) => r.t)))];
   if (rF.h !== "*" && !H.some((h) => h.id === rF.h)) rF.h = (H.find((h) => R.some((r) => r.id === h.id)) || H[0] || { id: "*" }).id;
   $("rHw").innerHTML = optList([["*", "All homework"]].concat(H.map((h) => [h.id, h.t + (h.due ? ` (due ${dstr(h.due + "T12:00")})` : "")])), rF.h); $("rClass").innerHTML = optList([["", "All classes"]].concat(cs.map((c) => [c, c])), rF.c); $("rTeach").innerHTML = optList([["", "All teachers"]].concat(ts.map((t) => [t, t])), rF.t); $("rOrder").value = rF.o;
-  $("rNote").textContent = xNote; const L = R.filter((r) => (!rF.c || r.c === rF.c) && (!rF.t || r.t === rF.t)), V = $("rView");
+  $("rNote").textContent = xNote; document.querySelectorAll("[data-rv]").forEach((b) => { b.classList.toggle("sel", b.dataset.rv === rF.v); b.setAttribute("aria-pressed", b.dataset.rv === rF.v); }); $("rHwW").classList.toggle("hide", rF.v !== "hw"); $("rSkW").classList.toggle("hide", rF.v === "hw");
+  const L = R.filter((r) => (!rF.c || r.c === rF.c) && (!rF.t || r.t === rF.t)), V = $("rView");
   const last = (n) => { const w = words(n); return w.slice(-1).concat(w).join(" "); }, name = (r) => `<th scope="row">${esc(r.p)}${rF.c ? "" : `<small>${esc(r.c)}</small>`}</th>`, sort = (l, f) => l.sort((a, b) => (rF.o === "name" ? 0 : f(a) - f(b)) || last(a.p).localeCompare(last(b.p)));
+  if (rF.v === "sk") { skillView(L, H, V, name, sort); return; }
   if (rF.h === "*") {
     const ids = H.filter((h) => L.some((r) => r.id === h.id)).reverse(), P = new Map(); L.forEach((r) => { const k = words(r.p).join("") + "|" + r.c; if (!P.has(k)) P.set(k, { p: r.p, c: r.c, by: {}, g: 0, o: 0 }); const x = P.get(k); x.by[r.id] = r; x.g += r.g; x.o += r.o; });
     if (!rF.t) (rF.c ? [rF.c] : Object.keys(LS)).forEach((c) => listFor(c).forEach((n) => { const k = words(n).join("") + "|" + c; if (!P.has(k)) P.set(k, { p: n, c, by: {}, g: 0, o: 0 }); }));
@@ -11089,6 +11104,22 @@ function renderRes() {
     (sk.length ? `<h3>Weakest skills first</h3><div class="rbars">${sk.slice(0, 6).map((s) => `<div><span>${esc(s.n)}</span><i><u style="width:${s.p}%"></u></i><b>${s.p}%</b></div>`).join("")}</div>` : "") +
     `<div class="rscroll" tabindex="0" aria-label="Results for this homework"><table class="rt"><thead><tr><th>Student</th><th>Score</th><th class="w">Handed in</th>${names.map((n) => `<th>${esc(n)}</th>`).join("")}</tr></thead><tbody>${D.map((r) => `<tr>${name(r)}<td>${chip(r.g, r.o)}</td><td class="w">${r.kind === "P" ? "On paper" : (r.d ? dstr(r.d) : "By form") + (h.due && r.d > new Date(h.due + "T23:59:59").getTime() ? ", late" : "")}${r.tries > 1 ? `, ${r.tries} tries, first ${r.first[0]}/${r.first[1]}` : ""}${odd(r)}</td>${names.map((n) => { const s = r.sk.find((x) => x[0] === n); return `<td>${s ? chip(s[1], s[2]) : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>` + missing;
 }
+/* the same skill in every homework, Exam 1 and Exam 2 apart: the whole class, or each student once a skill is chosen */
+function skillView(L, H, V, name, sort) {
+  const ids = H.filter((h) => L.some((r) => r.id === h.id && r.sx.length)).reverse(), at = (n) => { const b = n.replace(/ \([^()]*\)$/, ""), c = (n.match(/ \(([^()]*)\)$/) || [])[1], l = SKTOP.get(n) || (SKTOP.get(b) || []).filter((i) => SK[i].code === c); return l.length ? l[0] : SK.findIndex((s) => s.name === n); };
+  const add = (m, k, id, s) => { if (!m.has(k)) m.set(k, { all: [0, 0], ex: {}, by: {} }); const x = m.get(k), y = x.by[id] = x.by[id] || {}; for (const z of [x.all, x.ex[s[3]] = x.ex[s[3]] || [0, 0], y[s[3]] = y[s[3]] || [0, 0]]) { z[0] += s[1]; z[1] += s[2]; } return x; };
+  const M = new Map(); L.forEach((r) => r.sx.forEach((s) => add(M, s[0], r.id, s))); const place = (n) => { const i = at(n); return i < 0 ? 999 : i; }, order = [...M.keys()].sort((a, b) => place(a) - place(b) || a.localeCompare(b));
+  if (rF.s && !M.has(rF.s)) rF.s = ""; $("rSk").innerHTML = optList([["", "All skills"]].concat(order.map((n) => [n, (at(n) >= 0 ? SK[at(n)].code + " " : "") + n])), rF.s);
+  if (!M.size) { V.innerHTML = '<p class="tnote">No results by skill yet for this choice.</p>'; return; }
+  const pct = (v) => Math.round(100 * v[0] / v[1]), box = (v, one) => (v ? `<span class="rc ${v[0] / v[1] >= .75 ? "g" : v[0] / v[1] >= .5 ? "half" : "b"}">${one ? v[0] + "/" + v[1] : pct(v) + "%"}</span>` : ""), cell = (y, one) => (y ? [1, 2, 0].filter((e) => y[e]).map((e) => `<div class="rex">${e ? `<small>Exam ${e}</small>` : ""}${box(y[e], one)}</div>`).join("") : "");
+  const table = (first, rows, one) => `<div class="rscroll" tabindex="0" aria-label="Results by skill"><table class="rt sk"><thead><tr><th>${first}</th><th>Overall</th><th>Exam 1</th><th>Exam 2</th>${ids.map((h) => `<th>${esc(h.t)}</th>`).join("")}</tr></thead><tbody>${rows.map(([th, x]) => `<tr>${th}<td><b>${pct(x.all)}%</b></td><td>${box(x.ex[1])}</td><td>${box(x.ex[2])}</td>${ids.map((h) => `<td>${cell(x.by[h.id], one)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const old = L.some((r) => r.sx.some((s) => !s[3])) ? "<p>Results with no exam beside them were sent before the app recorded the exam type.</p>" : "";
+  if (!rF.s) { const l = rF.o === "name" ? order : order.slice().sort((a, b) => M.get(a).all[0] / M.get(a).all[1] - M.get(b).all[0] / M.get(b).all[1]); V.innerHTML = `<p>Choose a skill to see each student.</p>` + table("Skill", l.map((n) => [`<th scope="row"><button class="melink" data-rs="${esc(n)}">${esc(n)}</button>${at(n) >= 0 ? `<small>${esc(SK[at(n)].code + " " + SK[at(n)].name)}</small>` : ""}</th>`, M.get(n)])) + old; return; }
+  const P = new Map(); L.forEach((r) => r.sx.filter((s) => s[0] === rF.s).forEach((s) => { Object.assign(add(P, words(r.p).join("") + "|" + r.c, r.id, s), { p: r.p, c: r.c }); })); const T = M.get(rF.s);
+  V.innerHTML = `<h3>${esc(rF.s)}</h3><div class="rfig"><div><b>${pct(T.all)}%</b>overall</div>${[1, 2].filter((e) => T.ex[e]).map((e) => `<div><b>${pct(T.ex[e])}%</b>Exam ${e}</div>`).join("")}<div><b>${P.size}</b>${P.size === 1 ? "student" : "students"}</div></div>` + table("Student", sort([...P.values()], (x) => x.all[0] / x.all[1]).map((x) => [name(x), x]), true) + old + `<p><button class="melink" data-rs="">Back to all skills</button></p>`;
+}
+$("rView").addEventListener("click", (e) => { const b = e.target.closest("[data-rs]"); if (b) { rF.s = b.dataset.rs; renderRes(); $("rView").scrollIntoView({ block: "nearest" }); } });
+document.querySelectorAll("[data-rv]").forEach((b) => { b.onclick = () => { rF.v = b.dataset.rv; renderRes(); }; });
 $("rFile").onchange = async () => {
   const f = $("rFile").files[0]; $("rFile").value = ""; if (!f) return;
   try {
@@ -11098,7 +11129,7 @@ $("rFile").onchange = async () => {
   } catch (e) { $("rNote").textContent = e.message; }
 };
 $("rOpen").onclick = () => $("rFile").click();
-[["rHw", "h"], ["rClass", "c"], ["rTeach", "t"], ["rOrder", "o"]].forEach(([id, k]) => { $(id).onchange = () => { rF[k] = $(id).value; renderRes(); }; });
+[["rHw", "h"], ["rSk", "s"], ["rClass", "c"], ["rTeach", "t"], ["rOrder", "o"]].forEach(([id, k]) => { $(id).onchange = () => { rF[k] = $(id).value; renderRes(); }; });
 
 /* marks from paper */
 const pRow = (h) => { let a = 0, b = 0; return hwItems(h, true).map((q) => ({ q, o: q.kind === "e2" ? q.marks : 1, l: q.kind === "e2" ? "Exam 2 Q" + ++b : "Exam 1 Q" + ++a })); };
