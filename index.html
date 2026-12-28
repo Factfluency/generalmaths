@@ -414,6 +414,16 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
 .mebox .simbtn{flex:none}.simbtn.line{background:#fff;box-shadow:inset 0 0 0 1.5px var(--navy)}
 .who{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:9px;padding:8px 11px;margin-bottom:10px}
 .melink{background:none;border:0;padding:6px 4px;font:inherit;font-size:14.5px;font-weight:700;color:var(--navy);text-decoration:underline;cursor:pointer}
+.simbtn.off{opacity:.45;cursor:default}a.simbtn{display:inline-block;text-decoration:none}#cTry{margin-top:10px}#fHelp{margin-top:14px}
+.fsteps{margin:0;padding-left:22px;font-size:15px}.fsteps li{margin:6px 0}.ftabl{border-collapse:collapse;margin:8px 0 8px 22px;font-size:15px}.ftabl th,.ftabl td{text-align:left;border:1px solid var(--line);padding:4px 10px}
+.rfil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.rfil .wide{grid-column:1/-1}@media(min-width:760px){.rfil{grid-template-columns:2fr 1fr 1fr 1fr}.rfil .wide{grid-column:auto/span 2}}
+.rfig{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:16px;font-size:14.5px;color:var(--muted)}.rfig b{display:block;font-size:28px;line-height:1.15;color:var(--navy)}#rView h3{font-size:16px;color:var(--navy);margin:16px 0 6px}
+.rbars>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14.5px;margin:5px 0;max-width:720px}.rbars i{height:12px;border-radius:4px;background:#e8ebf3}.rbars u{display:block;height:12px;border-radius:4px;background:var(--navy)}
+.rscroll{overflow-x:auto;margin-top:16px}.rt{border-collapse:collapse;font-size:14.5px;min-width:100%}.rt th,.rt td{text-align:center;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}.rt thead th{font-size:13px;line-height:1.25;color:var(--muted);vertical-align:bottom;min-width:84px;max-width:130px}.rt th:first-child{text-align:left;position:sticky;left:0;background:#fff;min-width:112px;max-width:180px;color:var(--navy)}.rt th small{display:block;font-weight:400;color:var(--muted)}.rt .w{text-align:left;min-width:130px}
+.rc{display:inline-block;min-width:44px;border-radius:7px;padding:2px 8px;font-weight:650}.rc.g{background:var(--good-l);color:#17653c}.rc.half{background:#ffeda3;color:#594400}.rc.b{background:var(--bad-l);color:var(--bad)}.rc.x{background:#eef0f5;color:var(--muted)}#pMsg.yes{color:var(--good)}@media(max-width:520px){.rfig{gap:10px 20px;font-size:13.5px}}.rtag{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:650;font-size:13px;border-radius:6px;padding:1px 7px}
+.rmiss{background:var(--yellow-l);border-radius:10px;padding:10px 14px;margin-top:14px}.rmiss p{margin:4px 0 0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}.pgrid label{font-size:13.5px;color:var(--muted)}.pgrid span{display:flex;align-items:center;gap:5px;color:var(--ink);font-size:15px}.pgrid input{width:56px;font:inherit;font-size:16px;padding:8px;border:1.5px solid #c3c9d8;border-radius:8px;text-align:center}.pgrid input.bad{border-color:var(--bad);background:var(--bad-l)}
+.ptot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px;font-size:15px}.ptot .inp{width:80px}
 .fld{display:block;font-size:14.5px;font-weight:600;color:var(--navy);margin:12px 0 4px}
 .inp{display:block;width:100%;border:1.5px solid #c3c9d8;border-radius:9px;padding:11px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
 textarea.inp{min-height:70px;resize:vertical}
@@ -534,6 +544,7 @@ textarea.inp{min-height:70px;resize:vertical}
   </div></header>
   <div class="wrap">
     <div class="score"><div class="big" id="rscore"></div><p id="rinfo"></p></div>
+    <div class="keep one hide" id="sendBox"><div><h3>Send your results</h3><p id="sendP"></p><a class="simbtn" id="sendBtn" target="_blank" rel="noopener" role="button">Send to my teacher</a></div></div>
     <div id="secBreak"></div>
     <details class="area hide" id="typeBreak"><summary>See results by skill</summary><div class="area-body" id="typeBody"></div></details>
     <div class="warn hide" id="selfNote"><p>Some answers are written responses. Compare yours with the model answer below and choose the marks you earned. Your score updates as you go.</p></div>
@@ -591,7 +602,7 @@ textarea.inp{min-height:70px;resize:vertical}
 <section id="teach" class="hide">
   <header class="top"><div class="wrap">
     <div class="logo">GM</div>
-    <div class="ttl"><h1>Teacher page</h1><p>Set homework, and change classes and teachers</p></div>
+    <div class="ttl"><h1>Teacher page</h1><p>Set homework, see results, and change classes and teachers</p></div>
     <button class="hbtn" id="tHome">Student page</button>
   </div></header>
   <div class="wrap">
@@ -609,6 +620,8 @@ textarea.inp{min-height:70px;resize:vertical}
       <button class="go" id="tMake">Make the link</button><p class="inmsg" id="tMsg" role="alert"></p>
       <div id="tOut" class="hide"><label class="fld" for="tLink">Homework link</label><input class="inp" id="tLink" readonly><div class="tbtns"><button class="simbtn" id="tCopy">Copy link</button><a class="simbtn line" id="tTry" target="_blank" rel="noopener">Try it as a student</a><button class="simbtn line" id="tPrint">Print with solutions</button></div><p>Paste the link into Teams, Compass or an email. Students who open it go straight to this homework.</p></div>
     </div>
+    <div class="unit">Homework results</div>
+    <div class="tbox"><p>See how each student went, who has not handed in, and add marks from paper copies.</p><button class="go navy" id="tRes">See homework results</button></div>
     <div class="unit">Homework you have made</div>
     <div class="tbox" id="tMade"></div>
     <div class="unit">Classes and teachers</div>
@@ -616,9 +629,54 @@ textarea.inp{min-height:70px;resize:vertical}
       <p>These are the choices students see. Each year, change them here, save the file, then upload it to GitHub in the same place as index.html. "Other" is always added for you.</p>
       <div class="two b"><div><label class="fld" for="cYear">Year</label><input class="inp" id="cYear" maxlength="10" inputmode="numeric" autocomplete="off"></div><div><label class="fld" for="cTeachers">Teachers, with commas between them</label><input class="inp" id="cTeachers" autocomplete="off"></div></div>
       <label class="fld" for="cClasses">Classes, with commas between them</label><textarea class="inp" id="cClasses"></textarea>
+      <label class="fld" for="cForm">Link to your Microsoft form (for homework results)</label><textarea class="inp" id="cForm" spellcheck="false" autocomplete="off" placeholder="Leave empty if you do not use a form"></textarea>
+      <a class="simbtn line hide" id="cTry" target="_blank" rel="noopener">Try the form with a test student</a>
+      <details class="area" id="fHelp"><summary>How to make the form</summary><div class="area-body">
+        <ol class="fsteps"><li>In Microsoft Forms, signed in with your school account, make a new form called General Maths homework.</li>
+        <li>Add these eight questions, all as Text questions, with these exact titles. Turn on Long answer for Marks by skill.</li></ol>
+        <table class="ftabl"><thead><tr><th>Question title</th><th>Word for step 4</th></tr></thead><tbody><tr><td>Student name</td><td>NAME</td></tr><tr><td>Class</td><td>CLASS</td></tr><tr><td>Teacher</td><td>TEACHER</td></tr><tr><td>Homework</td><td>HOMEWORK</td></tr><tr><td>Score</td><td>SCORE</td></tr><tr><td>Out of</td><td>OUTOF</td></tr><tr><td>Marks by skill</td><td>SKILLS</td></tr><tr><td>Result code</td><td>CODE</td></tr></tbody></table>
+        <ol class="fsteps" start="3"><li>In the form's settings, let only people in your school respond, and turn on Record name. Leave "One response per person" off, because students use the same form for every homework.</li>
+        <li>Open the three dots menu and choose Get pre-filled URL. Turn it on, type the word from the table as the answer to each question, then get the link and copy it.</li>
+        <li>Paste the link in the box above and try it. The test student's answers should be filled in. You do not need to press Submit.</li>
+        <li>Save classes.txt and upload it to GitHub.</li>
+        <li>Share the form with the other teachers as collaborators, so they can open the results too.</li></ol></div></details>
       <button class="go navy" id="cSave">Save classes.txt</button><p id="cMsg" role="status"></p>
     </div>
     <p class="foot"><button class="melink" id="tPv">See an example of every question type</button></p>
+  </div>
+</section>
+
+<!-- TEACHER RESULTS (index.html#teacher-results) -->
+<section id="res" class="hide">
+  <header class="top"><div class="wrap">
+    <div class="logo">GM</div>
+    <div class="ttl"><h1>Homework results</h1><p>From your Microsoft form and from paper</p></div>
+    <button class="hbtn" id="rBack">Teacher page</button>
+  </div></header>
+  <div class="wrap">
+    <div class="unit">Open the form's results</div>
+    <div class="tbox"><p>In Microsoft Forms, open the form's responses and choose Open in Excel. Save that file, then open it here. It is read on this computer only. It is not sent anywhere, and it is not kept when you close this page.</p>
+      <div class="tbtns"><button class="simbtn" id="rOpen">Open the Excel file</button></div><input type="file" id="rFile" class="hide" accept=".xlsx" aria-label="Excel file"><p id="rNote" role="status"></p></div>
+    <div class="unit">Results</div>
+    <div class="tbox">
+      <div class="rfil"><div><label class="fld" for="rHw">Homework</label><select class="inp" id="rHw"></select></div><div><label class="fld" for="rClass">Class</label><select class="inp" id="rClass"></select></div><div><label class="fld" for="rTeach">Teacher</label><select class="inp" id="rTeach"></select></div><div><label class="fld" for="rOrder">Order</label><select class="inp" id="rOrder"><option value="low">Lowest score first</option><option value="name">Last name</option></select></div></div>
+      <div id="rView"></div></div>
+    <div class="unit">Add marks from paper</div>
+    <form class="tbox" id="pForm" novalidate>
+      <div class="two"><div><label class="fld" for="pHw">Homework</label><select class="inp" id="pHw"></select></div><div><label class="fld" for="pLink">Not listed? Paste its link</label><input class="inp" id="pLink" autocomplete="off"></div></div>
+      <div id="pBody"><div class="tbtns"><button type="button" class="simbtn line" id="pSol">Print the worked solutions</button></div>
+      <div class="rfil"><div><label class="fld" for="pClass">Class</label><select class="inp" id="pClass"></select></div><div><label class="fld" for="pTeach">Teacher</label><select class="inp" id="pTeach"></select></div><div class="wide"><label class="fld" for="pName">Student</label><input class="inp" id="pName" list="pNames" maxlength="60" autocomplete="off"><datalist id="pNames"></datalist></div></div>
+      <div class="fld">Marks for each question</div><div class="pgrid" id="pGrid"></div>
+      <div class="tbtns"><button type="button" class="simbtn line" id="pFill">Give the blanks full marks</button></div>
+      <div class="ptot"><label for="pTotal">Or only the total</label><input class="inp" id="pTotal" inputmode="decimal" maxlength="5" autocomplete="off"><b id="pOut"></b></div>
+      <button class="go" type="submit" id="pSave">Save marks</button></div>
+      <p class="inmsg" id="pMsg" role="status"></p><div id="pList"></div>
+      <p>Paper marks are kept in this browser and appear in the results straight away. "Add to the form" also puts them in the Excel file you share with the other teachers.</p>
+    </form>
+    <div class="unit">Class lists</div>
+    <div class="tbox"><p>Paste a class list to see who has not handed in. Put one student on each line. Lists stay in this browser.</p>
+      <label class="fld" for="lClass">Class</label><select class="inp" id="lClass"></select><label class="fld" for="lBox">Students</label><textarea class="inp" id="lBox" rows="6" spellcheck="false" autocomplete="off"></textarea>
+      <button class="go navy" id="lSave">Save the list</button><p id="lMsg" role="status"></p></div>
   </div>
 </section>
 
@@ -662,6 +720,7 @@ textarea.inp{min-height:70px;resize:vertical}
   <h2 id="hwTitle"></h2><p class="sub" id="hwSub"></p>
   <div id="hwBody"></div>
   <button class="go" id="hwGo"></button>
+  <button class="go line" id="hwPaper">Print it to hand in on paper</button>
   <button class="go line" id="hwAgain"></button>
   <button class="ghost" data-close>Close</button>
   <button class="ghost" id="hwDrop"></button>
@@ -9814,7 +9873,7 @@ const LENS = { mc: [5, 10, 20], e2: [3, 5, 8] }, MIXMAX = { mc: 20, e2: 8 };   /
 let sel = { skill: null, mode: "mc", len: { mc: 10, e2: 3 }, mix: { mc: 5, e2: 2 } }, S = null, tick = null;
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-function show(id){ ["home","quiz","results","scores","types","preview","teach"].forEach(s => $(s).classList.toggle("hide", s !== id)); if (id !== "home" && id !== "preview" && id !== "teach") mark(); window.scrollTo(0,0); }
+function show(id){ ["home","quiz","results","scores","types","preview","teach","res"].forEach(s => $(s).classList.toggle("hide", s !== id)); if (id !== "home" && id !== "preview" && id !== "teach" && id !== "res") mark(); window.scrollTo(0,0); }
 const skillName = (id) => id === "next" ? "What to practise next" : id === "again" ? "Check it has stuck" : id === "hw" ? "Homework" : (SK.find(s => s.id === id) || EXAMS.find(e => e.id === id) || mixOf(id) || MIXED).name;
 const fmtT = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 const stemFig = (q) => { if (!q.fig) return q.stem; const p = q.stem.split("</p>"); return p[0] + "</p>" + q.fig + p.slice(1).join("</p>"); };
@@ -10617,8 +10676,9 @@ function optsPrint(q, a) {
 }
 /* a printed practice set or exam: the questions with room to write, then worked solutions from a new page */
 const whoLine = (w, blank) => w || blank ? `<div class="ln"><span>Class: ${w ? esc(meClass(w)) : ""}</span><span>Teacher: ${w ? esc(w.t) : ""}</span></div>` : "";
-function sheetHTML(skill, items, hw) {
-  const cp = cpPrint, E = EXAMS.find(e => e.id === skill), me = hw ? null : ME, sk = E || (hw ? { code: "Mixed" } : null) || (isMix(skill) ? mixOf(skill) : SK.find(s => s.id === skill)), tot = items.reduce((a, q) => a + (q.kind === "e2" ? q.marks : 1), 0);
+/* o.who: the student a homework copy is for. o.part: "q" for the questions only, "s" for the worked solutions only. */
+function sheetHTML(skill, items, hw, o = {}) {
+  const cp = cpPrint, E = EXAMS.find(e => e.id === skill), me = hw ? o.who || null : ME, sk = E || (hw ? { code: "Mixed" } : null) || (isMix(skill) ? mixOf(skill) : SK.find(s => s.id === skill)), tot = items.reduce((a, q) => a + (q.kind === "e2" ? q.marks : 1), 0);
   const lines = (n) => '<div class="wl"></div>'.repeat(n);
   const qmc = (q, n) => `<div class="pq1"><div class="qn">Question ${n}<span>1 mark</span></div>${wrapTables(stemFig(q))}${optsPrint(q)}</div>`;
   const room = (p) => p.kind === "draw" ? `<div class="draw">${G.draw.svg(p, undefined, false)}</div>` : p.kind === "tab" ? `<div class="ftabw">${G.tab.html(p, 0, undefined, "live").replace(/<input[^>]*>/g, "&emsp;&emsp;&emsp;")}</div>`
@@ -10631,9 +10691,10 @@ function sheetHTML(skill, items, hw) {
   const list = (l, t, f) => l.map((q, i) => (E && E.full ? (i && l[i - 1].sec === q.sec ? "" : `<h2>${G.AREAS[q.sec].name}</h2>`) : i ? "" : `<h2>${t}</h2>`) + f(q, i + 1)).join("");   // a full exam has a heading for each area
   const sec = (a, b) => list(mc, "Exam 1: multiple choice", a) + list(e2, "Exam 2: short answer", b);
   const head = printHead, nm = hw ? "Homework: " + esc(hw.t) : (E || sk.code === "Mixed" ? "" : sk.code + " ") + sk.name;
-  return pg(head(nm, `${hw && hw.due ? `<div class="tm">Due ${dueTxt(hw)}</div>` : ""}${E ? `<div class="tm">${E.read ? `Reading time: ${E.read} minutes. Writing time` : "Time allowed"}: ${E.mins} minutes. ${items.length} questions, ${tot} marks.</div>` : ""}<div class="ln"><span>Name: ${me ? esc(me.n) : ""}</span><span class="s">Marks: &emsp;&emsp;&emsp;/ ${tot}</span></div>${whoLine(me, true)}`) + sec(qmc, qe2)) + pg(head("Worked solutions: " + nm, "") + sec(smc, se2), "solp");
+  const qs = o.part === "s" ? "" : pg(head(nm, `${hw && hw.due ? `<div class="tm">Due ${dueTxt(hw)}</div>` : ""}${E ? `<div class="tm">${E.read ? `Reading time: ${E.read} minutes. Writing time` : "Time allowed"}: ${E.mins} minutes. ${items.length} questions, ${tot} marks.</div>` : ""}<div class="ln"><span>Name: ${me ? esc(me.n) : ""}</span><span class="s">Marks: &emsp;&emsp;&emsp;/ ${tot}</span></div>${whoLine(me, true)}`) + (o.part === "q" ? '<div class="tm">Hand this in to your teacher to mark.</div>' : "") + sec(qmc, qe2)), sols = o.part === "q" ? "" : pg(head("Worked solutions: " + nm, "") + sec(smc, se2), "solp");
+  return qs + sols;
 }
-const printSheet = (skill, items, hw) => { $("paper").innerHTML = sheetHTML(skill, items, hw); document.body.classList.remove("paper"); document.body.classList.add("sheetp"); window.print(); };
+const printSheet = (skill, items, hw, o) => { $("paper").innerHTML = sheetHTML(skill, items, hw, o); document.body.classList.remove("paper"); document.body.classList.add("sheetp"); window.print(); };
 $("exams").addEventListener("click", (e) => { const b = e.target.closest("[data-xprint]"); if (b) printSheet(b.dataset.xprint, examItems(b.dataset.xprint)); });
 $("printSet").onclick = () => { const n = sel.mode === "mix" ? sel.mix : sel.len[sel.mode]; printSheet(sel.skill, sel.mode === "mix" ? makeSet(sel.skill, "mc", n.mc).concat(makeSet(sel.skill, "e2", n.e2)) : makeSet(sel.skill, sel.mode, n)); };
 /* finished work, from the results page: every question with the student's answer and mark, and a worked solution wherever marks were lost */
@@ -10664,12 +10725,12 @@ function doneHTML(name, who) {
   };
   const e2 = (q, i) => `<div class="pq1 long"><div class="pst">${qn(q, i)}${wrapTables(q.stim.join(""))}${q.fig || ""}</div>${q.parts.map((p, k) => part(q, p, k, (S.ans[i] || [])[k], S.marked[i])).join("")}</div>`;
   const nums = (l) => l.map(i => i + 1).join(", ");
-  const info = `<div class="ln"><span>Name: ${esc(name)}</span><span class="s">Marks: ${g} / ${o} (${Math.round(g / o * 100)}%)</span></div>${whoLine(who)}<div class="tm">${S.hw && S.hw.due ? `Due ${dueTxt(S.hw)}. ` : ""}${lost.length ? `Questions to review: ${nums(lost)}.` : wait.length ? "" : "Every question is correct."}${wait.length ? ` Written answers not marked yet: question${wait.length === 1 ? "" : "s"} ${nums(wait)}.` : ""}</div>`;
+  const info = `<div class="ln"><span>Name: ${esc(name)}</span><span class="s">Marks: ${g} / ${o} (${Math.round(g / o * 100)}%)</span></div>${whoLine(who)}${S.hw && !wait.length ? `<div class="tm">Marks by skill: ${esc(skillText(S.items.map((q, i) => { const [x, y] = itemScore(q, S.marked[i]); return { q, g: x, o: y }; })))}.</div>` : ""}<div class="tm">${S.hw && S.hw.due ? `Due ${dueTxt(S.hw)}. ` : ""}${lost.length ? `Questions to review: ${nums(lost)}.` : wait.length ? "" : "Every question is correct."}${wait.length ? ` Written answers not marked yet: question${wait.length === 1 ? "" : "s"} ${nums(wait)}.` : ""}</div>`;
   return pg(printHead(esc(doneName()), info, doneAt()) + S.items.map((q, i) => (S.exam && S.exam.full && (!i || S.items[i - 1].sec !== q.sec) ? `<h2>${G.AREAS[q.sec].name}</h2>` : "") + (q.kind === "e2" ? e2 : mc)(q, i)).join(""), "solp done");
 }
 function renderDone() {
   const wait = S.items.some((_, i) => unmarked(i)); $("doneT").textContent = S.hw ? "Save your homework" : "Save your finished work"; renderMe();
-  $("doneP").textContent = `${wait ? "Mark your written answers below first. " : ""}Keep your answers and marks, with worked solutions for anything you got wrong${S.hw ? ", to hand in the way your teacher asked." : ", for review, your bound reference or homework."} In the print window, choose "Save as PDF".`;
+  $("doneP").textContent = `${wait ? "Mark your written answers below first. " : ""}Keep your answers and marks, with worked solutions for anything you got wrong${S.hw ? (CL.form ? ", to look back on or to hand in if the form does not work." : ", to hand in the way your teacher asked.") : ", for review, your bound reference or homework."} In the print window, choose "Save as PDF".`;
 }
 const APPNAME = document.title;
 $("doneBtn").onclick = () => {
@@ -10722,14 +10783,22 @@ const MEKEY = "gmep_me_v1", CLKEY = "gmep_classes_v1", OTHER = "Other";
 const store = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 const fetchKey = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 const clean = (s, n) => String(s === undefined || s === null ? "" : s).replace(/[\u2013\u2014]/g, "-").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
-/* classes.txt has three lines: "Year: 2027", "Classes: A, B" and "Teachers: X, Y". Other is always offered, so it need not be listed. */
+/* The Microsoft form that collects homework results. The teacher's pre-filled link has these words as its answers, and the app puts the real answers in their place. */
+const FMARK = ["NAME", "CLASS", "TEACHER", "HOMEWORK", "SCORE", "OUTOF", "SKILLS", "CODE"];
+const formKey = (v) => { try { return decodeURIComponent(v.replace(/\+/g, " ")).replace(/["\s]/g, "").toUpperCase(); } catch (e) { return ""; } };
+function readForm(u) { u = String(u || "").trim().replace(/&amp;/g, "&").split("#")[0]; try { const x = new URL(u); return u.length < 2000 && x.protocol === "https:" && /^(forms\.(office|microsoft)\.com|forms\.cloud\.microsoft)$/.test(x.hostname) && x.search ? u : ""; } catch (e) { return ""; } }
+const formMiss = (u) => { const have = u.split("?").slice(1).join("?").split("&").map((p) => formKey(p.slice(p.indexOf("=") + 1))); return FMARK.filter((m) => !have.includes(m)); };
+function fillForm(u, v) {
+  const i = u.indexOf("?"); return u.slice(0, i + 1) + u.slice(i + 1).split("&").map((p) => { const j = p.indexOf("="), k = formKey(p.slice(j + 1)); if (j < 1 || !FMARK.includes(k)) return p; const t = String(v[k] === undefined ? "" : v[k]).replace(/"/g, "'"); return p.slice(0, j + 1) + enc(/%22|"/.test(p.slice(j + 1)) ? `"${t}"` : t); }).join("&");
+}
+/* classes.txt has three lines: "Year: 2027", "Classes: A, B" and "Teachers: X, Y", and a fourth, "Form: https://...", once there is a form for results. Other is always offered, so it need not be listed. */
 function readClasses(txt) {
   const get = (k) => { const m = String(txt).match(new RegExp("^[\\s\\uFEFF]*" + k + "\\s*:(.*)$", "im")); return m ? m[1] : ""; };
   const list = (s) => [...new Set(s.split(",").map((x) => clean(x, 40)).filter((x) => x && x.toLowerCase() !== "other"))].slice(0, 40);
-  const L = { year: clean(get("year"), 10), classes: list(get("class(?:es)?")), teachers: list(get("teachers?")) };
+  const L = { year: clean(get("year"), 10), classes: list(get("class(?:es)?")), teachers: list(get("teachers?")) }, f = readForm(get("form")); if (f && !formMiss(f).length) L.form = f;
   return L.classes.length && L.teachers.length && !/[<>]/.test(JSON.stringify(L)) ? L : null;
 }
-const classText = (L) => `Year: ${L.year}\r\nClasses: ${L.classes.join(", ")}\r\nTeachers: ${L.teachers.join(", ")}\r\n`;
+const classText = (L) => `Year: ${L.year}\r\nClasses: ${L.classes.join(", ")}\r\nTeachers: ${L.teachers.join(", ")}\r\n${L.form ? `Form: ${L.form}\r\n` : ""}`;
 const goodList = (v) => { try { return v ? readClasses(classText(v)) : null; } catch (e) { return null; } };
 let CL = goodList(fetchKey(CLKEY)) || CLASS_LIST;
 let ME = (() => { const v = fetchKey(MEKEY); return v && typeof v === "object" ? readMe(v) : null; })();
@@ -10742,6 +10811,7 @@ function renderMe() {
   $("meBox").className = "mebox" + (ok ? "" : " todo");
   $("meBox").innerHTML = ME ? `<div>${who}${ok ? "" : `<em>The class list has changed. Please check your class and teacher.</em>`}</div><button class="simbtn ${ok ? "line" : ""}" data-me>${ok ? "Change" : "Update"}</button>` : `<div><b>Your name, class and teacher</b><span>These go on the work you save or print.</span></div><button class="simbtn" data-me>Add my details</button>`;
   for (const id of ["rwho", "pwho"]) $(id).innerHTML = ME ? `<div>${who}</div><button class="melink" data-me>${ok ? "Change" : "Update"}</button>` : `<div><span>No name added yet.</span></div><button class="melink" data-me>Add my details</button>`;
+  renderSend();
 }
 let meThen = null;
 function openMe(then) {
@@ -10799,14 +10869,14 @@ function parseHw(hash) {
 const count = (n, one, many) => `${n} ${n === 1 ? one : many || one + "s"}`;
 const hwCount = (mc, e2) => [mc && `${mc} multiple choice`, e2 && `${e2} short answer`].filter(Boolean).join(" and ");
 const dueTxt = (h) => h.due ? new Date(h.due + "T12:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "", late = (h) => !!h.due && Date.now() > new Date(h.due + "T23:59:59").getTime();
-function hwItems(h) {
+function hwItems(h, paper) {
   const make = () => {
     if (hwExam(h)) return examItems(h.q); const T = hwTopics(h), seen = new Set();
     return T.flatMap((x) => (x.mc ? makeSet(x.id, "mc", x.mc, seen) : [])).concat(T.flatMap((x) => (x.e2 ? makeSet(x.id, "e2", x.e2, seen) : [])));
   };
-  return h.own ? make() : G.seeded(h.id, make);
+  return h.own && !paper ? make() : G.seeded(h.id, make);
 }
-let HW = (() => { const l = fetchKey(HWKEY); return (Array.isArray(l) ? l : []).map((v) => { const h = v && readHw(v); if (!h) return null; const d = v.done; return Object.assign(h, { d: +v.d || 0 }, d && typeof d.g === "number" && typeof d.o === "number" ? { done: { d: +d.d || 0, g: d.g, o: d.o, w: +d.w || 0 } } : {}); }).filter(Boolean); })();
+let HW = (() => { const l = fetchKey(HWKEY); return (Array.isArray(l) ? l : []).map((v) => { const h = v && readHw(v); if (!h) return null; const d = v.done; return Object.assign(h, { d: +v.d || 0 }, d && typeof d.g === "number" && typeof d.o === "number" ? { done: { d: +d.d || 0, g: d.g, o: d.o, w: +d.w || 0 } } : {}, v.sent && typeof v.sent.g === "number" ? { sent: { d: +v.sent.d || 0, g: v.sent.g, o: +v.sent.o || 0 } } : {}, +v.pr ? { pr: +v.pr } : {}); }).filter(Boolean); })();
 const saveHwList = () => store(HWKEY, HW), hwRun = (id) => { const v = fetchKey(HWRUN + id); return v && Array.isArray(v.items) && v.items.length ? v : null; };
 const hwStatus = (h) => { const v = hwRun(h.id); return !v ? (h.done ? "gone" : "new") : v.finished ? "done" : "going"; };
 function dropHw(id) { store(HWRUN + id, null); HW = HW.filter((x) => x.id !== id); saveHwList(); }
@@ -10838,7 +10908,7 @@ function hwOpen(h, again) {
     if (E) { if (v.reading && Date.now() - v.r0 >= E.read * 60000) { v.t0 = v.r0 + E.read * 60000; v.reading = false; } v.marked = []; } else v.t0 = Date.now() - (v.el || 0);
     begin(v); if (!E && S.marked[S.i]) showMarked(); return;
   }
-  const items = hwItems(h); if (again) { delete h.done; saveHwList(); }
+  const items = hwItems(h); if (again) { delete h.done; delete h.sent; saveHwList(); }
   if (E) begin({ skill: E.id, mode: E.id.startsWith("exam1") ? "mc" : "e2", exam: E, hw: h, items, limit: E.mins * 60000, reading: !!E.read, r0: Date.now() });
   else { const T = hwTopics(h), a = T.some((x) => x.mc), b = T.some((x) => x.e2); begin({ skill: "hw", mode: a && b ? "mix" : a ? "mc" : "e2", next: 3, hw: h, items }); }
 }
@@ -10851,9 +10921,9 @@ function openHwSheet(h) {
   hwNow = h; const st = h ? hwStatus(h) : "", E = h && hwExam(h);
   $("hwTitle").textContent = h ? h.t : "This homework link does not work"; $("hwSub").textContent = h ? `Homework${h.due ? `, ${late(h) ? "was due" : "due"} ${dueTxt(h)}` : ""}` : "";
   $("hwBody").innerHTML = !h ? `<p>Part of the link may be missing. Open it again from where your teacher posted it. If it still does not work, tell your teacher.</p>` : `<ul class="hwl">${hwList(h)}</ul>` +
-    (h.done ? `<p><b>You finished this on ${longD(h.done.d)}: ${h.done.g} out of ${h.done.o}.</b>${h.done.w ? ` ${count(h.done.w, "question")} still ${h.done.w === 1 ? "has" : "have"} a written answer to mark.` : ""}${st === "gone" ? " Your answers are no longer on this device." : ""}</p>` : st === "going" ? `<p>You have started this. Your answers so far are saved on this device.${E ? " The clock keeps running while it is closed, as in a real exam." : ""}</p>` : `<p>${E ? "Answers and solutions are at the end." : "You see the worked solution after each question."} You can stop and come back to it on this device. When you finish, save it as a PDF.</p>`);
+    (h.done ? `<p><b>You finished this on ${longD(h.done.d)}: ${h.done.g} out of ${h.done.o}.</b>${h.done.w ? ` ${count(h.done.w, "question")} still ${h.done.w === 1 ? "has" : "have"} a written answer to mark.` : ""}${st === "gone" ? " Your answers are no longer on this device." : ""}</p>` : st === "going" ? `<p>You have started this. Your answers so far are saved on this device.${E ? " The clock keeps running while it is closed, as in a real exam." : ""}</p>` : `<p>${E ? "Answers and solutions are at the end." : "You see the worked solution after each question."} You can stop and come back to it on this device. ${CL.form ? "When you finish, send your results to your teacher." : "When you finish, save it as a PDF."}</p>${h.pr ? `<p>You printed this on ${longD(h.pr)} to hand in.</p>` : ""}`);
   $("hwGo").classList.toggle("hide", !h || st === "gone"); $("hwGo").textContent = st === "done" ? "See my finished work" : st === "going" ? "Continue my homework" : "Start my homework";
-  $("hwAgain").classList.toggle("hide", !h || !h.done); $("hwAgain").textContent = "Do it again"; $("hwDrop").classList.toggle("hide", !h); $("hwDrop").textContent = "Remove this homework"; $("hwSheet").classList.add("on");
+  $("hwPaper").classList.toggle("hide", !h || !!h.done); $("hwAgain").classList.toggle("hide", !h || !h.done); $("hwAgain").textContent = "Do it again"; $("hwDrop").classList.toggle("hide", !h); $("hwDrop").textContent = "Remove this homework"; $("hwSheet").classList.add("on");
 }
 $("hwGo").onclick = () => { const h = hwNow; if (hwStatus(h) === "done" || meOK()) hwOpen(h); else { $("hwSheet").classList.remove("on"); openMe(() => hwOpen(h)); } };
 $("hwAgain").onclick = () => { if ($("hwAgain").textContent === "Do it again" && hwRun(hwNow.id)) $("hwAgain").textContent = "Tap again: this replaces your finished answers"; else hwOpen(hwNow, true); };
@@ -10862,7 +10932,7 @@ $("hwDrop").onclick = () => { if ($("hwDrop").textContent === "Remove this homew
 function renderHw() {
   const todo = HW.filter((h) => !h.done).sort((a, b) => (a.due || "9").localeCompare(b.due || "9") || b.d - a.d), done = HW.filter((h) => h.done).sort((a, b) => b.done.d - a.done.d).slice(0, 3);
   const card = (h) => { const v = h.done ? null : hwRun(h.id), T = hwExam(h) ? hwExam(h).name : count(hwTopics(h).reduce((a, x) => a + x.mc + x.e2, 0), "question");
-    return `<button class="skill ${h.done ? "" : "resume"}" data-hw="${h.id}"><div class="row"><span class="code">${h.done ? "Homework finished" : "Homework"}</span>${h.done ? `<span class="pill">${h.done.g} / ${h.done.o}</span>` : h.due ? `<span class="pill">${late(h) ? "Was due" : "Due"} ${dstr(h.due + "T12:00")}</span>` : ""}</div><h3>${esc(h.t)}</h3><p>${h.done ? (h.done.w ? `${count(h.done.w, "question")} to mark. ` : "") + "Open it to review your answers or save it as a PDF." : v ? `Started. ${hwExam(h) ? "The clock is running." : `Question ${v.i + 1} of ${v.items.length}.`}` : T + "."}</p></button>`; };
+    return `<button class="skill ${h.done ? "" : "resume"}" data-hw="${h.id}"><div class="row"><span class="code">${h.done ? "Homework finished" : "Homework"}</span>${h.done ? `<span class="pill">${h.done.g} / ${h.done.o}</span>` : h.due ? `<span class="pill">${late(h) ? "Was due" : "Due"} ${dstr(h.due + "T12:00")}</span>` : ""}</div><h3>${esc(h.t)}</h3><p>${h.done ? (h.done.w ? `${count(h.done.w, "question")} to mark. ` : "") + (CL.form && !h.sent ? "Not sent to your teacher yet. Open it to send it." : "Open it to review your answers or save it as a PDF.") : v ? `Started. ${hwExam(h) ? "The clock is running." : `Question ${v.i + 1} of ${v.items.length}.`}` : T + "."}${!h.done && h.pr ? " Printed to hand in." : ""}</p></button>`; };
   $("hwBox").innerHTML = todo.length || done.length ? `<div class="unit">Your homework</div><div class="grid">${todo.concat(done).map(card).join("")}</div>` : "";
 }
 $("hwBox").addEventListener("click", (e) => { const b = e.target.closest("[data-hw]"); if (b) openHwSheet(HW.find((h) => h.id === b.dataset.hw)); });
@@ -10887,7 +10957,7 @@ function teachSum() {
   $("tTopics").classList.toggle("hide", tKind !== "topics"); $("tExamW").classList.toggle("hide", tKind !== "exam");
   AREAIDS.forEach((ar) => { const [x, y] = n(P.filter((s) => s.area === ar)); $("tTopics").querySelector(`[data-ta="${ar}"] .cnt`).textContent = x + y ? count(x + y, "question") : ""; });
   $("tSum").innerHTML = tKind === "exam" ? "" : P.length ? `<b>${hwCount(a, b)}</b> from ${count(P.length, "topic")}. About ${Math.round(a * 2.25 + b * 6)} minutes at exam pace.` : "No questions chosen yet. Open an area and choose how many of each.";
-  $("tOwnP").textContent = tOwn ? "Each student gets their own numbers, so answers cannot be copied." : "Every student gets the same questions, so you can print them with solutions and go through them in class.";
+  $("tOwnP").textContent = tOwn ? "Each student gets their own numbers online, so answers cannot be copied. Printed copies are the same for everyone, so you can mark them." : "Every student gets the same questions, so you can print them with solutions and go through them in class.";
   $("tOut").classList.add("hide"); $("tMsg").textContent = "";
 }
 const newId = () => { const a = new Uint32Array(2); crypto.getRandomValues(a); return (a[0].toString(36) + a[1].toString(36)).slice(0, 9).padEnd(6, "x"); };
@@ -10902,7 +10972,7 @@ async function copyLink(h, b) {
   let ok = false; try { await navigator.clipboard.writeText(hwLink(h)); ok = true; } catch (e) { const i = document.createElement("textarea"); i.value = hwLink(h); i.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(i); i.select(); try { ok = document.execCommand("copy"); } catch (x) {} i.remove(); }
   const was = "Copy link"; b.textContent = ok ? "Copied" : "Select the link and copy it"; setTimeout(() => { b.textContent = was; }, 2500);
 }
-const printHw = (h) => printSheet(h.q, hwItems(h), h);
+const printHw = (h) => printSheet(h.q, hwItems(h, true), h);   // paper questions are the same for everyone
 $("tCopy").onclick = () => copyLink(tNow, $("tCopy")); $("tPrint").onclick = () => printHw(tNow); $("tLink").onclick = () => $("tLink").select();
 function renderMade() {
   $("tMade").innerHTML = MADE.length ? MADE.map((h) => `<div class="tmr" data-made="${h.id}"><div><b>${esc(h.t)}</b><span>${h.due ? `Due ${dueTxt(h)}. ` : ""}${hwExam(h) ? hwExam(h).name : hwTopics(h).map((x) => (isMix(x.id) ? "Mixed " + G.AREAS[mixOf(x.id).area].name : SK.find((s) => s.id === x.id).code)).join(", ")}. ${h.own ? "Own numbers" : "Same questions"}.</span></div><div class="tmb"><button class="simbtn" data-mb="copy">Copy link</button><button class="simbtn line" data-mb="print">Print</button><button class="melink" data-mb="drop">Remove</button></div></div>`).join("") : `<p class="tnote">Links you make are listed here, on this device, so you can copy or print them again.</p>`;
@@ -10912,13 +10982,167 @@ $("tMade").addEventListener("click", (e) => { const b = e.target.closest("[data-
 $("tTopics").addEventListener("change", (e) => { const s = e.target.closest("[data-tq]"); if (!s) return; const x = tq[s.dataset.tq] = tq[s.dataset.tq] || { mc: 0, e2: 0 }; x[s.dataset.tm] = +s.value; teachSum(); });
 $("teach").addEventListener("click", (e) => { const k = e.target.closest("[data-tk],[data-to]"); if (!k) return; if (k.dataset.tk) tKind = k.dataset.tk; else tOwn = +k.dataset.to; teachSum(); });
 ["tTitle", "tDue", "tExam"].forEach((id) => $(id).addEventListener("input", () => { $("tOut").classList.add("hide"); $("tMsg").textContent = ""; }));
-function fillClassForm() { $("cYear").value = CL.year; $("cClasses").value = CL.classes.join(", "); $("cTeachers").value = CL.teachers.join(", "); $("cMsg").textContent = ""; }
+function fillClassForm() { $("cYear").value = CL.year; $("cClasses").value = CL.classes.join(", "); $("cTeachers").value = CL.teachers.join(", "); $("cForm").value = CL.form || ""; formTry(); $("cMsg").textContent = ""; }
+/* what is wrong with the form link, or "" */
+function formWrong(v) { if (!v.trim()) return ""; const f = readForm(v); if (!f) return "That is not a pre-filled link from Microsoft Forms. It starts with https://forms.office.com or https://forms.cloud.microsoft and is quite long."; const m = formMiss(f); return m.length ? `The form link is missing ${m.join(", ")}. In the form's pre-filled link page, type each of the eight words as the answer to its question, then copy the link again.` : ""; }
+function formTry() { const v = $("cForm").value, ok = v.trim() && !formWrong(v); $("cTry").classList.toggle("hide", !ok); if (ok) $("cTry").href = formFor({ id: "test1", t: "Test homework", due: "" }, { n: "Test Student", c: CL.classes[0], t: CL.teachers[0] }, "F", 3, 4, "Reading a boxplot 1/2; Fences and outliers 2/2", readForm(v)); }
+$("cForm").oninput = () => { formTry(); $("cMsg").textContent = $("cForm").value.trim() ? formWrong($("cForm").value) || "The form link looks right. Try it, then save classes.txt." : ""; };
 $("cSave").onclick = () => {
-  const L = readClasses(`Year: ${clean($("cYear").value, 10)}\nClasses: ${$("cClasses").value.replace(/[\n;]/g, ",")}\nTeachers: ${$("cTeachers").value.replace(/[\n;]/g, ",")}`);
+  const bad = formWrong($("cForm").value); if (bad) { $("cMsg").textContent = bad; $("cForm").focus(); return; }
+  const L = readClasses(`Year: ${clean($("cYear").value, 10)}\nClasses: ${$("cClasses").value.replace(/[\n;]/g, ",")}\nTeachers: ${$("cTeachers").value.replace(/[\n;]/g, ",")}\nForm: ${$("cForm").value.trim()}`);
   if (!L || !L.year) { $("cMsg").textContent = "Fill in the year, at least one class and at least one teacher, with commas between them."; return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([classText(L)], { type: "text/plain" })); a.download = "classes.txt"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   $("cMsg").textContent = "Saved to your downloads. Upload classes.txt to GitHub, in the same place as index.html. Students see the new list the next time they open the app.";
 };
+/* ---------- collecting homework results ----------
+   The app sends nothing. "Send to my teacher" opens the school's Microsoft form with the answers filled in (CL.form, from classes.txt), and the student
+   presses Submit there. The teacher results page (index.html#teacher-results) reads the form's Excel file in the browser and does not keep it.
+   Marks typed in from paper stay on the teacher's device (gmep_paper_v1) and can be added to the form too. Class lists: gmep_lists_v1. */
+const PPKEY = "gmep_paper_v1", LSKEY = "gmep_lists_v1";
+const flat = (s) => String(s === undefined || s === null ? "" : s).toLowerCase().normalize("NFD").replace(/[^a-z0-9/]/g, "");
+/* marks by skill, for the form: key skills, or topics or areas when there would be more than 12 */
+function skillText(rows) {
+  const ways = [(q) => (topicOf(q.skill, q.kind === "e2" ? "e2" : "mc", q.type) || { name: skillName(q.skill) }).name, (q) => skillName(q.skill), (q) => G.AREAS[SK.find((s) => s.id === q.skill).area].name]; let m;
+  for (const f of ways) { m = new Map(); rows.forEach(({ q, g, o }) => { const k = f(q).replace(/;/g, ","), v = m.get(k) || [0, 0]; m.set(k, [v[0] + g, v[1] + o]); }); if (m.size <= 12) break; }
+  return [...m].map(([k, [g, o]]) => `${k} ${g}/${o}`).join("; ");
+}
+const readSkills = (t) => String(t || "").split(";").map((x) => x.trim().match(/^(.+?)\s+(\d{1,3})\s*\/\s*(\d{1,3})$/)).filter((m) => m && +m[3] && +m[2] <= +m[3]).map((m) => [m[1], +m[2], +m[3]]);
+/* The result code is the homework id, its due date, F (form) or P (paper), and a check that changes when a mark is edited. It catches casual edits only. */
+function checkOf(id, due, kind, g, o, sk) { let a = 7, b = 3; for (const c of [id, due, kind, +g, +o, flat(sk)].join("|")) { a = (a * 31 + c.charCodeAt(0)) % 2147483647; b = (b * 37 + c.charCodeAt(0)) % 1000003; } return ((a % 60466176) + b).toString(36).slice(-5).padStart(5, "0"); }
+const codeOf = (h, kind, g, o, sk) => { const d = h.due ? h.due.slice(2).replace(/-/g, "") : "0"; return `${h.id}-${d}-${kind}-${checkOf(h.id, d, kind, g, o, sk)}`; };
+function readCode(c) { const m = String(c || "").trim().match(/^([a-z0-9]{4,16})-(\d{6}|0)-([FP])-([a-z0-9]{5})$/i); if (!m) return null; const d = m[2], due = d === "0" ? "" : `20${d.slice(0, 2)}-${d.slice(2, 4)}-${d.slice(4)}`; return { id: m[1], d, due: DUE.test(due) ? due : "", kind: m[3].toUpperCase(), ck: m[4].toLowerCase() }; }
+const formFor = (h, who, kind, g, o, sk, link) => fillForm(link || CL.form, { NAME: who.n, CLASS: who.c, TEACHER: who.t, HOMEWORK: h.t, SCORE: g, OUTOF: o, SKILLS: sk, CODE: codeOf(h, kind, g, o, sk) });
+
+/* student: the box on the results page */
+function renderSend() {
+  const on = !!(S && S.hw && S.finished && CL.form); $("sendBox").classList.toggle("hide", !on); if (!on) return;
+  const wait = S.items.some((_, i) => unmarked(i)), h = HW.find((x) => x.id === S.hw.id) || S.hw, [g, o] = totals(), a = $("sendBtn"), s = h.sent, same = s && s.g === g && s.o === o, ready = !wait && meOK();
+  $("sendP").textContent = wait ? "Mark your written answers below first. Then you can send your results." : !meOK() ? "Add your name, class and teacher first." : same ? `You opened the form on ${longD(s.d)}. If you did not press Submit there, open it again.` : (s ? "Your marks have changed since you opened the form, so send them again. " : "") + "This opens your school's Microsoft form with your results filled in. Check it, then press Submit. Your teacher gets nothing until you do.";
+  a.classList.toggle("off", !ready); a.classList.toggle("line", !!same); a.textContent = same ? "Open the form again" : "Send to my teacher";
+  if (ready) { const rows = S.items.map((q, i) => { const [x, y] = itemScore(q, S.marked[i]); return { q, g: x, o: y }; }); a.href = formFor(h, { n: ME.n, c: meClass(ME), t: ME.t }, "F", g, o, skillText(rows)); a.removeAttribute("aria-disabled"); } else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); }
+}
+$("sendBtn").onclick = () => { if (!$("sendBtn").getAttribute("href")) return; const h = HW.find((x) => x.id === S.hw.id), [g, o] = totals(); if (h) { h.sent = { d: Date.now(), g, o }; saveHwList(); } setTimeout(renderSend, 0); };
+/* student: a paper copy to hand in. Everyone gets the same paper questions, even when the online ones differ, so the teacher can print the answers. */
+function printPaper(h) { h.pr = Date.now(); saveHwList(); renderHw(); $("hwSheet").classList.remove("on"); printSheet(h.q, hwItems(h, true), h, { who: ME, part: "q" }); }
+$("hwPaper").onclick = () => { const h = hwNow; if (meOK()) printPaper(h); else { $("hwSheet").classList.remove("on"); openMe(() => printPaper(h)); } };
+
+/* ---------- teacher results page ---------- */
+let XR = [], xNote = "", rF = { c: "", t: "", h: "", o: "low" }, pNow = null;
+let PP = (() => { const l = fetchKey(PPKEY); return (Array.isArray(l) ? l : []).filter((e) => e && typeof e === "object" && /^[a-z0-9]{4,16}$/i.test(e.id) && +e.o > 0 && +e.g >= 0 && +e.g <= +e.o).map((e) => ({ id: e.id, hw: clean(e.hw, 80), due: DUE.test(e.due || "") ? e.due : "", n: clean(e.n, 60), c: clean(e.c, 50), t: clean(e.t, 40), g: +e.g, o: +e.o, sk: clean(e.sk, 1500), m: Array.isArray(e.m) ? e.m.map((x) => (typeof x === "number" ? x : null)) : null, d: +e.d || 0, sent: +e.sent || 0 })); })();
+let LS = (() => { const v = fetchKey(LSKEY), o = {}; if (v && typeof v === "object") for (const k of Object.keys(v)) if (Array.isArray(v[k])) o[clean(k, 40)] = v[k].map((x) => clean(x, 60)).filter(Boolean).slice(0, 60); return o; })();
+const savePP = () => store(PPKEY, PP);
+/* Excel files are zipped XML. This reads the text of every sheet, with nothing loaded from outside. */
+async function readXlsx(buf) {
+  const D = new DataView(buf), B = new Uint8Array(buf); let e = buf.byteLength - 22; while (e >= 0 && D.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error("not a zip");
+  const F = {}; let p = D.getUint32(e + 16, true); for (let i = D.getUint16(e + 10, true); i > 0; i--) { const n = D.getUint16(p + 28, true); F[new TextDecoder().decode(B.subarray(p + 46, p + 46 + n))] = [D.getUint16(p + 10, true), D.getUint32(p + 20, true), D.getUint32(p + 42, true)]; p += 46 + n + D.getUint16(p + 30, true) + D.getUint16(p + 32, true); }
+  const get = async (k) => { const [how, size, at] = F[k], s = at + 30 + D.getUint16(at + 26, true) + D.getUint16(at + 28, true), z = B.subarray(s, s + size); return new DOMParser().parseFromString(how ? await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text() : new TextDecoder().decode(z), "text/xml"); };
+  const all = (n, t) => [...n.getElementsByTagNameNS("*", t)], text = (n) => all(n, "t").filter((t) => t.parentNode.localName !== "rPh").map((t) => t.textContent).join("");
+  const SS = F["xl/sharedStrings.xml"] ? all(await get("xl/sharedStrings.xml"), "si").map(text) : [], out = [];
+  for (const k of Object.keys(F).filter((x) => /^xl\/worksheets\/[^/]+\.xml$/.test(x)).sort()) out.push(all(await get(k), "row").map((r) => { const a = []; all(r, "c").forEach((c, i) => { const ref = (c.getAttribute("r") || "").match(/^[A-Z]+/), j = ref ? [...ref[0]].reduce((x, l) => x * 26 + l.charCodeAt(0) - 64, 0) - 1 : i, t = c.getAttribute("t"), v = all(c, "v")[0]; a[j] = t === "s" ? SS[+v.textContent] : t === "inlineStr" ? text(c) : v ? (t && t !== "n" ? v.textContent : +v.textContent) : ""; }); return a; }));
+  return out;
+}
+/* Excel keeps a date as days since 1900, in the local time of the form */
+const xlDate = (v) => { if (typeof v === "number" && v > 40000 && v < 80000) { const u = new Date(Math.round((v - 25569) * 864e5)); return new Date(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate(), u.getUTCHours(), u.getUTCMinutes()).getTime(); } return Date.parse(v) || 0; };
+const COLS = { n: ["studentname"], c: ["class"], t: ["teacher"], hw: ["homework"], g: ["score"], o: ["outof"], sk: ["marksbyskill"], k: ["resultcode"] }, COLN = { n: "Student name", c: "Class", t: "Teacher", hw: "Homework", g: "Score", o: "Out of", sk: "Marks by skill", k: "Result code" };
+function readRows(sheets) {
+  let best = null; for (const s of sheets) s.slice(0, 5).forEach((r, i) => { const H = Array.from(r, flat), at = {}; for (const k in COLS) { const j = H.findIndex((x) => COLS[k].includes(x)); if (j >= 0) at[k] = j; } if (!best || Object.keys(at).length > Object.keys(best.at).length) best = { s, i, at, H }; });
+  const miss = Object.keys(COLS).filter((k) => !best || best.at[k] === undefined); if (miss.length) throw new Error(miss.length > 5 ? "This does not look like the homework form's Excel file." : `The file has no column called ${miss.map((k) => `"${COLN[k]}"`).join(" or ")}. Check the question titles in the form.`);
+  const { s, i, at, H } = best, acct = H.indexOf("name"), when = H.indexOf("completiontime"), L = []; let skip = 0;
+  for (const r of s.slice(i + 1)) {
+    const v = (k) => r[at[k]], n = clean(v("n"), 60), g = Number(v("g")), o = Number(v("o")); if (!r.some((x) => x !== undefined && x !== "")) continue;
+    if (!n || v("g") === "" || v("g") === undefined || !(o > 0) || !(g >= 0) || g > o) { skip++; continue; }
+    const C = readCode(v("k")), sk = String(v("sk") || ""), a = acct >= 0 ? clean(r[acct], 60) : "", kind = C ? C.kind : "F";
+    L.push({ kind, n, c: clean(v("c"), 50), t: clean(v("t"), 40), hw: clean(v("hw"), 80), id: C ? C.id : "x" + flat(v("hw")), due: C ? C.due : "", g, o, sk: readSkills(sk), d: when >= 0 ? xlDate(r[when]) : 0, acct: kind === "P" || /^anonymous$/i.test(a) ? "" : a, bad: !C || C.ck !== checkOf(C.id, C.d, C.kind, g, o, sk) });
+  }
+  return { L, skip };
+}
+/* names: "LEE, Samuel" and "Sam Lee" are the same person if the last names match and one first name starts with the other */
+const words = (s) => { const p = String(s).split(","); return (p.length === 2 ? p[1] + " " + p[0] : String(s)).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").split(/[^a-z]+/).filter(Boolean); };
+const sameName = (a, b) => { const x = words(a), y = words(b); if (!x.length || !y.length) return false; if (x.join("") === y.join("")) return true; if (x.length < 2 || y.length < 2) return false; const f = x[0], g = y[0]; return x[x.length - 1] === y[y.length - 1] && (f.startsWith(g) || g.startsWith(f)); };
+const listFor = (c) => LS[c] || [];
+function person(r) { const l = listFor(r.c), hit = (n) => { if (!n) return ""; const e = l.find((x) => words(x).join("") === words(n).join("")); if (e) return e; const m = l.filter((x) => sameName(x, n)); return m.length === 1 ? m[0] : ""; }; return hit(r.acct) || hit(r.n) || r.n; }
+/* every result, one for each student and homework: the latest, with how many tries and the first score */
+function allResults() {
+  const dev = PP.map((e) => ({ kind: "P", n: e.n, c: e.c, t: e.t, hw: e.hw, id: e.id, due: e.due, g: e.g, o: e.o, sk: readSkills(e.sk), d: e.d, acct: "", bad: false })), key = (r) => [r.id, words(person(r)).join(""), r.c].join("|"), mine = new Set(dev.map(key));
+  const M = new Map(); XR.filter((r) => !(r.kind === "P" && mine.has(key(r)))).concat(dev).sort((a, b) => a.d - b.d).forEach((r) => { const k = key(r), w = M.get(k); M.set(k, Object.assign({}, r, { p: person(r), tries: w ? w.tries + 1 : 1, first: w ? w.first : [r.g, r.o] })); });
+  return [...M.values()];
+}
+const hwNames = (R) => { const m = new Map(); MADE.forEach((h) => m.set(h.id, { id: h.id, t: h.t, due: h.due, d: h.d })); R.forEach((r) => { const v = m.get(r.id); if (!v) m.set(r.id, { id: r.id, t: r.hw, due: r.due, d: r.d }); }); const at = (h) => (h.due ? new Date(h.due + "T12:00").getTime() : h.d); return [...m.values()].sort((a, b) => at(b) - at(a)); };
+const optList = (l, v) => l.map(([x, t]) => `<option value="${esc(x)}"${x === v ? " selected" : ""}>${esc(t)}</option>`).join("");
+const chip = (g, o) => `<span class="rc ${g / o >= .75 ? "g" : g / o >= .5 ? "half" : "b"}">${g}/${o}</span>`;
+function renderRes() {
+  const R = allResults(), H = hwNames(R), cs = [...new Set(CL.classes.concat(OTHER, R.map((r) => r.c)))], ts = [...new Set(CL.teachers.concat(R.map((r) => r.t)))];
+  if (rF.h !== "*" && !H.some((h) => h.id === rF.h)) rF.h = (H.find((h) => R.some((r) => r.id === h.id)) || H[0] || { id: "*" }).id;
+  $("rHw").innerHTML = optList([["*", "All homework"]].concat(H.map((h) => [h.id, h.t + (h.due ? ` (due ${dstr(h.due + "T12:00")})` : "")])), rF.h); $("rClass").innerHTML = optList([["", "All classes"]].concat(cs.map((c) => [c, c])), rF.c); $("rTeach").innerHTML = optList([["", "All teachers"]].concat(ts.map((t) => [t, t])), rF.t); $("rOrder").value = rF.o;
+  $("rNote").textContent = xNote; const L = R.filter((r) => (!rF.c || r.c === rF.c) && (!rF.t || r.t === rF.t)), V = $("rView");
+  const last = (n) => { const w = words(n); return w.slice(-1).concat(w).join(" "); }, name = (r) => `<th scope="row">${esc(r.p)}${rF.c ? "" : `<small>${esc(r.c)}</small>`}</th>`, sort = (l, f) => l.sort((a, b) => (rF.o === "name" ? 0 : f(a) - f(b)) || last(a.p).localeCompare(last(b.p)));
+  if (rF.h === "*") {
+    const ids = H.filter((h) => L.some((r) => r.id === h.id)).reverse(), P = new Map(); L.forEach((r) => { const k = words(r.p).join("") + "|" + r.c; if (!P.has(k)) P.set(k, { p: r.p, c: r.c, by: {}, g: 0, o: 0 }); const x = P.get(k); x.by[r.id] = r; x.g += r.g; x.o += r.o; });
+    if (!rF.t) (rF.c ? [rF.c] : Object.keys(LS)).forEach((c) => listFor(c).forEach((n) => { const k = words(n).join("") + "|" + c; if (!P.has(k)) P.set(k, { p: n, c, by: {}, g: 0, o: 0 }); }));
+    V.innerHTML = !ids.length ? `<p class="tnote">No results yet for this choice.</p>` : `<div class="rscroll" tabindex="0" aria-label="Results for all homework"><table class="rt"><thead><tr><th>Student</th><th>Overall</th>${ids.map((h) => `<th>${esc(h.t)}</th>`).join("")}</tr></thead><tbody>${sort([...P.values()], (x) => (x.o ? x.g / x.o : -1)).map((x) => `<tr>${name(x)}<td><b>${x.o ? Math.round(100 * x.g / x.o) + "%" : ""}</b></td>${ids.map((h) => `<td>${x.by[h.id] ? chip(x.by[h.id].g, x.by[h.id].o) : '<span class="rc x">None</span>'}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p>"None" means no result has come in for that homework. Overall counts only homework that was handed in.</p>`; return;
+  }
+  const h = H.find((x) => x.id === rF.h), D = sort(L.filter((r) => r.id === rF.h), (r) => r.g / r.o), names = [...new Set(D.flatMap((r) => r.sk.map((s) => s[0])))], sk = names.map((n) => { let g = 0, o = 0; D.forEach((r) => r.sk.forEach((s) => { if (s[0] === n) { g += s[1]; o += s[2]; } })); return { n, g, o, p: Math.round(100 * g / o) }; }).sort((a, b) => a.p - b.p);
+  const lists = (rF.c ? [rF.c] : Object.keys(LS)).filter((c) => listFor(c).length), out = lists.flatMap((c) => { const got = new Set(D.filter((r) => r.c === c).map((r) => words(r.p).join(""))); return listFor(c).filter((n) => !got.has(words(n).join(""))).map((n) => n + (rF.c ? "" : ` (${c})`)); }), tot = lists.reduce((a, c) => a + listFor(c).length, 0);
+  const tag = (t) => ` <span class="rtag">${t}</span>`, odd = (r) => (r.bad ? tag("Marks do not match the result code") : "") + (r.acct && !words(r.acct).some((w) => w.length > 1 && words(r.n).includes(w)) ? tag("Signed in as " + esc(r.acct)) : "");
+  const missing = rF.t && !rF.c ? "" : tot ? `<div class="rmiss"><b>Not handed in: ${out.length} of ${tot}</b><p>${out.length ? out.map(esc).join(", ") : "Everyone on the class list has handed this in."}</p></div>` : `<p>To see who has not handed in, add a class list below.</p>`;
+  V.innerHTML = !D.length ? `<p class="tnote">No results yet for this homework${rF.c ? " in " + esc(rF.c) : ""}. ${XR.length ? "" : "Open the Excel file, or add marks from paper."}</p>${h && tot ? missing : ""}` : `<div class="rfig"><div><b>${D.length}</b>handed in</div><div><b>${Math.round(100 * D.reduce((a, r) => a + r.g / r.o, 0) / D.length)}%</b>class average</div><div><b>${D.filter((r) => r.g / r.o < .5).length}</b>under half marks</div></div>` +
+    (sk.length ? `<h3>Weakest skills first</h3><div class="rbars">${sk.slice(0, 6).map((s) => `<div><span>${esc(s.n)}</span><i><u style="width:${s.p}%"></u></i><b>${s.p}%</b></div>`).join("")}</div>` : "") +
+    `<div class="rscroll" tabindex="0" aria-label="Results for this homework"><table class="rt"><thead><tr><th>Student</th><th>Score</th><th class="w">Handed in</th>${names.map((n) => `<th>${esc(n)}</th>`).join("")}</tr></thead><tbody>${D.map((r) => `<tr>${name(r)}<td>${chip(r.g, r.o)}</td><td class="w">${r.kind === "P" ? "On paper" : (r.d ? dstr(r.d) : "By form") + (h.due && r.d > new Date(h.due + "T23:59:59").getTime() ? ", late" : "")}${r.tries > 1 ? `, ${r.tries} tries, first ${r.first[0]}/${r.first[1]}` : ""}${odd(r)}</td>${names.map((n) => { const s = r.sk.find((x) => x[0] === n); return `<td>${s ? chip(s[1], s[2]) : ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>` + missing;
+}
+$("rFile").onchange = async () => {
+  const f = $("rFile").files[0]; $("rFile").value = ""; if (!f) return;
+  try {
+    if (f.size > 2e7) throw new Error("That file is too large."); if (!window.DecompressionStream) throw new Error("This browser is too old to open the file. Use an up-to-date Chrome, Edge or Safari.");
+    let sh; try { sh = await readXlsx(await f.arrayBuffer()); } catch (e) { throw new Error("That is not an Excel file (.xlsx)."); }
+    const { L, skip } = readRows(sh); XR = L; xNote = `${count(L.length, "response")} read from ${f.name}.${skip ? ` ${count(skip, "row")} left out because the name or marks could not be read.` : ""}`; rF.h = L.length ? L.reduce((a, b) => (b.d >= a.d ? b : a)).id : rF.h; renderRes();
+  } catch (e) { $("rNote").textContent = e.message; }
+};
+$("rOpen").onclick = () => $("rFile").click();
+[["rHw", "h"], ["rClass", "c"], ["rTeach", "t"], ["rOrder", "o"]].forEach(([id, k]) => { $(id).onchange = () => { rF[k] = $(id).value; renderRes(); }; });
+
+/* marks from paper */
+const pRow = (h) => { let a = 0, b = 0; return hwItems(h, true).map((q) => ({ q, o: q.kind === "e2" ? q.marks : 1, l: q.kind === "e2" ? "Exam 2 Q" + ++b : "Exam 1 Q" + ++a })); };
+let pRows = [], pEdit = null;
+function renderPaper(keep) {
+  const was = keep && pNow ? pNow.id : pNow && MADE.includes(pNow) ? pNow.id : ""; pNow = MADE.find((h) => h.id === was) || MADE[0] || null;
+  $("pHw").innerHTML = MADE.length ? optList(MADE.map((h) => [h.id, h.t]), pNow.id) : `<option value="">No homework on this device yet</option>`;
+  const c = $("pClass").value || rF.c, t = $("pTeach").value || rF.t; $("pClass").innerHTML = optList([["", "Choose one"]].concat(CL.classes.concat(OTHER).map((x) => [x, x])), c); $("pTeach").innerHTML = optList([["", "Choose one"]].concat(CL.teachers.concat(OTHER).map((x) => [x, x])), t);
+  pRows = pNow ? pRow(pNow) : []; $("pGrid").innerHTML = pRows.map((r, i) => `<label>${r.l}<span><input data-pm="${i}" inputmode="decimal" maxlength="4" autocomplete="off">/${r.o}</span></label>`).join("");
+  $("pBody").classList.toggle("hide", !pNow); pEdit = null; $("pSave").textContent = "Save marks"; pNames(); pSum(); renderPP();
+}
+const pNames = () => { $("pNames").innerHTML = listFor($("pClass").value).map((n) => `<option value="${esc(n)}">`).join(""); };
+const pIn = () => [...$("pGrid").querySelectorAll("input")];
+function pRead() { const m = pIn().map((x) => x.value.trim()), bad = m.findIndex((v, i) => v !== "" && !(/^\d+(\.5)?$/.test(v) && +v <= pRows[i].o)); return { m, bad, any: m.some((v) => v !== ""), full: m.every((v) => v !== ""), g: m.reduce((a, v) => a + (+v || 0), 0), o: pRows.reduce((a, r) => a + r.o, 0) }; }
+function pSum() { const x = pRead(), t = $("pTotal"); t.disabled = x.any; pIn().forEach((e, i) => e.classList.toggle("bad", i === x.bad)); $("pOut").textContent = x.any ? `Total: ${x.g} out of ${x.o}` : `out of ${x.o}`; }
+$("pGrid").addEventListener("input", (e) => { pSum(); const i = +e.target.dataset.pm, v = e.target.value; if (v && pRows[i].o < 10 && /^\d$/.test(v) && +v <= pRows[i].o && pRows[i].o === 1) { const n = pIn()[i + 1]; if (n) n.focus(); else $("pSave").focus(); } });
+$("pGrid").addEventListener("keydown", (e) => { if (e.key !== "Enter") return; const n = pIn()[+e.target.dataset.pm + 1]; if (n) n.focus(); else $("pSave").focus(); });
+$("pFill").onclick = () => { pIn().forEach((x, i) => { if (x.value.trim() === "") x.value = pRows[i].o; }); $("pTotal").value = ""; pSum(); };
+$("pHw").onchange = () => { pNow = MADE.find((h) => h.id === $("pHw").value); $("pMsg").textContent = ""; renderPaper(true); }; $("pClass").onchange = pNames;
+$("pLink").oninput = () => { const v = $("pLink").value, i = v.indexOf("#hw="); $("pMsg").textContent = ""; $("pMsg").classList.remove("yes"); if (!v.trim()) return; const h = i >= 0 && parseHw(v.slice(i).trim()); if (!h) { $("pMsg").textContent = "That is not a homework link."; return; } h.d = Date.now(); pNow = MADE.find((x) => x.id === h.id); if (!pNow) { pNow = h; MADE = [h].concat(MADE).slice(0, 40); store(HWMADE, MADE); renderMade(); } $("pLink").value = ""; renderPaper(true); renderRes(); };
+$("pSol").onclick = () => { if (pNow) printSheet(pNow.q, hwItems(pNow, true), pNow, { part: "s" }); };
+$("pForm").onsubmit = (e) => {
+  e.preventDefault(); if (!pNow) return; $("pMsg").classList.remove("yes"); const n = clean($("pName").value, 60), c = $("pClass").value, t = $("pTeach").value, x = pRead(), tv = $("pTotal").value.trim(), T = !x.any && /^\d+(\.5)?$/.test(tv) && +tv <= x.o ? +tv : null;
+  const bad = !c ? ["Choose the class.", "pClass"] : !t ? ["Choose the teacher.", "pTeach"] : !n ? ["Add the student's name.", "pName"] : x.bad >= 0 ? [`${pRows[x.bad].l} is out of ${pRows[x.bad].o}.`] : x.any && !x.full ? ["Some questions have no mark. Type 0, or use the button to give the blanks full marks."] : !x.any && T === null ? [`Add a mark for each question, or a total out of ${x.o}.`] : null;
+  if (bad) { $("pMsg").textContent = bad[0]; (bad[1] ? $(bad[1]) : pIn()[x.bad >= 0 ? x.bad : x.m.indexOf("")] || $("pTotal")).focus(); return; }
+  const m = x.any ? x.m.map(Number) : null, E = { id: pNow.id, hw: pNow.t, due: pNow.due, n, c, t, g: m ? x.g : T, o: x.o, sk: m ? skillText(pRows.map((r, i) => ({ q: r.q, g: m[i], o: r.o }))) : "", m, d: Date.now(), sent: 0 };
+  const same = PP.find((y) => y !== pEdit && y.id === E.id && y.c === c && words(y.n).join("") === words(n).join("")); PP = PP.filter((y) => y !== pEdit && y !== same); PP.unshift(E); const kept = savePP(); pEdit = null; $("pSave").textContent = "Save marks";
+  pIn().forEach((y) => { y.value = ""; }); $("pTotal").value = ""; $("pName").value = ""; pSum(); rF.h = E.id; if (rF.c && rF.c !== c) rF.c = c; if (rF.t && rF.t !== t) rF.t = ""; renderPP(); renderRes(); $("pMsg").classList.toggle("yes", kept); $("pMsg").textContent = kept ? `Saved: ${n}, ${E.g} out of ${E.o}.` : "This browser would not save the marks. They stay here until you close the page."; $("pName").focus();
+};
+function renderPP() {
+  const l = pNow ? PP.filter((e) => e.id === pNow.id) : []; $("pList").innerHTML = l.length ? `<div class="fld">Paper marks saved for this homework</div>` + l.map((e) => `<div class="tmr" data-pp="${PP.indexOf(e)}"><div><b>${esc(e.n)}: ${e.g}/${e.o}</b><span>${esc(e.c)}, ${esc(e.t)}.${CL.form ? (e.sent ? " Form opened " + dstr(e.sent) + "." : " Not in the shared Excel file yet.") : ""}</span></div><div class="tmb">${CL.form ? `<a class="simbtn line" target="_blank" rel="noopener" data-pb="send" href="${esc(formFor({ id: e.id, t: e.hw, due: e.due }, e, "P", e.g, e.o, e.sk))}">Add to the form</a>` : ""}<button type="button" class="melink" data-pb="edit">Change</button><button type="button" class="melink" data-pb="drop">Remove</button></div></div>`).join("") : "";
+}
+$("pList").addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-pb]"); if (!b) return; const e = PP[+b.closest("[data-pp]").dataset.pp];
+  if (b.dataset.pb === "send") { e.sent = Date.now(); savePP(); setTimeout(renderPP, 0); return; }
+  if (b.dataset.pb === "drop") { if (b.textContent === "Remove") { b.textContent = "Tap again to remove"; return; } PP = PP.filter((x) => x !== e); savePP(); if (pEdit === e) pEdit = null; renderPP(); renderRes(); return; }
+  pEdit = e; $("pName").value = e.n; $("pClass").value = CL.classes.includes(e.c) ? e.c : OTHER; $("pTeach").value = e.t; pIn().forEach((x, i) => { x.value = e.m && typeof e.m[i] === "number" ? e.m[i] : ""; }); $("pTotal").value = e.m ? "" : e.g; $("pSave").textContent = "Save the change"; pSum(); $("pName").focus();
+});
+/* class lists, kept on this device, to show who has not handed in */
+function renderLists() { const c = $("lClass").value || rF.c || CL.classes[0]; $("lClass").innerHTML = optList(CL.classes.concat(OTHER).map((x) => [x, x + (listFor(x).length ? ` (${count(listFor(x).length, "student")})` : "")]), c); $("lBox").value = listFor(c).join("\n"); }
+$("lClass").onchange = () => { $("lMsg").textContent = ""; $("lBox").value = listFor($("lClass").value).join("\n"); };
+$("lSave").onclick = () => { const c = $("lClass").value, l = [...new Set($("lBox").value.split(/\n/).map((x) => clean(x, 60)).filter((x) => words(x).length))].slice(0, 60); if (l.length) LS[c] = l; else delete LS[c]; store(LSKEY, LS); $("lMsg").textContent = l.length ? `Saved ${count(l.length, "student")} for ${c}, on this device.` : `The list for ${c} is empty.`; renderLists(); pNames(); renderRes(); };
+function openRes() { renderPaper(true); renderLists(); renderRes(); }
+$("tRes").onclick = () => { location.hash = "#teacher-results"; }; $("rBack").onclick = () => { location.hash = "#teacher"; };
 
 /* ---------- teacher preview ---------- */
 let pvMode = "mc";
@@ -10953,7 +11177,7 @@ window.addEventListener("popstate", () => {
   if (!$("quiz").classList.contains("hide") && S && !S.finished) { if (S.exam) saveRun(); else if (S.ans.length || S.marked.length) saveSet(); }
   clearInterval(tick); S = null; renderHome(); show("home");
 });
-function route() { if (location.hash.startsWith("#hw=")) routeHw(); else if (location.hash.startsWith("#teacher")) { renderTeach(); show("teach"); } else if (location.hash.startsWith("#preview")) { renderPreview(); show("preview"); } else { renderHome(); show("home"); } }
+function route() { if (location.hash.startsWith("#hw=")) routeHw(); else if (location.hash.startsWith("#teacher-results")) { openRes(); show("res"); } else if (location.hash.startsWith("#teacher")) { renderTeach(); show("teach"); } else if (location.hash.startsWith("#preview")) { renderPreview(); show("preview"); } else { renderHome(); show("home"); } }
 $("tHome").onclick = () => { location.hash = ""; }; $("tPv").onclick = () => { location.hash = "#preview"; };
 window.addEventListener("hashchange", route);
 route(); loadClasses();
