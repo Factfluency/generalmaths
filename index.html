@@ -407,6 +407,24 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
 .lk{margin:0;padding-left:20px}.lk li{margin:0 0 9px;line-height:1.5}.lw{border-left:4px solid var(--yellow-d);background:var(--yellow-l);border-radius:0 10px 10px 0;padding:10px 12px;margin:10px 0 0;line-height:1.5}#lMore{margin-top:16px}#lEx .lbl{margin-top:18px;scroll-margin-top:10px}.lo{list-style:upper-alpha;padding-left:28px;margin:8px 0}.lo li{margin:0 0 6px}.la{font-weight:700;color:var(--good);margin:6px 0}#lEx .stem{overflow-x:auto}#lEx svg{max-width:100%}
 .keep.one{grid-template-columns:1fr;margin-top:18px}.keep .simbtn{margin-right:8px}.keep .simbtn.line{background:#fff;box-shadow:inset 0 0 0 1.5px var(--navy)}
 .go.line{background:#fff;box-shadow:inset 0 0 0 2px var(--navy);margin-top:10px}.xw{display:flex;flex-direction:column;gap:8px}.xw .skill{flex:1}.simbtn.xp{background:#fff;box-shadow:inset 0 0 0 1.5px var(--navy)}.prnote{margin:8px 0 0;text-align:center;font-size:13.5px;color:var(--muted)}
+.mebox{display:flex;align-items:center;gap:12px;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.mebox.todo{background:var(--yellow-l);border-color:var(--yellow-d)}
+.mebox>div,.who>div{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:0 14px;font-size:15px;overflow-wrap:anywhere}.mebox b,.who b{color:var(--navy)}.mebox em{flex-basis:100%;font-style:normal;font-weight:600;font-size:14px}
+.mebox.todo:not(:has(em))>div{display:block}.mebox.todo:not(:has(em)) span{display:block;font-size:14px}
+.mebox .simbtn{flex:none}.simbtn.line{background:#fff;box-shadow:inset 0 0 0 1.5px var(--navy)}
+.who{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:9px;padding:8px 11px;margin-bottom:10px}
+.melink{background:none;border:0;padding:6px 4px;font:inherit;font-size:14.5px;font-weight:700;color:var(--navy);text-decoration:underline;cursor:pointer}
+.fld{display:block;font-size:14.5px;font-weight:600;color:var(--navy);margin:12px 0 4px}
+.inp{display:block;width:100%;border:1.5px solid #c3c9d8;border-radius:9px;padding:11px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+textarea.inp{min-height:70px;resize:vertical}
+.hwl{list-style:none;margin:0 0 12px;padding:0}.hwl li{padding:9px 0;border-top:1px solid var(--line)}.hwl li:last-child{border-bottom:1px solid var(--line)}.hwl b{display:block;color:var(--navy)}.hwl span{font-size:14.5px;color:var(--muted)}
+.tbox{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:6px 16px 18px}.tbox .seg button{padding:9px 8px}
+.tbox p{margin:8px 0 0;font-size:15px}.tbox .two{display:grid;gap:0 16px}@media(min-width:620px){.tbox .two{grid-template-columns:2fr 1fr}.tbox .two.b{grid-template-columns:1fr 3fr}}
+.tqr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px 0;border-top:1px solid var(--line)}.tqr:first-child{border-top:0}.tqr>b{flex:1 1 230px;color:var(--navy);font-size:15px;line-height:1.3}
+.tqr label{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--muted)}.tqr select{font:inherit;font-size:16px;padding:6px 4px;border:1.5px solid #c3c9d8;border-radius:8px;background:#fff;color:var(--ink)}
+@media(max-width:520px){.tbox{padding:6px 12px 16px}.tbox .area-body{padding:8px 10px 12px}.tqr{gap:6px 10px}.tqr>b{flex-basis:100%}.tqr label{font-size:13px;gap:5px;white-space:nowrap}}
+#tOut{border-top:1px solid var(--line);margin-top:18px;padding-top:4px}.tbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tbtns a.simbtn{text-decoration:none}
+.tmr{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.tmr:first-child{border-top:0}.tmr>div:first-child{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}.tmr b{display:block;color:var(--navy)}.tmr span{font-size:14px;color:var(--muted)}.tmb{display:flex;gap:8px;align-items:center}
 #paper{display:none}
 @media print{
   /* The page margins live inside the sheet (.pg: a table whose blank head and foot repeat on every page), so the
@@ -430,7 +448,7 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
   .ph{border-bottom:3pt solid #ffde59;padding-bottom:6pt;margin-bottom:8pt}
   .ph .k{font-size:9.5pt;color:#444}
   .sheetp #paper h1{font-size:18pt;margin:0;line-height:1.2}
-  .ph .tm{font-size:10.5pt;margin-top:3pt}.ph .ln{display:flex;gap:16pt;margin-top:12pt;font-size:10.5pt}.ph .ln span{flex:1;border-bottom:.7pt solid #555;padding-bottom:1pt}.ph .ln span.s{flex:0 0 112pt}
+  .ph .tm{font-size:10.5pt;margin-top:3pt}.ph .ln{display:flex;gap:16pt;margin-top:12pt;font-size:10.5pt}.ph .ln span{flex:1;border-bottom:.7pt solid #555;padding-bottom:1pt}.ph .ln span.s{flex:0 0 112pt}.ph .ln+.ln{margin-top:9pt}.ph .ln span{overflow-wrap:anywhere}
   .sheetp #paper h2{font-size:12.5pt;background:#fff6d1;border-left:4pt solid #ffde59;padding:4pt 8pt;margin:14pt 0 8pt}
   .pq1{margin:0 0 16pt;break-inside:avoid}
   .pq1.long{break-inside:auto}.pq1.long .pst,.pq1.long .pp{break-inside:avoid}.pq1.long .pst{break-after:avoid}
@@ -467,6 +485,8 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
   </div></header>
   <div class="wrap">
     <div class="actions home-actions" style="margin-top:14px"><button class="go navy" data-scores>My scores</button><button class="go navy" data-formula>Formula sheet</button></div>
+    <div class="mebox" id="meBox"></div>
+    <div id="hwBox"></div>
     <p class="intro">Pick a key skill, then choose Exam 1 multiple choice, Exam 2 short answer or a mix of both. Every set has new questions, written like the VCAA exams, with worked solutions.</p>
     <div id="setResume"></div>
     <div id="againBox" class="hide"></div>
@@ -476,7 +496,7 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
     <div class="unit" id="examTop" style="margin-top:26px">Exam practice</div>
     <p class="intro">Timed exams with answers and solutions at the end: full exams, or one area of study at a time.</p>
     <div id="exams"></div>
-    <p class="foot">Scores are saved on this device only. Nothing is sent anywhere.</p>
+    <p class="foot">Your details, answers and scores are saved on this device only. Nothing is sent anywhere.</p>
   </div>
 </section>
 
@@ -519,7 +539,7 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
     <div class="warn hide" id="selfNote"><p>Some answers are written responses. Compare yours with the model answer below and choose the marks you earned. Your score updates as you go.</p></div>
     <div class="actions"><button class="go" id="again">New set</button><button class="go navy" id="home2">Back to menu</button></div>
     <p class="redohint hide" id="redoHint"></p>
-    <div class="keep one"><div><h3 id="doneT">Save your finished work</h3><p id="doneP"></p><label for="rname">Your name (optional, not saved)</label><input id="rname" maxlength="60" autocomplete="off"><button class="simbtn" id="doneBtn">Save as PDF</button></div></div>
+    <div class="keep one"><div><h3 id="doneT">Save your finished work</h3><p id="doneP"></p><div class="who" id="rwho"></div><button class="simbtn" id="doneBtn">Save as PDF</button></div></div>
     <div class="unit" style="margin-top:22px">Review your answers</div>
     <div id="review"></div>
     <div id="redo"></div>
@@ -536,7 +556,7 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
   <div class="wrap"><div id="scoreBody"></div>
     <div class="unit" style="margin-top:22px">Print, save or move your results</div>
     <div class="keep">
-      <div><h3>Print results</h3><p>A one or two page summary to show your teacher. Choose "Save as PDF" when you print to email it.</p><label for="pname">Name to print (optional, not saved)</label><input id="pname" maxlength="60" autocomplete="off"><button class="simbtn" id="printBtn">Print my results</button></div>
+      <div><h3>Print results</h3><p>A one or two page summary to show your teacher. Choose "Save as PDF" when you print to email it.</p><div class="who" id="pwho"></div><button class="simbtn" id="printBtn">Print my results</button></div>
       <div><h3>Save a backup</h3><p>Scores are only on this device. Save a backup file to keep them safe or to move them to another device.</p><button class="simbtn" id="saveBtn">Save a backup</button><button class="simbtn line" id="loadBtn">Load a backup</button><input type="file" id="loadFile" class="hide" accept=".json,application/json" aria-label="Backup file"></div>
     </div>
     <div class="warn hide" id="loadWarn"><p id="loadMsg"></p><div class="actions" style="margin-top:0"><button class="go" id="loadYes">Replace my scores</button><button class="go navy" id="loadNo">Cancel</button></div></div>
@@ -567,6 +587,41 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
   <div class="wrap"><div class="seg" style="margin-top:16px" id="pvMode"><button data-pv="mc" class="sel">Exam 1 multiple choice</button><button data-pv="e2">Exam 2 short answer</button></div><div id="pvBody"></div></div>
 </section>
 
+<!-- TEACHER PAGE (index.html#teacher) -->
+<section id="teach" class="hide">
+  <header class="top"><div class="wrap">
+    <div class="logo">GM</div>
+    <div class="ttl"><h1>Teacher page</h1><p>Set homework, and change classes and teachers</p></div>
+    <button class="hbtn" id="tHome">Student page</button>
+  </div></header>
+  <div class="wrap">
+    <div class="unit">Set homework</div>
+    <div class="tbox">
+      <div class="two"><div><label class="fld" for="tTitle">Title students will see</label><input class="inp" id="tTitle" maxlength="80" autocomplete="off" placeholder="Week 3 homework"></div><div><label class="fld" for="tDue">Due date (optional)</label><input class="inp" id="tDue" type="date"></div></div>
+      <div class="fld">What to set</div>
+      <div class="seg"><button data-tk="topics">Questions by topic</button><button data-tk="exam">A timed exam</button></div>
+      <div id="tTopics"></div>
+      <div id="tExamW" class="hide"><label class="fld" for="tExam">Exam</label><select class="inp" id="tExam"></select></div>
+      <p id="tSum" aria-live="polite"></p>
+      <div class="fld">Questions</div>
+      <div class="seg"><button data-to="0">Same for everyone</button><button data-to="1">Different numbers each</button></div>
+      <p id="tOwnP"></p>
+      <button class="go" id="tMake">Make the link</button><p class="inmsg" id="tMsg" role="alert"></p>
+      <div id="tOut" class="hide"><label class="fld" for="tLink">Homework link</label><input class="inp" id="tLink" readonly><div class="tbtns"><button class="simbtn" id="tCopy">Copy link</button><a class="simbtn line" id="tTry" target="_blank" rel="noopener">Try it as a student</a><button class="simbtn line" id="tPrint">Print with solutions</button></div><p>Paste the link into Teams, Compass or an email. Students who open it go straight to this homework.</p></div>
+    </div>
+    <div class="unit">Homework you have made</div>
+    <div class="tbox" id="tMade"></div>
+    <div class="unit">Classes and teachers</div>
+    <div class="tbox">
+      <p>These are the choices students see. Each year, change them here, save the file, then upload it to GitHub in the same place as index.html. "Other" is always added for you.</p>
+      <div class="two b"><div><label class="fld" for="cYear">Year</label><input class="inp" id="cYear" maxlength="10" inputmode="numeric" autocomplete="off"></div><div><label class="fld" for="cTeachers">Teachers, with commas between them</label><input class="inp" id="cTeachers" autocomplete="off"></div></div>
+      <label class="fld" for="cClasses">Classes, with commas between them</label><textarea class="inp" id="cClasses"></textarea>
+      <button class="go navy" id="cSave">Save classes.txt</button><p id="cMsg" role="status"></p>
+    </div>
+    <p class="foot"><button class="melink" id="tPv">See an example of every question type</button></p>
+  </div>
+</section>
+
 <!-- PRINTED RESULTS (shown on paper only) -->
 <section id="paper" aria-hidden="true"></section>
 
@@ -587,6 +642,29 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
   <button class="go line" id="printSet">Print this set</button>
   <p class="prnote">Fresh questions each time, with worked solutions on separate pages at the end.</p>
   <button class="ghost" data-close>Cancel</button>
+</div></div>
+
+<!-- STUDENT DETAILS -->
+<div class="shade" id="me"><form class="sheet" id="meForm" role="dialog" aria-modal="true" aria-labelledby="meTitle" novalidate>
+  <h2 id="meTitle">Your details</h2><p class="sub">These go on the work and results you save or print. They stay on this device.</p>
+  <label class="fld" for="meName">First and last name</label><input class="inp" id="meName" maxlength="60" autocomplete="off">
+  <label class="fld" for="meClass" id="meClassL">Class</label><select class="inp" id="meClass"></select>
+  <div id="meOtherW" class="hide"><label class="fld" for="meOther">Your class (optional)</label><input class="inp" id="meOther" maxlength="40" autocomplete="off" placeholder="For example, your Year 11 class"></div>
+  <label class="fld" for="meTeacher">Teacher</label><select class="inp" id="meTeacher"></select>
+  <p class="inmsg" id="meMsg" role="alert"></p>
+  <button class="go" id="meSave" type="submit">Save my details</button>
+  <button class="ghost hide" id="meDrop" type="button">Remove my details from this device</button>
+  <button class="ghost" type="button" data-close>Cancel</button>
+</form></div>
+
+<!-- HOMEWORK -->
+<div class="shade" id="hwSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="hwTitle">
+  <h2 id="hwTitle"></h2><p class="sub" id="hwSub"></p>
+  <div id="hwBody"></div>
+  <button class="go" id="hwGo"></button>
+  <button class="go line" id="hwAgain"></button>
+  <button class="ghost" data-close>Close</button>
+  <button class="ghost" id="hwDrop"></button>
 </div></div>
 
 <!-- LEARN THIS SKILL -->
@@ -651,6 +729,14 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
       b = { left: s, n: a.length, last }; BAGS.set(k, b);
     }
     const i = b.left.shift(); b.last = i; return a[i];
+  }
+  /* seeded(): runs make() with random numbers that depend only on the seed, so a homework link gives every student the same questions.
+     The bags and answer-letter counts start fresh for it and are put back afterwards, so earlier practice makes no difference. */
+  function seeded(seed, make) {
+    let h = 2166136261; for (const ch of String(seed)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+    const real = Math.random, bags = new Map(BAGS), placed = PLACED.slice(); BAGS.clear(); PLACED.fill(0);
+    Math.random = () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    try { return make(); } finally { Math.random = real; BAGS.clear(); bags.forEach((v, k) => BAGS.set(k, v)); placed.forEach((v, i) => { PLACED[i] = v; }); }
   }
   const r = (x, dp) => { const f = Math.pow(10, dp); return Math.round((x + Math.sign(x) * 1e-9) * f) / f; };
   const sfDp = (x, n) => (x === 0 ? 0 : Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(x)))));
@@ -9693,7 +9779,7 @@ const TOPICS = (() => {
     })());
   })();
 
-  const API = { SKILLS, GROUPS, AREAS, TOPICS, build, buildE2, buildType, buildLike, buildExam, buildFull, check, cleanNum, follow: FOLLOW, cp: CP, learn: LEARN, fmt, draw: DRAW, tab: TAB, _r: r, _M: M, _permOrder: permOrder, _net: { planarG, flowG, randCut, project, cpa, preds, critPaths, allProjPaths, maxFlow, minCutBrute, mst, kruskalCheck, dijkstra, allPaths, assignAll, rowRed, colRed, zeroLines, hamPaths, walkKind, eulerTrail, isEulerTrail, degs, adjMat, bridges, connected, widest, crashAll, crashSet, drawClash, CCTX } };
+  const API = { seeded, SKILLS, GROUPS, AREAS, TOPICS, build, buildE2, buildType, buildLike, buildExam, buildFull, check, cleanNum, follow: FOLLOW, cp: CP, learn: LEARN, fmt, draw: DRAW, tab: TAB, _r: r, _M: M, _permOrder: permOrder, _net: { planarG, flowG, randCut, project, cpa, preds, critPaths, allProjPaths, maxFlow, minCutBrute, mst, kruskalCheck, dijkstra, allPaths, assignAll, rowRed, colRed, zeroLines, hamPaths, walkKind, eulerTrail, isEulerTrail, degs, adjMat, bridges, connected, widest, crashAll, crashSet, drawClash, CCTX } };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else root.GMEP = API;
 })(typeof window !== "undefined" ? window : globalThis);
 
@@ -9728,8 +9814,8 @@ const LENS = { mc: [5, 10, 20], e2: [3, 5, 8] }, MIXMAX = { mc: 20, e2: 8 };   /
 let sel = { skill: null, mode: "mc", len: { mc: 10, e2: 3 }, mix: { mc: 5, e2: 2 } }, S = null, tick = null;
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-function show(id){ ["home","quiz","results","scores","types","preview"].forEach(s => $(s).classList.toggle("hide", s !== id)); if (id !== "home" && id !== "preview") mark(); window.scrollTo(0,0); }
-const skillName = (id) => id === "next" ? "What to practise next" : id === "again" ? "Check it has stuck" : (SK.find(s => s.id === id) || EXAMS.find(e => e.id === id) || mixOf(id) || MIXED).name;
+function show(id){ ["home","quiz","results","scores","types","preview","teach"].forEach(s => $(s).classList.toggle("hide", s !== id)); if (id !== "home" && id !== "preview" && id !== "teach") mark(); window.scrollTo(0,0); }
+const skillName = (id) => id === "next" ? "What to practise next" : id === "again" ? "Check it has stuck" : id === "hw" ? "Homework" : (SK.find(s => s.id === id) || EXAMS.find(e => e.id === id) || mixOf(id) || MIXED).name;
 const fmtT = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 const stemFig = (q) => { if (!q.fig) return q.stem; const p = q.stem.split("</p>"); return p[0] + "</p>" + q.fig + p.slice(1).join("</p>"); };
 const wrapTables = (h) => h.replace(/<table/g, '<div class="tscroll"><table').replace(/<\/table>/g, "</table></div>");
@@ -9774,6 +9860,7 @@ function typeTotals(run) {
 }
 /* safe to call again for the same set (more questions, or a changed self-mark): only the difference is added */
 function logTypes(run) {
+  if (run.old) return;   // finished homework from before the scores were cleared
   const now = typeTotals(run), was = run.logged || {}, sum = {}; run.logD = run.logD || Date.now();
   const put = (R, a, b) => { R.g += a[0] - b[0]; R.o += a[1] - b[1]; if (a[1]) R.h = (R.h || []).filter(e => e.d !== run.logD).concat({ d: run.logD, g: a[0], o: a[1] }).sort((x, y) => x.d - y.d).slice(-10); };
   for (const k in now) {
@@ -9852,7 +9939,7 @@ function renderHome() {
   const xarea = (k, name, es) => `<details class="area" data-ui="x-${k}" ${ui["x-" + k] ? "open" : ""}><summary>${name}<span class="cnt">${es.length} exams</span></summary><div class="area-body"><div class="grid">${es.map(xcard).join("")}</div></div></details>`;
   const rev = loadRevs().map((v) => { const E = EXAMS.find(e => e.id === v.skill), n = v.items.filter((it, i) => it.kind === "e2" && it.parts.some((p, k) => p.kind === "txt" && (v.marked[i].self[k] === undefined || v.marked[i].self[k] === null))).length;
     return `<button class="skill resume" data-review="${v.d}"><div class="row"><span class="code">To mark</span><span class="pill">${dstr(v.d)}</span></div><h3>Finish marking: ${E.name}</h3><p>${n} question${n === 1 ? " has" : "s have"} a written answer to mark. Until you mark ${n === 1 ? "it" : "them"}, ${n === 1 ? "it counts" : "they count"} as 0.</p></button>`; }).join("");
-  renderSetResume(); renderAgain(); renderNext();
+  renderMe(); renderHw(); renderSetResume(); renderAgain(); renderNext();
   $("exams").innerHTML = (resume || rev ? `<div class="grid">${resume}${rev}</div>` : "") + xarea("full", "Full exams", EXAMS.filter(e => e.full)) +
     ["data", "fin", "mat", "net"].map(ar => xarea(ar, G.AREAS[ar].name, EXAMS.filter(e => !e.full && (e.area || "data") === ar))).join("");
   document.querySelectorAll("#areas details[data-ui],#exams details[data-ui]").forEach(d => d.addEventListener("toggle", () => { ui[d.dataset.ui] = d.open; saveUi(); }));
@@ -10018,8 +10105,8 @@ function qSig(q) {
   if (q.kind === "e2") return q.skill + "|" + txt(q.stim.join("")) + "|" + fk(q.fig) + "|" + q.parts.map(p => txt(p.prompt) + "=" + (p.answerText || p.correct || "")).join("|");
   return q.skill + "|" + txt(q.stem) + "|" + fk(q.fig) + "|" + (q.ans.text !== undefined ? q.ans.text : q.ans.v);
 }
-function makeSet(skill, mode, len) {
-  const out = [], seen = new Set(); let last = "";
+function makeSet(skill, mode, len, seen = new Set()) {
+  const out = []; let last = "";
   for (let i = 0; i < len; i++) {
     let q, tries = 0, sig;
     do {
@@ -10037,7 +10124,7 @@ function begin(o) {
   const ex = !!S.exam;
   $("palKey").classList.add("hide"); $("palette").classList.toggle("hide", !ex); $("xActions").classList.toggle("hide", !ex); $("finishRow").classList.toggle("hide", !ex);
   $("pActions").classList.toggle("hide", ex); $("finishWarn").classList.add("hide");
-  render(); if (ex) saveRun(); else if (S.marked.length || S.ans.length) saveSet();
+  render(); if (S.hw) saveHw(); else if (ex) saveRun(); else if (S.marked.length || S.ans.length) saveSet();
 }
 function startSet(skill, mode, len) { begin({ skill, mode, len, items: mode === "mix" ? makeSet(skill, "mc", len.mc).concat(makeSet(skill, "e2", len.e2)) : makeSet(skill, mode, len) }); }
 $("start").onclick = () => { $("setup").classList.remove("on"); startSet(sel.skill, sel.mode, sel.mode === "mix" ? Object.assign({}, sel.mix) : sel.len[sel.mode]); };
@@ -10051,7 +10138,7 @@ function startWriting() { if (!S || !S.reading) return; S.reading = false; S.t0 
 $("writeBtn").onclick = startWriting;
 /* an unfinished timed exam is kept on this device (its own key) so closing the tab does not lose it */
 const RUNKEY = "gmep_exam_v1";
-function saveRun() { if (!S || !S.exam || S.finished) return; try { localStorage.setItem(RUNKEY, JSON.stringify({ skill: S.skill, mode: S.mode, items: S.items, ans: S.ans, i: S.i, t0: S.t0, limit: S.limit, reading: S.reading, r0: S.r0, flags: S.flags })); } catch (e) {} }
+function saveRun() { if (!S || !S.exam || S.finished) return; if (S.hw) { saveHw(); return; } try { localStorage.setItem(RUNKEY, JSON.stringify({ skill: S.skill, mode: S.mode, items: S.items, ans: S.ans, i: S.i, t0: S.t0, limit: S.limit, reading: S.reading, r0: S.r0, flags: S.flags })); } catch (e) {} }
 function dropRun() { try { localStorage.removeItem(RUNKEY); } catch (e) {} }
 function loadRun() { try { const v = JSON.parse(localStorage.getItem(RUNKEY) || "null"); return v && v.items && EXAMS.some(e => e.id === v.skill) ? v : null; } catch (e) { return null; } }
 function resumeRun() {
@@ -10065,7 +10152,7 @@ function resumeRun() {
    Similar-question practice (S.root) belongs to a review and is not kept. */
 const SETKEY = "gmep_set_v1", un = (x) => (x === null ? undefined : x), unAns = (l) => (l || []).map((a) => (Array.isArray(a) ? a.map(un) : un(a))), unMarks = (l) => (l || []).map((m) => (m && m.self ? Object.assign(m, { self: m.self.map(un) }) : un(m)));
 function saveSet() {
-  if (!S || S.exam || S.root || S.closed) return;
+  if (!S || S.exam || S.root || S.closed) return; if (S.hw) { saveHw(); return; }
   try { localStorage.setItem(SETKEY, JSON.stringify({ skill: S.skill, mode: S.mode, len: S.len, items: S.items, ans: S.ans, marked: S.marked, i: S.i, el: Date.now() - S.t0, d: Date.now(), drill: S.drill, next: S.next, logged: S.logged, logD: S.logD, agW: S.agW })); } catch (e) {}
 }
 function dropSet() { try { localStorage.removeItem(SETKEY); } catch (e) {} }
@@ -10086,6 +10173,7 @@ const REVKEY = "gmep_review_v1", REVMAX = 3;
 function loadRevs() { try { const l = JSON.parse(localStorage.getItem(REVKEY) || "[]"); return Array.isArray(l) ? l.filter((v) => v && Array.isArray(v.items) && Array.isArray(v.marked) && EXAMS.some(e => e.id === v.skill)) : []; } catch (e) { return []; } }
 function putRevs(l) { for (let n = l.length; n >= 0; n--) { try { if (n) localStorage.setItem(REVKEY, JSON.stringify(l.slice(0, n))); else localStorage.removeItem(REVKEY); return; } catch (e) {} } }   // short of room: keep the newest
 function saveRev() {
+  if (S && S.hw) { hwDone(); return; }   // homework keeps its own copy
   if (!S || !S.exam || !S.finished || !S.entry) return; const rest = loadRevs().filter((v) => v.d !== S.entry.d);
   if (!S.items.some((_, i) => unmarked(i))) { putRevs(rest); return; }
   putRevs([{ d: S.entry.d, skill: S.skill, mode: S.mode, items: S.items, ans: S.ans, marked: S.marked, used: S.used, limit: S.limit, logged: S.logged, logD: S.logD, agW: S.agW }].concat(rest).sort((a, b) => b.d - a.d).slice(0, REVMAX));
@@ -10095,7 +10183,7 @@ function openRev(d) {
   clearInterval(tick); const h = (((prog[v.skill] || {}).x || {}).hist) || [];
   S = Object.assign(v, { i: 0, exam: EXAMS.find(e => e.id === v.skill), finished: true, ans: unAns(v.ans), marked: unMarks(v.marked), entry: h.find((e) => e.d === d) || { d } }); showResults();
 }
-function dropKept() { dropSet(); putRevs([]); }   // these hold a running count of what is already in the scores, so they go when the scores are cleared or replaced
+function dropKept() { dropSet(); putRevs([]); freezeHw(); }   // these hold a running count of what is already in the scores, so they go when the scores are cleared or replaced
 function timer() {
   if (!S) return;
   if (S.reading) { const left = S.exam.read * 60000 - (Date.now() - S.r0); $("timer").textContent = "Reading " + fmtT(left); $("timer").classList.remove("low"); if (left <= 0) { S.reading = false; S.t0 = S.r0 + S.exam.read * 60000; render(); saveRun(); } return; }
@@ -10126,7 +10214,7 @@ function renderE2(it, vals) {
 function render() {
   const it = S.items[S.i], n = S.items.length, ex = !!S.exam;
   $("qcount").textContent = S.drill ? `Question ${S.i + 1}` : `Question ${S.i + 1} of ${n}`;
-  $("qskill").textContent = S.root ? "Similar questions · " + MODE_NAME[it.kind === "e2" ? "e2" : "mc"] : ex ? S.exam.name + (it.sec ? " · " + G.AREAS[it.sec].name : "") : (S.next === 2 ? "Check it has stuck" : S.next ? "Practise next" : isMix(S.skill) ? "Mixed practice" : skillName(S.skill)) + " · " + (S.drill ? EX[S.mode] + " · " + S.drill.name : MODE_NAME[it.kind === "e2" ? "e2" : "mc"]);
+  $("qskill").textContent = S.root ? "Similar questions · " + MODE_NAME[it.kind === "e2" ? "e2" : "mc"] : ex ? S.exam.name + (it.sec ? " · " + G.AREAS[it.sec].name : "") : (S.hw ? S.hw.t : S.next === 2 ? "Check it has stuck" : S.next ? "Practise next" : isMix(S.skill) ? "Mixed practice" : skillName(S.skill)) + " · " + (S.drill ? EX[S.mode] + " · " + S.drill.name : MODE_NAME[it.kind === "e2" ? "e2" : "mc"]);
   $("progbar").style.width = ((ex ? S.ans.filter(a => a !== undefined).length : S.i) / n * 100) + "%";
   $("qnum").textContent = `Question ${S.i + 1}` + (it.kind === "e2" ? ` (${marksTxt(it.marks)})` : "");
   $("qtag").textContent = skillName(it.skill);
@@ -10321,10 +10409,10 @@ $("prevBtn").onclick = () => { if (S.i > 0) { S.i--; render(); saveRun(); window
 $("fwdBtn").onclick = () => { if (S.i < S.items.length - 1) { S.i++; render(); saveRun(); window.scrollTo(0, 0); } };
 let quitArm = 0;
 $("quit").onclick = () => {
-  if ((S.ans.length || S.marked.length) && Date.now() - quitArm > 3000) { quitArm = Date.now(); $("qskill").textContent = S.root ? "Tap × again to go back to your review." : S.drill ? "Tap × again to go back to your results." : "Tap × again to quit. " + (S.exam ? "This exam and your answers will be deleted." : "You can resume this set from the home page."); return; }
+  if ((S.ans.length || S.marked.length) && Date.now() - quitArm > 3000) { quitArm = Date.now(); $("qskill").textContent = S.root ? "Tap × again to go back to your review." : S.drill ? "Tap × again to go back to your results." : "Tap × again to quit. " + (S.hw ? "You can continue this homework from the home page." + (S.exam ? " The clock keeps running." : "") : S.exam ? "This exam and your answers will be deleted." : "You can resume this set from the home page."); return; }
   if (S && S.root) { quitArm = 0; backToReview(); return; }
   if (S && S.drill) { quitArm = 0; clearInterval(tick); S.closed = 1; dropSet(); openTypes(V.id, V.back); return; }
-  clearInterval(tick); if (S && S.exam) dropRun(); else if (S && !S.ans.length && !S.marked.length) dropSet(); S = null; quitArm = 0; renderHome(); show("home");
+  clearInterval(tick); if (S && S.hw) saveHw(); else if (S && S.exam) dropRun(); else if (S && !S.ans.length && !S.marked.length) dropSet(); S = null; quitArm = 0; renderHome(); show("home");
 };
 $("finishBtn").onclick = () => { const left = S.items.filter((_, i) => !answered(i)).length; const fl = flagList().map(i => i + 1), fm = fl.length ? `You flagged question${fl.length === 1 ? "" : "s"} ${fl.length === 1 ? fl[0] : fl.slice(0, -1).join(", ") + " and " + fl[fl.length - 1]} to come back to. ` : ""; $("finishMsg").textContent = fm + (left ? `You have ${left} question${left === 1 ? "" : "s"} with no answer. Finish anyway?` : fl.length ? "Finish anyway?" : "Finish the exam and see your results?"); $("finishWarn").classList.remove("hide"); $("finishWarn").scrollIntoView({ block: "center" }); };
 $("finishNo").onclick = () => $("finishWarn").classList.add("hide");
@@ -10333,13 +10421,13 @@ $("finishYes").onclick = finishExam;
 /* ---------- results ---------- */
 function totals() { let g = 0, o = 0; S.items.forEach((it, i) => { const [a, b] = itemScore(it, S.marked[i]); g += a; o += b; }); return [g, o]; }
 function finishPractice() {
-  clearInterval(tick); S.used = Date.now() - S.t0; const [g, o] = totals(); if (!S.root) { S.closed = 1; dropSet(); }
-  logTypes(S); if (S.next) { showResults(); return; }   // counts in the results by skill, with no set score of its own
+  clearInterval(tick); S.used = Date.now() - S.t0; const [g, o] = totals(); if (!S.root) { S.closed = 1; if (!S.hw) dropSet(); }
+  logTypes(S); if (S.hw) hwDone(); if (S.next) { showResults(); return; }   // counts in the results by skill, with no set score of its own
   if (S.drill) { showResults(); return; }
   if (S.root) { S.items.forEach((it, j) => { const [a, b] = itemScore(it, S.marked[j]); S.root.redone[S.from[j]] = a === b ? "right" : "wrong"; }); showResults(); return; }   // extra practice: saved scores do not change
   S.entry = logScore(S.skill, S.mode, Math.round(g / o * 100), g, o); showResults(); }
 function finishExam() {
-  if (!S || S.finished) return; S.finished = true; clearInterval(tick); dropRun(); S.used = Math.min(S.limit, Date.now() - S.t0);
+  if (!S || S.finished) return; S.finished = true; clearInterval(tick); if (!S.hw) dropRun(); S.used = Math.min(S.limit, Date.now() - S.t0);
   S.items.forEach((it, i) => {
     const a = S.ans[i];
     S.marked[i] = it.kind === "e2" ? { res: markAll(it, a), self: [] } : { ok: a === it.correct };
@@ -10412,8 +10500,8 @@ function scoreHead() {
   renderDone(); $("secBreak").innerHTML = gradeHTML(g, o) + sb; return [g, o, pct];
 }
 function showResults() {
-  $("rtitle").textContent = S.root ? "Similar questions complete" : S.exam ? "Exam finished" : "Practice complete";
-  $("rskill").textContent = S.root ? "Extra practice · your set scores do not change" : S.drill ? skillName(S.skill) + " · " + S.drill.name : S.exam ? S.exam.name : S.next === 2 ? "Questions you got wrong a few days ago" : S.next ? "Your recommended skills" : (isMix(S.skill) ? "Mixed practice" : skillName(S.skill)) + " · " + MODE_NAME[S.mode];
+  $("again").classList.toggle("hide", !!S.hw); $("rtitle").textContent = S.hw ? "Homework finished" : S.root ? "Similar questions complete" : S.exam ? "Exam finished" : "Practice complete";
+  $("rskill").textContent = S.hw ? S.hw.t : S.root ? "Extra practice · your set scores do not change" : S.drill ? skillName(S.skill) + " · " + S.drill.name : S.exam ? S.exam.name : S.next === 2 ? "Questions you got wrong a few days ago" : S.next ? "Your recommended skills" : (isMix(S.skill) ? "Mixed practice" : skillName(S.skill)) + " · " + MODE_NAME[S.mode];
   $("again").textContent = S.next === 2 ? (agDue().length ? "Check the next ones" : "Back to menu") : S.next ? "New recommended set" : S.root ? "Back to my review" : S.drill ? "Back to my results" : "New set";
   scoreHead();
   const anyTxt = S.items.some((it) => it.kind === "e2" && it.parts.some((p) => p.kind === "txt")) && !!S.exam;
@@ -10505,7 +10593,7 @@ function startNext() {
 /* ---------- print, back up and restore ---------- */
 const longD = (t) => new Date(t).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
 function paperHTML() {
-  const cell = (R) => R.o ? `${pctOf(R)}% (${R.g}/${R.o})` : "", lastD = (R) => R.h.length ? dstr(R.h[R.h.length - 1].d) : "", nm = $("pname").value.trim(); let h = `<h1>General Maths Exam Practice: my results</h1><p>${nm ? `<b>${esc(nm)}</b>, ` : ""}${longD(Date.now())}. VCE General Mathematics Units 3 and 4.</p>`, any = false;
+  const cell = (R) => R.o ? `${pctOf(R)}% (${R.g}/${R.o})` : "", lastD = (R) => R.h.length ? dstr(R.h[R.h.length - 1].d) : "", nm = ME ? ME.n : ""; let h = `<h1>General Maths Exam Practice: my results</h1><p>${nm ? `<b>${esc(nm)}</b>, ${esc(meClass(ME))}, teacher: ${esc(ME.t)}. ` : ""}${longD(Date.now())}. VCE General Mathematics Units 3 and 4.</p>`, any = false;
   const low = [];
   for (const ar of AREAIDS) {
     const rows = SK.filter(s => s.area === ar).map(s => { const m = MODES.map(x => sumR([typeRec(s.id, x).all])), R = sumR(m); if (!R.o) return ""; G.TOPICS[s.id].forEach(t => { const T = sumR(MODES.map(x => topicR(s.id, t, x))); if (T.o >= 2 && pctOf(T) < 80) low.push([pctOf(T), t.name, s.name, T]); }); return `<tr><td>${s.code} ${s.name}</td><td class="n"><b>${pctOf(R)}%</b></td><td class="n">${cell(m[0])}</td><td class="n">${cell(m[1])}</td><td class="n">${lastD(R)}</td></tr>`; }).join("");
@@ -10528,8 +10616,9 @@ function optsPrint(q, a) {
   return `<div class="po ${fig ? "two" : len < 16 ? "four" : len < 38 ? "two" : ""}">${q.options.map((o, i) => `<div${i === a ? ' class="me"' : ""}><b>${"ABCD"[i]}</b><span>${o}</span></div>`).join("")}</div>`;
 }
 /* a printed practice set or exam: the questions with room to write, then worked solutions from a new page */
-function sheetHTML(skill, items) {
-  const cp = cpPrint, E = EXAMS.find(e => e.id === skill), sk = E || (isMix(skill) ? mixOf(skill) : SK.find(s => s.id === skill)), tot = items.reduce((a, q) => a + (q.kind === "e2" ? q.marks : 1), 0);
+const whoLine = (w, blank) => w || blank ? `<div class="ln"><span>Class: ${w ? esc(meClass(w)) : ""}</span><span>Teacher: ${w ? esc(w.t) : ""}</span></div>` : "";
+function sheetHTML(skill, items, hw) {
+  const cp = cpPrint, E = EXAMS.find(e => e.id === skill), me = hw ? null : ME, sk = E || (hw ? { code: "Mixed" } : null) || (isMix(skill) ? mixOf(skill) : SK.find(s => s.id === skill)), tot = items.reduce((a, q) => a + (q.kind === "e2" ? q.marks : 1), 0);
   const lines = (n) => '<div class="wl"></div>'.repeat(n);
   const qmc = (q, n) => `<div class="pq1"><div class="qn">Question ${n}<span>1 mark</span></div>${wrapTables(stemFig(q))}${optsPrint(q)}</div>`;
   const room = (p) => p.kind === "draw" ? `<div class="draw">${G.draw.svg(p, undefined, false)}</div>` : p.kind === "tab" ? `<div class="ftabw">${G.tab.html(p, 0, undefined, "live").replace(/<input[^>]*>/g, "&emsp;&emsp;&emsp;")}</div>`
@@ -10541,19 +10630,19 @@ function sheetHTML(skill, items) {
   const mc = items.filter(q => q.kind !== "e2"), e2 = items.filter(q => q.kind === "e2");
   const list = (l, t, f) => l.map((q, i) => (E && E.full ? (i && l[i - 1].sec === q.sec ? "" : `<h2>${G.AREAS[q.sec].name}</h2>`) : i ? "" : `<h2>${t}</h2>`) + f(q, i + 1)).join("");   // a full exam has a heading for each area
   const sec = (a, b) => list(mc, "Exam 1: multiple choice", a) + list(e2, "Exam 2: short answer", b);
-  const head = printHead, nm = (E || sk.code === "Mixed" ? "" : sk.code + " ") + sk.name;
-  return pg(head(nm, `${E ? `<div class="tm">${E.read ? `Reading time: ${E.read} minutes. Writing time` : "Time allowed"}: ${E.mins} minutes. ${items.length} questions, ${tot} marks.</div>` : ""}<div class="ln"><span>Name:</span><span class="s">Marks: &emsp;&emsp;&emsp;/ ${tot}</span></div>`) + sec(qmc, qe2)) + pg(head("Worked solutions: " + nm, "") + sec(smc, se2), "solp");
+  const head = printHead, nm = hw ? "Homework: " + esc(hw.t) : (E || sk.code === "Mixed" ? "" : sk.code + " ") + sk.name;
+  return pg(head(nm, `${hw && hw.due ? `<div class="tm">Due ${dueTxt(hw)}</div>` : ""}${E ? `<div class="tm">${E.read ? `Reading time: ${E.read} minutes. Writing time` : "Time allowed"}: ${E.mins} minutes. ${items.length} questions, ${tot} marks.</div>` : ""}<div class="ln"><span>Name: ${me ? esc(me.n) : ""}</span><span class="s">Marks: &emsp;&emsp;&emsp;/ ${tot}</span></div>${whoLine(me, true)}`) + sec(qmc, qe2)) + pg(head("Worked solutions: " + nm, "") + sec(smc, se2), "solp");
 }
-const printSheet = (skill, items) => { $("paper").innerHTML = sheetHTML(skill, items); document.body.classList.remove("paper"); document.body.classList.add("sheetp"); window.print(); };
+const printSheet = (skill, items, hw) => { $("paper").innerHTML = sheetHTML(skill, items, hw); document.body.classList.remove("paper"); document.body.classList.add("sheetp"); window.print(); };
 $("exams").addEventListener("click", (e) => { const b = e.target.closest("[data-xprint]"); if (b) printSheet(b.dataset.xprint, examItems(b.dataset.xprint)); });
 $("printSet").onclick = () => { const n = sel.mode === "mix" ? sel.mix : sel.len[sel.mode]; printSheet(sel.skill, sel.mode === "mix" ? makeSet(sel.skill, "mc", n.mc).concat(makeSet(sel.skill, "e2", n.e2)) : makeSet(sel.skill, sel.mode, n)); };
 /* finished work, from the results page: every question with the student's answer and mark, and a worked solution wherever marks were lost */
 function doneName() {
-  const of = (R) => R.exam ? R.exam.name : R.next === 2 ? "Check it has stuck" : R.next ? "Recommended skills" : (isMix(R.skill) ? "Mixed practice" : skillName(R.skill)) + (R.drill ? ": " + R.drill.name : ", " + MODE_NAME[R.mode]);
+  const of = (R) => R.hw ? "Homework: " + R.hw.t : R.exam ? R.exam.name : R.next === 2 ? "Check it has stuck" : R.next ? "Recommended skills" : (isMix(R.skill) ? "Mixed practice" : skillName(R.skill)) + (R.drill ? ": " + R.drill.name : ", " + MODE_NAME[R.mode]);
   return S.root ? "Similar questions: " + of(S.root) : of(S);
 }
-const doneAt = () => (S.entry && S.entry.d) || S.t0 + S.used;
-function doneHTML(name) {
+const doneAt = () => (S.hw && S.hwd) || (S.entry && S.entry.d) || S.t0 + S.used;
+function doneHTML(name, who) {
   const [g, o] = totals(), many = !!(S.exam || S.next || S.root || isMix(S.skill)), wait = S.items.map((_, i) => i).filter(unmarked);
   const lost = S.items.map((_, i) => i).filter(i => { const [a, b] = itemScore(S.items[i], S.marked[i]); return a < b && !wait.includes(i); });
   const verdict = (m, of, html) => `<div class="vd ${m === of ? "g" : m ? "h" : "b"}"><b>${m === of ? "✓ Correct" : m ? "Partly correct" : "✗ Incorrect"}</b> (${m}/${of}) ${html}</div>`;
@@ -10575,25 +10664,25 @@ function doneHTML(name) {
   };
   const e2 = (q, i) => `<div class="pq1 long"><div class="pst">${qn(q, i)}${wrapTables(q.stim.join(""))}${q.fig || ""}</div>${q.parts.map((p, k) => part(q, p, k, (S.ans[i] || [])[k], S.marked[i])).join("")}</div>`;
   const nums = (l) => l.map(i => i + 1).join(", ");
-  const info = `<div class="ln"><span>Name: ${esc(name)}</span><span class="s">Marks: ${g} / ${o} (${Math.round(g / o * 100)}%)</span></div><div class="tm">${lost.length ? `Questions to review: ${nums(lost)}.` : wait.length ? "" : "Every question is correct."}${wait.length ? ` Written answers not marked yet: question${wait.length === 1 ? "" : "s"} ${nums(wait)}.` : ""}</div>`;
-  return pg(printHead(doneName(), info, doneAt()) + S.items.map((q, i) => (S.exam && S.exam.full && (!i || S.items[i - 1].sec !== q.sec) ? `<h2>${G.AREAS[q.sec].name}</h2>` : "") + (q.kind === "e2" ? e2 : mc)(q, i)).join(""), "solp done");
+  const info = `<div class="ln"><span>Name: ${esc(name)}</span><span class="s">Marks: ${g} / ${o} (${Math.round(g / o * 100)}%)</span></div>${whoLine(who)}<div class="tm">${S.hw && S.hw.due ? `Due ${dueTxt(S.hw)}. ` : ""}${lost.length ? `Questions to review: ${nums(lost)}.` : wait.length ? "" : "Every question is correct."}${wait.length ? ` Written answers not marked yet: question${wait.length === 1 ? "" : "s"} ${nums(wait)}.` : ""}</div>`;
+  return pg(printHead(esc(doneName()), info, doneAt()) + S.items.map((q, i) => (S.exam && S.exam.full && (!i || S.items[i - 1].sec !== q.sec) ? `<h2>${G.AREAS[q.sec].name}</h2>` : "") + (q.kind === "e2" ? e2 : mc)(q, i)).join(""), "solp done");
 }
 function renderDone() {
-  const wait = S.items.some((_, i) => unmarked(i));
-  $("doneP").textContent = `${wait ? "Mark your written answers below first. " : ""}Keep your answers and marks, with worked solutions for anything you got wrong, for review, your bound reference or homework. In the print window, choose "Save as PDF".`;
+  const wait = S.items.some((_, i) => unmarked(i)); $("doneT").textContent = S.hw ? "Save your homework" : "Save your finished work"; renderMe();
+  $("doneP").textContent = `${wait ? "Mark your written answers below first. " : ""}Keep your answers and marks, with worked solutions for anything you got wrong${S.hw ? ", to hand in the way your teacher asked." : ", for review, your bound reference or homework."} In the print window, choose "Save as PDF".`;
 }
 const APPNAME = document.title;
 $("doneBtn").onclick = () => {
-  const n = $("rname").value.trim(), d = new Date(doneAt());
-  $("paper").innerHTML = doneHTML(n); document.body.classList.remove("paper"); document.body.classList.add("sheetp");
-  document.title = `${n ? n + " " : ""}${doneName()} ${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`.replace(/[\\/:*?"<>|]+/g, "");   // browsers offer the title as the file name
+  const n = ME ? ME.n : "", d = new Date(doneAt());
+  $("paper").innerHTML = doneHTML(n, ME); document.body.classList.remove("paper"); document.body.classList.add("sheetp");
+  document.title = `${n ? n + " " + (ME.c === OTHER ? "" : ME.c + " ") : ""}${doneName()} ${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`.replace(/[\\/:*?"<>|]+/g, "");   // browsers offer the title as the file name
   window.print();
 };
 /* phones can report "after printing" while the preview is still being made, so the sheet stays until the next tap or key */
 ["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, () => { if (document.body.classList.contains("sheetp")) { document.body.classList.remove("sheetp"); $("paper").innerHTML = ""; document.title = APPNAME; } }, true));
 $("saveBtn").onclick = () => {
   const d = new Date(), p2 = (x) => String(x).padStart(2, "0"), a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "gmep", v: 1, saved: Date.now(), progress: prog, types: TY, again: AG })], { type: "application/json" }));
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "gmep", v: 1, saved: Date.now(), progress: prog, types: TY, again: AG, me: ME })], { type: "application/json" }));
   a.download = `General Maths scores ${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 };
 /* read a backup: only known topics, question types and sensible numbers are kept, so a damaged or edited file can't break the app */
@@ -10613,7 +10702,7 @@ function readBackup(txt) {
     (T[s.id] = T[s.id] || {})[m] = Object.assign({ all, t }, r.old ? { old: 1 } : {}); n++;
   }
   if (!n) throw new Error("empty"); const seen = new Set(), A = (Array.isArray(v.again) ? v.again : []).filter(x => agKnown(x) && num(x.d, 4e12) !== null && !seen.has(agKey(x)) && seen.add(agKey(x))).slice(0, AGMAX).map(x => ({ s: x.s, m: x.m, t: x.t, d: x.d, n: x.n === 1 ? 1 : 0, l: (Array.isArray(x.l) ? x.l : []).filter(k => typeof k === "number" || typeof k === "string").slice(0, 12) }));
-  return { P, T, A, saved: day(v.saved) };
+  return { P, T, A, M: v.me && typeof v.me === "object" ? readMe(v.me) : null, saved: day(v.saved) };
 }
 let held = null; const loadSay = (msg, ok) => { $("loadMsg").textContent = msg; $("loadYes").classList.toggle("hide", !ok); $("loadNo").textContent = ok ? "Cancel" : "OK"; $("loadWarn").classList.remove("hide"); $("loadWarn").scrollIntoView({ block: "center" }); };
 $("loadBtn").onclick = () => $("loadFile").click();
@@ -10623,7 +10712,213 @@ $("loadFile").onchange = async () => {
   catch (e) { loadSay("That file is not a General Maths backup, or it has no scores in it. Nothing has changed.", false); }
 };
 $("loadNo").onclick = () => { held = null; $("loadWarn").classList.add("hide"); };
-$("loadYes").onclick = () => { if (!held) return; prog = held.P; TY = held.T; AG = held.A; held = null; save(); saveTypes(); saveAgain(); dropKept(); $("loadWarn").classList.add("hide"); renderScores(); window.scrollTo(0, 0); };
+$("loadYes").onclick = () => { if (!held) return; prog = held.P; TY = held.T; AG = held.A; if (held.M) { ME = held.M; store(MEKEY, ME); renderMe(); } held = null; save(); saveTypes(); saveAgain(); dropKept(); $("loadWarn").classList.add("hide"); renderScores(); window.scrollTo(0, 0); };
+
+/* ---------- student details: name, class and teacher ----------
+   Kept on this device only (gmep_me_v1) and put on printed work. The choices come from classes.txt, a small file that sits beside
+   index.html on the website, so a new year's classes never need a new app. CLASS_LIST is used when that file is missing. */
+const CLASS_LIST = { year: "2027", classes: ["12MGE5D", "12MGE4B", "12MGE2C", "12MGE6A"], teachers: ["Laura", "Estelle", "Bec", "Alex"] };
+const MEKEY = "gmep_me_v1", CLKEY = "gmep_classes_v1", OTHER = "Other";
+const store = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+const fetchKey = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+const clean = (s, n) => String(s === undefined || s === null ? "" : s).replace(/[\u2013\u2014]/g, "-").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+/* classes.txt has three lines: "Year: 2027", "Classes: A, B" and "Teachers: X, Y". Other is always offered, so it need not be listed. */
+function readClasses(txt) {
+  const get = (k) => { const m = String(txt).match(new RegExp("^[\\s\\uFEFF]*" + k + "\\s*:(.*)$", "im")); return m ? m[1] : ""; };
+  const list = (s) => [...new Set(s.split(",").map((x) => clean(x, 40)).filter((x) => x && x.toLowerCase() !== "other"))].slice(0, 40);
+  const L = { year: clean(get("year"), 10), classes: list(get("class(?:es)?")), teachers: list(get("teachers?")) };
+  return L.classes.length && L.teachers.length && !/[<>]/.test(JSON.stringify(L)) ? L : null;
+}
+const classText = (L) => `Year: ${L.year}\r\nClasses: ${L.classes.join(", ")}\r\nTeachers: ${L.teachers.join(", ")}\r\n`;
+const goodList = (v) => { try { return v ? readClasses(classText(v)) : null; } catch (e) { return null; } };
+let CL = goodList(fetchKey(CLKEY)) || CLASS_LIST;
+let ME = (() => { const v = fetchKey(MEKEY); return v && typeof v === "object" ? readMe(v) : null; })();
+function readMe(v) { const m = { n: clean(v.n, 60), c: clean(v.c, 40), ct: clean(v.ct, 40), t: clean(v.t, 40), y: clean(v.y, 10) }; return m.n && m.c && m.t ? m : null; }
+const meClass = (m) => m.c === OTHER ? (m.ct ? `${OTHER} (${m.ct})` : OTHER) : m.c;
+/* false when the class list has moved on to a new year, or no longer has this student's class or teacher */
+const meOK = () => !!ME && ME.y === CL.year && (ME.c === OTHER || CL.classes.includes(ME.c)) && (ME.t === OTHER ? ME.c === OTHER : CL.teachers.includes(ME.t));
+function renderMe() {
+  const who = ME ? `<b>${esc(ME.n)}</b><span>${esc(meClass(ME))}</span><span>Teacher: ${esc(ME.t)}</span>` : "", ok = meOK();
+  $("meBox").className = "mebox" + (ok ? "" : " todo");
+  $("meBox").innerHTML = ME ? `<div>${who}${ok ? "" : `<em>The class list has changed. Please check your class and teacher.</em>`}</div><button class="simbtn ${ok ? "line" : ""}" data-me>${ok ? "Change" : "Update"}</button>` : `<div><b>Your name, class and teacher</b><span>These go on the work you save or print.</span></div><button class="simbtn" data-me>Add my details</button>`;
+  for (const id of ["rwho", "pwho"]) $(id).innerHTML = ME ? `<div>${who}</div><button class="melink" data-me>${ok ? "Change" : "Update"}</button>` : `<div><span>No name added yet.</span></div><button class="melink" data-me>Add my details</button>`;
+}
+let meThen = null;
+function openMe(then) {
+  meThen = then || null; const m = ME || { n: "", c: "", ct: "", t: "" };
+  const opts = (l, v) => `<option value="">Choose one</option>` + l.map((x) => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join("");
+  $("meName").value = m.n; $("meClassL").textContent = `Class${CL.year ? ` in ${CL.year}` : ""}`; $("meClass").innerHTML = opts(CL.classes.concat(OTHER), m.c); $("meOther").value = m.ct; meTeachers(m.t);
+  $("meMsg").textContent = ""; $("meSave").textContent = then ? "Save and start" : "Save my details"; $("meDrop").classList.toggle("hide", !ME); $("me").classList.add("on"); if (!m.n) $("meName").focus();
+}
+/* a Year 11 student can have a teacher who is not on the list, so Other is a teacher choice only when the class is Other */
+function meTeachers(v) {
+  const o = $("meClass").value === OTHER, l = CL.teachers.concat(o ? OTHER : []); $("meOtherW").classList.toggle("hide", !o);
+  $("meTeacher").innerHTML = `<option value="">Choose one</option>` + l.map((x) => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join("");
+}
+$("meClass").onchange = () => meTeachers($("meTeacher").value);
+$("meForm").onsubmit = (e) => {
+  e.preventDefault(); const c = $("meClass").value, m = { n: clean($("meName").value, 60), c, ct: c === OTHER ? clean($("meOther").value, 40) : "", t: $("meTeacher").value, y: CL.year };
+  const miss = [[m.n, "your name", "meName"], [m.c, "your class", "meClass"], [m.t, "your teacher", "meTeacher"]].filter((x) => !x[0]);
+  if (miss.length) { $("meMsg").textContent = `Add ${miss.map((x) => x[1]).join(" and ").replace(/ and (?=.* and )/g, ", ")}.`; $(miss[0][2]).focus(); return; }
+  ME = m; store(MEKEY, ME); $("me").classList.remove("on"); renderMe(); const f = meThen; meThen = null; if (f) f();
+};
+$("meDrop").onclick = () => { ME = null; store(MEKEY, null); $("me").classList.remove("on"); renderMe(); };
+document.addEventListener("click", (e) => { if (e.target.closest("[data-me]")) openMe(); });
+function loadClasses() {
+  if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
+  fetch("classes.txt", { cache: "no-cache" }).then((r) => (r.ok ? r.text() : "")).then((t) => {
+    const L = readClasses(t); if (!L || JSON.stringify(L) === JSON.stringify(CL)) return; CL = L; store(CLKEY, L); renderMe();
+    if ($("me").classList.contains("on")) { const v = [$("meName").value, $("meClass").value, $("meOther").value, $("meTeacher").value]; openMe(meThen); $("meName").value = v[0]; if (v[1]) $("meClass").value = v[1]; $("meOther").value = v[2]; meTeachers(v[3]); }
+    if (!$("teach").classList.contains("hide")) fillClassForm();
+  }).catch(() => {});
+}
+
+/* ---------- homework ----------
+   A homework link is the app's address followed by #hw=<id>&q=<questions>&t=<title>&due=<yyyy-mm-dd>&own=1. Everything the app needs is
+   in the link, so nothing is stored online. q is topic-mc-e2 for each topic, joined by _ (box-5-2_stats-3-0), or one timed exam's id.
+   The id is also the seed: every student gets the same questions, unless own=1. A change to a question generator changes what an old link gives.
+   gmep_hw_v1 lists the homework opened on this device; gmep_hwrun_v1:<id> holds its questions, answers and marks. */
+const HWKEY = "gmep_hw_v1", HWRUN = "gmep_hwrun_v1:", HWMADE = "gmep_hwmade_v1", HWMAX = 20, HWKEEP = 6, HWLIM = { topics: 12, n: 60 }, LIVE = "https://factfluency.github.io/generalmaths/";
+const DUE = /^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+function readHw(v) {
+  const h = { id: String(v.id || ""), q: String(v.q || ""), t: clean(v.t, 80) || "Homework", due: DUE.test(v.due || "") ? v.due : "", own: v.own ? 1 : 0 };
+  if (!/^[a-z0-9]{4,16}$/i.test(h.id)) return null;
+  if (EXAMS.some((e) => e.id === h.q)) return h;
+  const L = h.q.split("_").map((x) => x.match(/^([a-z0-9]+)-(\d{1,2})-(\d)$/i)), seen = new Set(); let n = 0; if (!L.length || L.length > HWLIM.topics) return null;
+  for (const m of L) { if (!m || seen.has(m[1]) || !(isMix(m[1]) || SK.some((s) => s.id === m[1])) || +m[2] > MIXMAX.mc || +m[3] > MIXMAX.e2 || !(+m[2] + +m[3])) return null; seen.add(m[1]); n += +m[2] + +m[3]; }
+  return n <= HWLIM.n ? h : null;
+}
+const hwTopics = (h) => h.q.split("_").map((x) => { const [id, a, b] = x.split("-"); return { id, mc: +a, e2: +b }; });
+const hwExam = (h) => EXAMS.find((e) => e.id === h.q);
+const enc = (s) => encodeURIComponent(s).replace(/[!'()*~]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+const hwLink = (h) => (/^https?:$/.test(location.protocol) && /(^|\.)github\.io$|^localhost$/.test(location.hostname) ? location.href.split("#")[0] : LIVE) + `#hw=${h.id}&q=${h.q}&t=${enc(h.t)}${h.due ? "&due=" + h.due : ""}${h.own ? "&own=1" : ""}`;
+function parseHw(hash) {
+  const o = {}; try { hash.replace(/^#/, "").replace(/&amp;/g, "&").split("&").forEach((p) => { const i = p.indexOf("="); if (i > 0) o[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); }); } catch (e) { return null; }
+  return readHw({ id: o.hw, q: o.q, t: o.t, due: o.due, own: o.own === "1" });
+}
+const count = (n, one, many) => `${n} ${n === 1 ? one : many || one + "s"}`;
+const hwCount = (mc, e2) => [mc && `${mc} multiple choice`, e2 && `${e2} short answer`].filter(Boolean).join(" and ");
+const dueTxt = (h) => h.due ? new Date(h.due + "T12:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "", late = (h) => !!h.due && Date.now() > new Date(h.due + "T23:59:59").getTime();
+function hwItems(h) {
+  const make = () => {
+    if (hwExam(h)) return examItems(h.q); const T = hwTopics(h), seen = new Set();
+    return T.flatMap((x) => (x.mc ? makeSet(x.id, "mc", x.mc, seen) : [])).concat(T.flatMap((x) => (x.e2 ? makeSet(x.id, "e2", x.e2, seen) : [])));
+  };
+  return h.own ? make() : G.seeded(h.id, make);
+}
+let HW = (() => { const l = fetchKey(HWKEY); return (Array.isArray(l) ? l : []).map((v) => { const h = v && readHw(v); if (!h) return null; const d = v.done; return Object.assign(h, { d: +v.d || 0 }, d && typeof d.g === "number" && typeof d.o === "number" ? { done: { d: +d.d || 0, g: d.g, o: d.o, w: +d.w || 0 } } : {}); }).filter(Boolean); })();
+const saveHwList = () => store(HWKEY, HW), hwRun = (id) => { const v = fetchKey(HWRUN + id); return v && Array.isArray(v.items) && v.items.length ? v : null; };
+const hwStatus = (h) => { const v = hwRun(h.id); return !v ? (h.done ? "gone" : "new") : v.finished ? "done" : "going"; };
+function dropHw(id) { store(HWRUN + id, null); HW = HW.filter((x) => x.id !== id); saveHwList(); }
+/* add a homework from a link, or find it again if this device already has it */
+function addHw(h) {
+  const was = HW.find((x) => x.id === h.id && x.q === h.q); if (was) { Object.assign(was, { t: h.t, due: h.due }); saveHwList(); return was; }
+  store(HWRUN + h.id, null); HW = [Object.assign(h, { d: Date.now() })].concat(HW.filter((x) => x.id !== h.id));
+  while (HW.length > HWMAX) dropHw((HW.slice().reverse().find((x) => x.done) || HW[HW.length - 1]).id); saveHwList(); return h;
+}
+/* the open homework: questions, answers and marks so far. If the device is short of room, the oldest finished work goes first. */
+function saveHw() {
+  if (!S || !S.hw) return; const v = {}; ["skill", "mode", "items", "ans", "marked", "i", "t0", "limit", "reading", "r0", "flags", "finished", "used", "logged", "logD", "agW", "old"].forEach((k) => { v[k] = S[k]; });
+  v.el = Date.now() - S.t0; if (S.entry) v.ed = S.entry.d;
+  const old = HW.filter((x) => x.done && x.id !== S.hw.id).sort((a, b) => b.done.d - a.done.d).filter((x) => (hwRun(x.id) || {}).finished); old.splice(HWKEEP - 1).forEach((x) => store(HWRUN + x.id, null));
+  while (!store(HWRUN + S.hw.id, v) && old.length) store(HWRUN + old.pop().id, null);
+}
+/* called when homework is finished, and again whenever a written answer is marked */
+function hwDone() {
+  const [g, o] = totals(), h = HW.find((x) => x.id === S.hw.id); S.finished = true; saveHw(); if (!h) return;
+  h.done = { d: (h.done && S.hwd) || Date.now(), g, o, w: S.items.filter((_, i) => unmarked(i)).length }; S.hwd = h.done.d; saveHwList();
+}
+/* finished homework stays readable after the scores are cleared or replaced, but its marks no longer change them */
+function freezeHw() { HW.forEach((h) => { const v = hwRun(h.id); if (v && v.finished) store(HWRUN + h.id, Object.assign(v, { old: 1 })); }); if (S && S.hw && S.finished) S.old = 1; }
+function hwOpen(h, again) {
+  const E = hwExam(h), v = again ? null : hwRun(h.id); $("hwSheet").classList.remove("on");
+  if (v) {
+    Object.assign(v, { hw: h, ans: unAns(v.ans), marked: unMarks(v.marked), next: E ? undefined : 3 }); if (E) v.exam = E;
+    if (v.finished) { clearInterval(tick); const l = (((prog[h.q] || {}).x || {}).hist) || []; S = Object.assign(v, { i: 0, closed: 1, hwd: h.done && h.done.d, entry: E ? l.find((e) => e.d === v.ed) || { d: v.ed } : undefined }); showResults(); return; }
+    if (E) { if (v.reading && Date.now() - v.r0 >= E.read * 60000) { v.t0 = v.r0 + E.read * 60000; v.reading = false; } v.marked = []; } else v.t0 = Date.now() - (v.el || 0);
+    begin(v); if (!E && S.marked[S.i]) showMarked(); return;
+  }
+  const items = hwItems(h); if (again) { delete h.done; saveHwList(); }
+  if (E) begin({ skill: E.id, mode: E.id.startsWith("exam1") ? "mc" : "e2", exam: E, hw: h, items, limit: E.mins * 60000, reading: !!E.read, r0: Date.now() });
+  else { const T = hwTopics(h), a = T.some((x) => x.mc), b = T.some((x) => x.e2); begin({ skill: "hw", mode: a && b ? "mix" : a ? "mc" : "e2", next: 3, hw: h, items }); }
+}
+let hwNow = null;
+function hwList(h) {
+  const E = hwExam(h); if (E) return `<li><b>${E.name}</b><span>${E.read ? `${E.read} minutes reading time, then ` : ""}${E.mins} minutes</span></li>`;
+  return hwTopics(h).map((x) => `<li><b>${isMix(x.id) ? mixOf(x.id).name : (SK.find((s) => s.id === x.id).code + " " + skillName(x.id))}</b><span>${hwCount(x.mc, x.e2)}</span></li>`).join("");
+}
+function openHwSheet(h) {
+  hwNow = h; const st = h ? hwStatus(h) : "", E = h && hwExam(h);
+  $("hwTitle").textContent = h ? h.t : "This homework link does not work"; $("hwSub").textContent = h ? `Homework${h.due ? `, ${late(h) ? "was due" : "due"} ${dueTxt(h)}` : ""}` : "";
+  $("hwBody").innerHTML = !h ? `<p>Part of the link may be missing. Open it again from where your teacher posted it. If it still does not work, tell your teacher.</p>` : `<ul class="hwl">${hwList(h)}</ul>` +
+    (h.done ? `<p><b>You finished this on ${longD(h.done.d)}: ${h.done.g} out of ${h.done.o}.</b>${h.done.w ? ` ${count(h.done.w, "question")} still ${h.done.w === 1 ? "has" : "have"} a written answer to mark.` : ""}${st === "gone" ? " Your answers are no longer on this device." : ""}</p>` : st === "going" ? `<p>You have started this. Your answers so far are saved on this device.${E ? " The clock keeps running while it is closed, as in a real exam." : ""}</p>` : `<p>${E ? "Answers and solutions are at the end." : "You see the worked solution after each question."} You can stop and come back to it on this device. When you finish, save it as a PDF.</p>`);
+  $("hwGo").classList.toggle("hide", !h || st === "gone"); $("hwGo").textContent = st === "done" ? "See my finished work" : st === "going" ? "Continue my homework" : "Start my homework";
+  $("hwAgain").classList.toggle("hide", !h || !h.done); $("hwAgain").textContent = "Do it again"; $("hwDrop").classList.toggle("hide", !h); $("hwDrop").textContent = "Remove this homework"; $("hwSheet").classList.add("on");
+}
+$("hwGo").onclick = () => { const h = hwNow; if (hwStatus(h) === "done" || meOK()) hwOpen(h); else { $("hwSheet").classList.remove("on"); openMe(() => hwOpen(h)); } };
+$("hwAgain").onclick = () => { if ($("hwAgain").textContent === "Do it again" && hwRun(hwNow.id)) $("hwAgain").textContent = "Tap again: this replaces your finished answers"; else hwOpen(hwNow, true); };
+$("hwDrop").onclick = () => { if ($("hwDrop").textContent === "Remove this homework" && hwStatus(hwNow) !== "new") $("hwDrop").textContent = "Tap again to remove it and your answers"; else { dropHw(hwNow.id); $("hwSheet").classList.remove("on"); renderHw(); } };
+/* work still to do first, by due date, then the three finished most recently */
+function renderHw() {
+  const todo = HW.filter((h) => !h.done).sort((a, b) => (a.due || "9").localeCompare(b.due || "9") || b.d - a.d), done = HW.filter((h) => h.done).sort((a, b) => b.done.d - a.done.d).slice(0, 3);
+  const card = (h) => { const v = h.done ? null : hwRun(h.id), T = hwExam(h) ? hwExam(h).name : count(hwTopics(h).reduce((a, x) => a + x.mc + x.e2, 0), "question");
+    return `<button class="skill ${h.done ? "" : "resume"}" data-hw="${h.id}"><div class="row"><span class="code">${h.done ? "Homework finished" : "Homework"}</span>${h.done ? `<span class="pill">${h.done.g} / ${h.done.o}</span>` : h.due ? `<span class="pill">${late(h) ? "Was due" : "Due"} ${dstr(h.due + "T12:00")}</span>` : ""}</div><h3>${esc(h.t)}</h3><p>${h.done ? (h.done.w ? `${count(h.done.w, "question")} to mark. ` : "") + "Open it to review your answers or save it as a PDF." : v ? `Started. ${hwExam(h) ? "The clock is running." : `Question ${v.i + 1} of ${v.items.length}.`}` : T + "."}</p></button>`; };
+  $("hwBox").innerHTML = todo.length || done.length ? `<div class="unit">Your homework</div><div class="grid">${todo.concat(done).map(card).join("")}</div>` : "";
+}
+$("hwBox").addEventListener("click", (e) => { const b = e.target.closest("[data-hw]"); if (b) openHwSheet(HW.find((h) => h.id === b.dataset.hw)); });
+function routeHw() {
+  const h = parseHw(location.hash); try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) {}
+  document.querySelectorAll(".shade.on").forEach((s) => s.classList.remove("on")); const mine = h && addHw(h); renderHome(); show("home"); openHwSheet(mine);
+}
+
+/* ---------- teacher page (index.html#teacher): make homework links and change the class list ---------- */
+let tq = {}, tKind = "topics", tOwn = 0, tNow = null, MADE = (() => { const l = fetchKey(HWMADE); return (Array.isArray(l) ? l : []).map((v) => { const h = v && readHw(v); return h && Object.assign(h, { d: +v.d || 0 }); }).filter(Boolean); })();
+function renderTeach() {
+  const opts = (max, v) => Array.from({ length: max + 1 }, (_, i) => `<option${i === v ? " selected" : ""}>${i}</option>`).join("");
+  const row = (id, nm) => { const x = tq[id] || { mc: 0, e2: 0 }; return `<div class="tqr"><b>${nm}</b><label>Multiple choice<select data-tq="${id}" data-tm="mc">${opts(MIXMAX.mc, x.mc)}</select></label><label>Short answer<select data-tq="${id}" data-tm="e2">${opts(MIXMAX.e2, x.e2)}</select></label></div>`; };
+  $("tTopics").innerHTML = AREAIDS.map((ar) => `<details class="area" data-ta="${ar}"><summary>${G.AREAS[ar].name}<span class="cnt"></span></summary><div class="area-body">${row(MIXES.find((m) => m.area === ar).id, "Mixed: any skill in this area")}${SK.filter((s) => s.area === ar).map((s) => row(s.id, `${s.code} ${s.name}`)).join("")}</div></details>`).join("");
+  $("tExam").innerHTML = EXAMS.map((e) => `<option value="${e.id}">${e.name} (${e.read ? e.read + " + " : ""}${e.mins} minutes)</option>`).join("");
+  fillClassForm(); teachSum(); renderMade();
+}
+const tPicked = () => MIXES.concat(SK).filter((s) => tq[s.id] && tq[s.id].mc + tq[s.id].e2);
+function teachSum() {
+  const P = tPicked(), n = (l) => l.reduce((a, s) => [a[0] + tq[s.id].mc, a[1] + tq[s.id].e2], [0, 0]), [a, b] = n(P);
+  document.querySelectorAll("[data-tk]").forEach((x) => { x.classList.toggle("sel", x.dataset.tk === tKind); x.setAttribute("aria-pressed", x.dataset.tk === tKind); }); document.querySelectorAll("[data-to]").forEach((x) => { x.classList.toggle("sel", +x.dataset.to === tOwn); x.setAttribute("aria-pressed", +x.dataset.to === tOwn); });
+  $("tTopics").classList.toggle("hide", tKind !== "topics"); $("tExamW").classList.toggle("hide", tKind !== "exam");
+  AREAIDS.forEach((ar) => { const [x, y] = n(P.filter((s) => s.area === ar)); $("tTopics").querySelector(`[data-ta="${ar}"] .cnt`).textContent = x + y ? count(x + y, "question") : ""; });
+  $("tSum").innerHTML = tKind === "exam" ? "" : P.length ? `<b>${hwCount(a, b)}</b> from ${count(P.length, "topic")}. About ${Math.round(a * 2.25 + b * 6)} minutes at exam pace.` : "No questions chosen yet. Open an area and choose how many of each.";
+  $("tOwnP").textContent = tOwn ? "Each student gets their own numbers, so answers cannot be copied." : "Every student gets the same questions, so you can print them with solutions and go through them in class.";
+  $("tOut").classList.add("hide"); $("tMsg").textContent = "";
+}
+const newId = () => { const a = new Uint32Array(2); crypto.getRandomValues(a); return (a[0].toString(36) + a[1].toString(36)).slice(0, 9).padEnd(6, "x"); };
+$("tMake").onclick = () => {
+  const P = tPicked(), n = P.reduce((a, s) => a + tq[s.id].mc + tq[s.id].e2, 0), t = clean($("tTitle").value, 80);
+  const bad = !t ? "Add a title first, such as Week 3 homework." : tKind === "exam" ? "" : !P.length ? "Choose at least one question." : P.length > HWLIM.topics ? `Choose up to ${HWLIM.topics} topics.` : n > HWLIM.n ? `Choose up to ${HWLIM.n} questions.` : ""; $("tMsg").textContent = bad; if (bad) return;
+  tNow = readHw({ id: newId(), t, due: $("tDue").value, own: tOwn, q: tKind === "exam" ? $("tExam").value : P.map((s) => `${s.id}-${tq[s.id].mc}-${tq[s.id].e2}`).join("_") });
+  tNow.d = Date.now(); MADE = [tNow].concat(MADE).slice(0, 40); store(HWMADE, MADE); renderMade(); $("tLink").value = hwLink(tNow); $("tTry").href = location.href.split("#")[0] + "#" + hwLink(tNow).split("#")[1];   // the copy of the app that is open now, so it can be tried before it is uploaded
+  $("tCopy").textContent = "Copy link"; $("tOut").classList.remove("hide"); $("tOut").scrollIntoView({ block: "nearest" });
+};
+async function copyLink(h, b) {
+  let ok = false; try { await navigator.clipboard.writeText(hwLink(h)); ok = true; } catch (e) { const i = document.createElement("textarea"); i.value = hwLink(h); i.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(i); i.select(); try { ok = document.execCommand("copy"); } catch (x) {} i.remove(); }
+  const was = "Copy link"; b.textContent = ok ? "Copied" : "Select the link and copy it"; setTimeout(() => { b.textContent = was; }, 2500);
+}
+const printHw = (h) => printSheet(h.q, hwItems(h), h);
+$("tCopy").onclick = () => copyLink(tNow, $("tCopy")); $("tPrint").onclick = () => printHw(tNow); $("tLink").onclick = () => $("tLink").select();
+function renderMade() {
+  $("tMade").innerHTML = MADE.length ? MADE.map((h) => `<div class="tmr" data-made="${h.id}"><div><b>${esc(h.t)}</b><span>${h.due ? `Due ${dueTxt(h)}. ` : ""}${hwExam(h) ? hwExam(h).name : hwTopics(h).map((x) => (isMix(x.id) ? "Mixed " + G.AREAS[mixOf(x.id).area].name : SK.find((s) => s.id === x.id).code)).join(", ")}. ${h.own ? "Own numbers" : "Same questions"}.</span></div><div class="tmb"><button class="simbtn" data-mb="copy">Copy link</button><button class="simbtn line" data-mb="print">Print</button><button class="melink" data-mb="drop">Remove</button></div></div>`).join("") : `<p class="tnote">Links you make are listed here, on this device, so you can copy or print them again.</p>`;
+}
+$("tMade").addEventListener("click", (e) => { const b = e.target.closest("[data-mb]"); if (!b) return; const h = MADE.find((x) => x.id === b.closest("[data-made]").dataset.made);
+  if (b.dataset.mb === "copy") copyLink(h, b); else if (b.dataset.mb === "print") printHw(h); else { MADE = MADE.filter((x) => x !== h); store(HWMADE, MADE); renderMade(); } });
+$("tTopics").addEventListener("change", (e) => { const s = e.target.closest("[data-tq]"); if (!s) return; const x = tq[s.dataset.tq] = tq[s.dataset.tq] || { mc: 0, e2: 0 }; x[s.dataset.tm] = +s.value; teachSum(); });
+$("teach").addEventListener("click", (e) => { const k = e.target.closest("[data-tk],[data-to]"); if (!k) return; if (k.dataset.tk) tKind = k.dataset.tk; else tOwn = +k.dataset.to; teachSum(); });
+["tTitle", "tDue", "tExam"].forEach((id) => $(id).addEventListener("input", () => { $("tOut").classList.add("hide"); $("tMsg").textContent = ""; }));
+function fillClassForm() { $("cYear").value = CL.year; $("cClasses").value = CL.classes.join(", "); $("cTeachers").value = CL.teachers.join(", "); $("cMsg").textContent = ""; }
+$("cSave").onclick = () => {
+  const L = readClasses(`Year: ${clean($("cYear").value, 10)}\nClasses: ${$("cClasses").value.replace(/[\n;]/g, ",")}\nTeachers: ${$("cTeachers").value.replace(/[\n;]/g, ",")}`);
+  if (!L || !L.year) { $("cMsg").textContent = "Fill in the year, at least one class and at least one teacher, with commas between them."; return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([classText(L)], { type: "text/plain" })); a.download = "classes.txt"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  $("cMsg").textContent = "Saved to your downloads. Upload classes.txt to GitHub, in the same place as index.html. Students see the new list the next time they open the app.";
+};
 
 /* ---------- teacher preview ---------- */
 let pvMode = "mc";
@@ -10654,13 +10949,14 @@ let inApp = false;
 function mark() { if (inApp) return; try { history.pushState({ gmep: 1 }, ""); inApp = true; } catch (e) {} }
 window.addEventListener("popstate", () => {
   if (!inApp) return; inApp = false; const sh = document.querySelector(".shade.on"); if (sh) { sh.classList.remove("on"); if ($("home").classList.contains("hide")) mark(); return; }
-  if (location.hash.startsWith("#preview")) return;
+  if (/^#(preview|teacher)/.test(location.hash)) return;
   if (!$("quiz").classList.contains("hide") && S && !S.finished) { if (S.exam) saveRun(); else if (S.ans.length || S.marked.length) saveSet(); }
   clearInterval(tick); S = null; renderHome(); show("home");
 });
-function route() { if (location.hash.startsWith("#preview")) { renderPreview(); show("preview"); } else { renderHome(); show("home"); } }
+function route() { if (location.hash.startsWith("#hw=")) routeHw(); else if (location.hash.startsWith("#teacher")) { renderTeach(); show("teach"); } else if (location.hash.startsWith("#preview")) { renderPreview(); show("preview"); } else { renderHome(); show("home"); } }
+$("tHome").onclick = () => { location.hash = ""; }; $("tPv").onclick = () => { location.hash = "#preview"; };
 window.addEventListener("hashchange", route);
-route();
+route(); loadClasses();
 })();
 </script>
 </body>
