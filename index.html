@@ -415,7 +415,7 @@ details.cp ol{margin:0;padding:0 14px 10px 32px;font-size:15px}details.cp li{mar
 .keep label{display:block;font-size:14px;font-weight:600;color:var(--navy);margin-bottom:4px}
 .keep input:not([type=file]){width:100%;max-width:320px;display:block;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;margin-bottom:10px}
 .learnb{margin:0 0 4px}.learnl{display:block;width:100%;margin-top:12px;padding:11px 14px;border:0;border-radius:10px;background:var(--yellow-l);color:var(--navy);font:inherit;font-weight:700;font-size:15px;text-align:left;cursor:pointer;text-decoration:underline}
-.lk{margin:0;padding-left:20px}.lk li{margin:0 0 9px;line-height:1.5}.lw{border-left:4px solid var(--yellow-d);background:var(--yellow-l);border-radius:0 10px 10px 0;padding:10px 12px;margin:10px 0 0;line-height:1.5}#lMore{margin-top:16px}#lEx .lbl{margin-top:18px;scroll-margin-top:10px}.lo{list-style:upper-alpha;padding-left:28px;margin:8px 0}.lo li{margin:0 0 6px}.la{font-weight:700;color:var(--good);margin:6px 0}#lEx .stem{overflow-x:auto}#lEx svg{max-width:100%}
+.lk{margin:0;padding-left:20px}.lk li{margin:0 0 9px;line-height:1.5}.lk svg.fig,.refpv li>svg.fig{width:calc(100% + 20px);margin:8px auto 12px -20px}@media(min-width:600px){.lk svg.fig,.refpv li>svg.fig{width:100%;margin-left:auto}}.lw{border-left:4px solid var(--yellow-d);background:var(--yellow-l);border-radius:0 10px 10px 0;padding:10px 12px;margin:10px 0 0;line-height:1.5}#lMore{margin-top:16px}#lEx .lbl{margin-top:18px;scroll-margin-top:10px}.lo{list-style:upper-alpha;padding-left:28px;margin:8px 0}.lo li{margin:0 0 6px}.la{font-weight:700;color:var(--good);margin:6px 0}#lEx .stem{overflow-x:auto}#lEx svg{max-width:100%}
 .keep.one{grid-template-columns:1fr;margin-top:18px}.keep .simbtn{margin-right:8px}.keep .simbtn.line{background:#fff;box-shadow:inset 0 0 0 1.5px var(--navy)}
 .go.line{background:#fff;box-shadow:inset 0 0 0 2px var(--navy);margin-top:10px}.xw{display:flex;flex-direction:column;gap:8px}.xw .skill{flex:1}.simbtn.xp{background:#fff;box-shadow:inset 0 0 0 1.5px var(--navy)}.prnote{margin:8px 0 0;text-align:center;font-size:13.5px;color:var(--muted)}
 .mebox{display:flex;align-items:center;gap:12px;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
@@ -520,7 +520,7 @@ textarea.inp{min-height:70px;resize:vertical}
   .done .ps{background:#f6f7fa;padding:5pt 8pt;margin:0 0 10pt!important}.done .ps h4{margin:0 0 3pt;font-size:10.5pt;color:#1e2a4a}.done .ln span{overflow-wrap:anywhere}.done .ph .ln span.s{flex:0 0 150pt}
   .refpr .rfs{break-inside:avoid;margin:0 0 12pt}.sheetp #paper .refpr h3{font-size:11.5pt;color:#1e2a4a;margin:0 0 3pt;break-after:avoid}.refpr ul{margin:0;padding-left:15pt}.refpr li{margin:0 0 2.5pt}.refpr svg.fig{max-width:300pt;max-height:170pt;margin:3pt auto 5pt}.refpr .rfw{border-left:3pt solid #ffde59;padding:1pt 0 1pt 7pt;margin:4pt 0 0!important}.refpr .rfn{border:.8pt solid #1e2a4a;padding:4pt 7pt;margin:5pt 0 0!important;overflow-wrap:anywhere}
   /* worked examples: a skill may then run over a page, but never in the middle of the notes, a multiple choice question or a part */
-  .refpr .rfs.wx{break-inside:auto}.refpr .rfk{break-inside:avoid}.refpr .rfx{font-size:10pt;border-top:.6pt solid #999;margin:8pt 0 0;padding-top:5pt}.refpr .rfx.xmc{break-inside:avoid}.refpr .rfx.xe2{break-inside:auto}.refpr .rfx .rxh{font-weight:700;color:#1e2a4a;margin:0 0 3pt!important;break-after:avoid}.refpr .rfx .rxh small{display:inline;font-weight:400;font-size:9.5pt;color:#444;margin-left:7pt}
+  .refpr .rfs.wx{break-inside:auto}.refpr .rfk{break-inside:avoid}.refpr .rfs.tall,.refpr .tall .rfk{break-inside:auto}.refpr .tall li,.refpr .tall .rfw,.refpr .tall .rfn{break-inside:avoid}.refpr .rfx{font-size:10pt;border-top:.6pt solid #999;margin:8pt 0 0;padding-top:5pt}.refpr .rfx.xmc{break-inside:avoid}.refpr .rfx.xe2{break-inside:auto}.refpr .rfx .rxh{font-weight:700;color:#1e2a4a;margin:0 0 3pt!important;break-after:avoid}.refpr .rfx .rxh small{display:inline;font-weight:400;font-size:9.5pt;color:#444;margin-left:7pt}
   .refpr .rfx .stem{break-inside:avoid;break-after:avoid;overflow:visible}.refpr .rfx .part{break-inside:avoid;border:0;margin:0;padding:3pt 0 0}.refpr .rfx .part .pl{font-weight:700;color:#1e2a4a}.refpr .rfx .mk{font-size:9pt;color:#444}
   .refpr .rfx .sol{background:none;border-left:2pt solid #ffde59;border-radius:0;padding:0 0 0 7pt;margin:3pt 0 5pt;overflow:visible}.refpr .rfx .sol h4{font-size:9.5pt;text-transform:none;letter-spacing:0;color:#1e2a4a;margin:0 0 2pt}.refpr .rfx .sol p{margin:0 0 3pt!important}.refpr .rfx .la{color:#1e7b4b;font-weight:700}.refpr .rfx .sol .tip,.refpr .rfx .cpx{font-size:9.5pt;color:#222}.refpr .rfx.xmc svg.fig{max-height:155pt}.refpr .rfx .lo svg.fig{max-height:110pt!important}.sheetp #paper .refpr .rfx table.dt th,.sheetp #paper .refpr .rfx table.dt td{padding-top:1pt;padding-bottom:1pt}.refpr .rfx .lo{overflow:visible;margin:3pt 0;padding-left:20pt}.refpr .rfx .lo li{margin:0 0 2pt}
   .refpr .rfx svg.fig{max-width:290pt;max-height:180pt}.refpr .rfx .ftabw,.refpr .rfx .mxp{overflow:visible}
@@ -932,7 +932,7 @@ textarea.inp{min-height:70px;resize:vertical}
   /* Question codes. Every question carries a code (q.rc) that makes exactly the same question again, so a reported fault can be looked at.
      It holds the skill, the type, the state of the random numbers when the question was started, the answer-letter counts and what deal() gave.
      VER goes in the code: change it whenever a question generator changes, so that an old code is not trusted. */
-  const VER = "b4"; let RS = null, LOG = null, PLAY = null;
+  const VER = "b5"; let RS = null, LOG = null, PLAY = null;
   const stream = (R) => () => { R.h = (R.h + 0x6D2B79F5) | 0; let t = Math.imul(R.h ^ (R.h >>> 15), 1 | R.h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     /* ---------- numbers used in the real papers ----------
      Made by tests/makepapers.py from the 2019 to 2026 papers. A money question with one of these amounts, or with one of these pairs
@@ -10512,6 +10512,73 @@ textarea.inp{min-height:70px;resize:vertical}
     });
   });
 
+  /* =========================================================
+     Exam 2 styles for skills that were split on 30 Dec 2026, so that each part has a short answer example of its own.
+     ========================================================= */
+  /* ---------- 3A-3B Interpreting the slope ---------- */
+  E2_LS.push(function interpSlope() {
+    return loop(() => {
+      const L = lsLine(), c = L.c, a = r(L.a, 1), b = r(L.b, 2), m = Math.abs(b), k = rnd(3, 6), up = b > 0, way = up ? "increases" : "decreases"; if (m < 0.1 || nearHalf(m * k * 10, 0.02)) return null;
+      return item([`<p>A least squares line was fitted to data on ${c.x} and ${c.y}. The equation is</p><p class="eq">${c.y} = ${f(a)} ${up ? "+" : MINUS} ${f(m)} × ${c.x}</p>`], [
+        PS(`Which variable is the explanatory variable?`, [c.y, c.x], 1, `<p>The explanatory variable is the one multiplied by the slope, so it is <b>${c.x}</b>.</p>`),
+        PT(`Interpret the slope of the least squares line in terms of ${c.y} and ${c.x}.`, `<p>On average, ${c.y} ${way} by ${f(m)} ${c.yu} for each increase of one ${c.xu} in ${c.x}.</p>`, { guide: "1 mark: 'on average', the correct direction and amount, and both variables in the right order." }),
+        PN(`By how much does the predicted ${c.y} ${up ? "increase" : "decrease"} when ${c.x} increases by ${NW[k]} ${c.xu === "degree Celsius" ? "degrees Celsius" : c.xu + "s"}? Give your answer in ${c.yu}, rounded to one decimal place.`, { v: r(m * k, 1), dp: 1 }, `<p>Each increase of one ${c.xu} changes the prediction by ${f(m)}.</p><p>${k} × ${f(m)} = ${r(m * k, 2) === r(m * k, 1) ? "" : f(r(m * k, 2)) + " ≈ "}<b>${fmt(r(m * k, 1), 1)}</b></p>`, { why: [[r(Math.abs(a + b * k), 1), `This is a prediction for ${c.x} equal to ${k}. The question asks for the change, so use the slope only.`]] }),
+        PS(`What does the slope show about the direction of the association between ${c.x} and ${c.y}?`, ["positive", "negative", "no association"], up ? 0 : 1, `<p>The slope is ${up ? "positive" : "negative"}, so ${c.y} ${way} as ${c.x} increases. The association is <b>${up ? "positive" : "negative"}</b>.</p>`),
+      ], "", 2, 4);
+    });
+  });
+
+  /* ---------- 3A-3B Interpreting r and r² ---------- */
+  E2_LS.push(function interpR2() {
+    return loop(() => {
+      const L = lsLine(), c = L.c, rv = r(L.rv + rnd(-4, 4) / 1000, 3), pc = r(rv * rv * 100, 1), m = Math.abs(rv), neg_ = rv < 0; if (Math.abs(m - 0.75) < 0.015 || nearHalf(rv * rv * 1000, 0.03)) return null;
+      const st = m > 0.75 ? "strong" : "moderate", good = `${st} and ${neg_ ? "negative" : "positive"}`, opts = ["strong and positive", "strong and negative", "moderate and positive", "moderate and negative"];
+      return item([`<p>A least squares line is used to predict ${c.y} from ${c.x}. The association is linear, and the correlation coefficient is r = ${f(rv)}.</p>`], [
+        PN(`Calculate the coefficient of determination as a percentage. Round your answer to one decimal place.`, { v: pc, dp: 1, suf: "%" }, `<p>r<sup>2</sup> = (${f(rv)})<sup>2</sup> = ${f(r(rv * rv, 4))}, which is <b>${fmt(pc, 1)}%</b></p>`, { why: [[r(m * 100, 1), "This is r as a percentage. Square r first."]] }),
+        PT(`Interpret the coefficient of determination in terms of ${c.y} and ${c.x}.`, `<p>${fmt(pc, 1)}% of the variation in ${c.y} can be explained by the variation in ${c.x}.</p>`, { guide: "1 mark: percentage of the variation in the response variable that is explained by the variation in the explanatory variable." }),
+        PN(`What percentage of the variation in ${c.y} is not explained by the variation in ${c.x}? Round your answer to one decimal place.`, { v: r(100 - pc, 1), dp: 1, suf: "%" }, `<p>100 ${MINUS} ${fmt(pc, 1)} = <b>${fmt(r(100 - pc, 1), 1)}%</b></p>`, { why: [[r(100 - m * 100, 1), "This uses r. Use the coefficient of determination, r squared."]] }),
+        PS(`Describe the strength and direction of the association.`, opts, opts.indexOf(good), `<p>r is ${neg_ ? "negative" : "positive"}, and its size, ${f(m)}, is ${st === "strong" ? "0.75 or more" : "between 0.5 and 0.75"}. The association is <b>${good}</b>.</p>`),
+      ], "", 2, 4);
+    });
+  });
+
+  /* ---------- 3D-3E Predicting y when y has been transformed ---------- */
+  const PTR_CTX = [
+    { lead: "The number of downloads of a new game was recorded each day.", x: "days", xs: "the number of days", y: "downloads", w: "log", lo: 1, hi: 12, a: [150, 240, 100], b: [8, 15, 100], dp: 0 },
+    { lead: "The number of ants at a picnic spot was counted every few minutes.", x: "minutes", xs: "the number of minutes", y: "ants", w: "log", lo: 5, hi: 40, a: [60, 110, 100], b: [2, 4, 100], dp: 0 },
+    { lead: "A tank is filled using different numbers of pumps. The time taken, in minutes, was recorded.", x: "pumps", xs: "the number of pumps", y: "time", w: "rec", lo: 2, hi: 9, a: [2, 9, 1000], b: [8, 15, 1000], dp: 1 },
+    { lead: "Toy cars were released from ramps of different heights, in centimetres. The speed of each car at the bottom, in centimetres per second, was recorded.", x: "height", xs: "the height", y: "speed", w: "sq", lo: 10, hi: 60, a: [100, 900, 1], b: [900, 1500, 1], dp: 1 },
+  ];
+  const PTR = { log: [(y) => `log<sub>10</sub>(${y})`, (v) => Math.pow(10, v), (v) => `10<sup>${v}</sup>`, 3], rec: [(y) => frac("1", y), (v) => 1 / v, (v) => `1 ÷ ${v}`, 4], sq: [(y) => `(${y})<sup>2</sup>`, (v) => Math.sqrt(v), (v) => `√${v}`, 0] };
+  E2_TRANS.push(function predictTrans() {
+    return loop(() => {
+      const c = deal(PTR_CTX), T = PTR[c.w], a = rnd(c.a[0], c.a[1]) / c.a[2], b = rnd(c.b[0], c.b[1]) / c.b[2], x1 = rnd(c.lo + 1, c.hi - 1), x2 = rnd(c.lo + 1, c.hi - 1), out = Math.random() < 0.5, x3 = out ? c.hi + rnd(2, 4) : rnd(c.lo + 1, c.hi - 1); if (x1 === x2 || x3 === x1 || x3 === x2) return null;
+      const v1 = r(a + b * x1, T[3]), v2 = r(a + b * x2, 6), y2 = r(T[1](v2), c.dp), act = r(y2 + pick([-1, 1]) * Math.max(c.dp ? 0.5 : 2, r(y2 * rnd(4, 9) / 100, c.dp)), c.dp), res = r(act - y2, c.dp), tn = T[0](c.y), round = c.dp ? "one decimal place" : "the nearest whole number";
+      if (y2 < 5 || nearHalf(T[1](v2) * Math.pow(10, c.dp), 0.03)) return null; const ops = ["10<sup>number</sup>", "√number", "1 ÷ number"], say = { log: "10 to the power of the number", sq: "the square root of the number", rec: "1 divided by the number" }, sel = [say.log, say.sq, say.rec];
+      return item([`<p>${c.lead} A transformation was applied to ${c.y} to linearise the data. The least squares line is</p><p class="eq">${tn} = ${f(a)} + ${f(b)} × ${c.x}</p><p>The data had values of ${c.x} from ${c.lo} to ${c.hi}.</p>`], [
+        PN(`Find the predicted value of ${tn} when ${c.xs} is ${x1}.`, { v: v1, dp: dpOf(v1) }, `<p>${f(a)} + ${f(b)} × ${x1} = <b>${f(v1)}</b></p>`, { why: [[r(T[1](v1), dpOf(v1)), `This is the predicted ${c.y}. The question asks for the transformed value.`]] }),
+        PS(`The equation gives a value of ${tn}. What needs to be found to get the predicted value of ${c.y}?`, sel, { log: 0, sq: 1, rec: 2 }[c.w], `<p>Undo the transformation: find <b>${say[c.w]}</b>.</p>`),
+        PN(`Predict the value of ${c.y} when ${c.xs} is ${x2}. Round your answer to ${round}.`, { v: y2, dp: c.dp }, `<p>${tn} = ${f(a)} + ${f(b)} × ${x2} = ${f(v2)}</p><p>${c.y} = ${T[2](f(v2))} ≈ <b>${fmt(y2, c.dp)}</b></p>`, { why: [[r(v2, c.dp), `This is the value of the transformed variable. Undo the transformation to find ${c.y}.`]] }),
+        PN(`When ${c.xs} is ${x2}, the actual value of ${c.y} is ${fmt(act, c.dp)}. Calculate the residual, using your rounded prediction.`, { v: res, dp: c.dp }, `<p>Residual = actual value ${MINUS} predicted value</p><p>${fmt(act, c.dp)} ${MINUS} ${fmt(y2, c.dp)} = <b>${fmt(res, c.dp)}</b></p>`, { why: [[r(-res, c.dp), "The sign is wrong. Residual = actual value minus predicted value."]] }),
+        PS(`Is using the equation to predict ${c.y} when ${c.xs} is ${x3} an example of interpolation or extrapolation?`, ["interpolation", "extrapolation"], out ? 1 : 0, `<p>${x3} is ${out ? "outside" : "inside"} the data range (${c.lo} to ${c.hi}), so it is <b>${out ? "extrapolation" : "interpolation"}</b>.</p>`),
+      ], "", 4, 5);
+    });
+  });
+
+  /* ---------- 7G Who stayed ---------- */
+  E2_TMAT.push(function stayed() {
+    return loop(() => {
+      const s = tset(3), a = stayAll(s), i = rnd(0, 2), j = (i + rnd(1, 2)) % 3, t = s.T[i][i], n1 = cl(s.T[j][j] * s.S0[j][0]), n2 = cl(t * t * s.S0[i][0]), ch = 100 - a.v / s.tot * 100, C = s.c, again = C.at === "using" ? "use the same way of travelling" : `be at the same ${C.place}`; if (nearHalf(n2, 0.02) || nearHalf(ch * 10, 0.02)) return null;
+      return item([tStim(s), mxp(tMx(s), sMx(s, s.S0, "S<sub>0</sub>"))], [
+        PN(`What percentage of the ${C.what} ${atS(C, s.st[i])} one ${C.per} are expected to be ${atS(C, s.st[i])} again the next ${C.per}?`, { v: cl(t * 100), dp: 0, suf: "%" }, `<p>Column ${s.sh[i]}, row ${s.sh[i]} of T is ${f(t)}, which is <b>${cl(t * 100)}%</b>.</p>`),
+        PN(`How many of the ${C.what} who are ${atW(s, j, 0)} are expected to be ${atS(C, s.st[j])} again ${inP(C, 1)}?`.replace("books who are", "books that are"), { v: n1, dp: 0 }, `<p>${f(s.T[j][j])} × ${s.S0[j][0]} = <b>${n1}</b></p>`, { why: [[Math.round(Sn(s, 1)[j][0]), `This is everyone expected ${atW(s, j, 1)}. Some of them came from somewhere else.`]].filter((x) => x[0] !== n1) }),
+        PN(`In total, how many ${C.what} are expected to ${again} ${inP(C, 1)} as ${inP(C, 0)}?`, { v: a.v, dp: 0 }, a.txt),
+        PN(`What percentage of all the ${C.what} are expected to change ${C.place === "way of travelling" ? "to a different way of travelling" : "to a different " + C.place} ${inP(C, 1)}? Round your answer to one decimal place.`, { v: r(ch, 1), dp: 1, suf: "%" }, `<p>${s.tot} ${MINUS} ${a.v} = ${cl(s.tot - a.v)} ${C.what} change.</p><p>${cl(s.tot - a.v)} ÷ ${s.tot} × 100 = <b>${fmt(r(ch, 1), 1)}%</b></p>`, { why: [[r(100 - ch, 1), "This is the percentage that stay. The question asks for those that change."]] }),
+        PN(`How many of the ${C.what} who are ${atW(s, i, 0)} are expected to be ${atS(C, s.st[i])} in both ${C.per} 1 and ${C.per} 2? Round your answer to the nearest whole number.`.replace("in both day", "on both day").replace("books who are", "books that are"), { v: Math.round(n2), dp: 0 }, `<p>Stay for the first step and then for the second step: ${f(t)} × ${f(t)} × ${s.S0[i][0]} = ${n2 % 1 ? f(r(n2, 2)) + " ≈ " : ""}<b>${Math.round(n2)}</b></p>`, { why: [[Math.round(M.pow(s.T, 2)[i][i] * s.S0[i][0]), "This uses T squared, which also counts those that left and came back."]].filter((x) => x[0] !== Math.round(n2)) }),
+      ], "", 3, 4);
+    });
+  });
+
 
   const SKILLS = [
     { id: "types", area: "data", grp: 1, code: "1A", name: "Types of data", blurb: "Nominal, ordinal, discrete and continuous variables", gens: TYPES, e2: E2_TYPES },
@@ -10771,7 +10838,8 @@ const TOPICS = (() => {
     Quartiles and IQR from data: raw / raw
     Constructing a boxplot:  / constructBox freqBox tableBox noOutliers`);
   add("stats", `
-    Calculating the mean and standard deviation: meansd freq dotMeanSd combinedMean / listStats dayTable typeSd groupedMean oneMore
+    Mean and standard deviation from a list of values: meansd / listStats dayTable typeSd oneMore
+    Mean and standard deviation from a table, dot plot or groups: freq dotMeanSd combinedMean / groupedMean
     Missing values and changing the data: target wrong effect tsMean / summaryStats`);
   add("norm", `
     Percentages using the rule: between tail / ruleItem
@@ -10795,10 +10863,12 @@ const TOPICS = (() => {
     Explanatory and response variables: explan / negScatter
     Association and causation: cause noncausal /`);
   add("lsrl", `
-    Finding the equation of the line: slope intercept sfLine eqGraph slopeFromMeans alwaysTrue / fromSummary fromData boxEquation boxTemplate slopeFromR2 twoPoints threeColumns showR
+    Finding the line from summary statistics: slope intercept slopeFromMeans / fromSummary slopeFromR2 showR
+    Finding the line with CAS and other methods: sfLine eqGraph / fromData boxEquation boxTemplate twoPoints threeColumns
     Predictions and residuals: predict residual / fromEquation
-    Interpreting the slope and r²: slopeText r2 notExplained signR perUnit / 
-    The line and the point of means: meanline / meansOnLine
+    Interpreting the slope: slopeText perUnit / interpSlope
+    Interpreting r and r²: r2 notExplained signR / interpR2
+    The line and the point of means: meanline alwaysTrue / meansOnLine
     Drawing the line: / drawLine`);
   add("resid", `
     Calculating residuals: overunder countOver / residTable missingResid
@@ -10807,7 +10877,8 @@ const TOPICS = (() => {
   add("trans", `
     Choosing a transformation: circle / modelItem
     Fitting a line to transformed data: fit squaredX / fitItem recipItem boxLinearised boxTransform
-    Using a transformed equation: predict solve solveRecip / squareItem`);
+    Predicting with a transformed equation: predict / predictTrans
+    Working backwards to find x: solve solveRecip / squareItem`);
   add("tsf", `
     Trend and seasonality: identify scenario / features seasonPlot seasonEvidence
     Outliers and structural change: define spot / unusualFeature
@@ -10820,7 +10891,8 @@ const TOPICS = (() => {
     Smoothing with centring: centred / quarterlyCentred evenSmooth`);
   add("season", `
     Calculating seasonal indices: missing calc longMean / twoYears
-    Deseasonalising and reseasonalising: deseason reseason closedDay / deseasonTable trendForecast
+    Deseasonalising: deseason / deseasonTable
+    Reseasonalising: reseason closedDay / trendForecast
     Percentage to correct for seasonality: percent indexMeans / pctAdjust`);
   add("fore", `
     Fitting and interpreting a trend line: fit slope / forecast
@@ -10852,10 +10924,12 @@ const TOPICS = (() => {
     Comparing accounts: best same effStatements rateGap / effItem threeOffers
     Finding the nominal rate: nominal / nominalItem`);
   add("loan", `
-    Loan recurrence relations and final repayment: fromRec final findR yearsLoan finalDiff / loanRec describeToRec showRate
+    Loan recurrence relations: fromRec findR yearsLoan / loanRec describeToRec showRate
+    Finding the final repayment: final finalDiff / twoBalances
     Final repayment with a leftover balance: leftover / leftoverFinal
-    Repayments, balance and interest: repayment balance totalInt / solverLoan rateChange fortToMonth twoBalances
-    Changing the repayment: newrepay biggerThenFinal / changedRepayment
+    Finding a repayment or balance: repayment balance / solverLoan
+    Total interest paid: totalInt / fortToMonth
+    Changing the repayment or rate: newrepay biggerThenFinal / changedRepayment rateChange
     Amortisation tables: amort pctPrin howOften rateRise / amortLine`);
   add("iol", `
     Interest-only repayments and interest: repay balance total / iolBasic
@@ -10878,7 +10952,8 @@ const TOPICS = (() => {
   add("mintro", `
     Matrix from a rule: rule negcount whichRule / ruleMatrix
     Order and elements: order element elements represent / info
-    Types of matrices and the transpose: type symfill countType transElem / matrixTypes transposeItem`);
+    Types of matrices: type symfill countType / matrixTypes
+    The transpose: transElem / transposeItem`);
   add("mops", `
     Adding, subtracting and scalar multiples: comb elem context defined / sales combine
     Finding unknowns: unknown / unknownsItem
@@ -10889,7 +10964,8 @@ const TOPICS = (() => {
     Products in context: cost prodMeaning / shop stayCost missingFactor diagonalK
     Totals using summing matrices: summing whichCalc / summingItem totalRows`);
   add("minv", `
-    The determinant and when there is no inverse: det singular which statements prodInverse / inverseItem singularItem
+    Calculating a determinant: det / inverseItem
+    When there is no inverse: singular which statements prodInverse / singularItem
     Finding and checking an inverse: inverse inv3 / checkInverse inverse3`);
   add("mbin", `
     Permutation matrices: permword isperm findp fixed movesTo sortPerm / code buildPerm rowSwap
@@ -10902,7 +10978,8 @@ const TOPICS = (() => {
     Transition matrices and diagrams: read diagram missingLabel fillT / diagram fromWords missingPercents
     Calculating the next state: count s1 stay / gyms fillCalc
     Finding the previous state: back cond / previousState
-    Who stayed and where they came from: staysame camefrom stayLater / whereFrom`);
+    Who stayed: staysame stayLater / stayed
+    Where they came from: camefrom / whereFrom`);
   add("mequil", `
     Long-term numbers and percentages: long pct longOther / steadyPct
     When a number is first reached: first / longTerm peakNumber
@@ -10911,7 +10988,8 @@ const TOPICS = (() => {
   add("mapply", `
     Leslie matrices: lread lstep ltotal lform / les lesTrend
     Life-cycle diagrams: lcycle / lifeCycle
-    Transitions with additions or removals: tsb tsbmean tsbback findThenNext / plusB joinLeave unknownAdd capped backAndForward
+    Next state with additions or removals: tsb tsbmean / plusB joinLeave capped
+    Working backwards or finding what was added: tsbback findThenNext / unknownAdd backAndForward
     Keeping the numbers constant: constantB / keepConstant`);
   add("ngraph", `
     Vertices, edges and degrees: degsum deg even fromdeg / mapGraph metBefore
@@ -10990,6 +11068,8 @@ const TOPICS = (() => {
     add("lsrl:drawLine", { to: 2, from: [0, 1], draw: 1, k: (g) => ({ a: g[0], b: g[1] }) });
     add("lsrl:fromSummary", { to: 1, from: [0], k: (g, c, q) => { const x = grab(q.part(1).sol, /\) × ([\d.]+)/) || grab(q.part(1).sol, / × ([\d.]+)/); return x ? c[1] - x * (g[0] - c[0]) : null; } }, ratio(2, 0));
     add("resid:residTable", diff(1, 0, -1)); add("resid:missingResid", diff(1, 0, -1), over(2, 1)); add("resid:residItem", over(1, 0));
+    add("lsrl:interpR2", diff(2, 0, -1)); add("trans:predictTrans", diff(3, 2, -1));
+    add("tmat:stayed", { to: 3, from: [2], k: (g, c, q) => { const n = grab(q.part(3).sol, /\u00f7 (\d+) \u00d7 100/); return n ? 100 - 100 * g[2] / n : null; } });
     add("trans:fitItem", line(2)); add("trans:recipItem", line(2)); add("fore:forecast", line(2));
     const slopeT = (to, from) => ({ to, from: [from], k: (g, c, q) => { const m = plain(q.part(to).sol).match(/([+-]) ([\d.]+) × /); return m ? c[to] + (m[1] === "-" ? -1 : 1) * Number(m[2]) * (g[from] - c[from]) : null; } });
     add("fore:reseasonForecast", slopeT(1, 0), ratio(2, 1)); add("fore:monthlyForecast", slopeT(1, 0), ratio(2, 1));
@@ -11195,7 +11275,12 @@ const TOPICS = (() => {
       *Mean* ~= {sum of the values|number of values}~ // So ~sum = mean × number of values~.
       To find a missing value, find the total you need, then subtract the values you know.
       The standard deviation measures spread around the mean. Use s_{x} on your calculator.
+      *From a list of values.* Open Statistics on your ClassPad and type the values into list1. // Tap Calc, One-Variable. Set XList to list1 and Freq to 1, then tap OK. // Read the mean and s_{x}.
+      *From a frequency table or dot plot.* Each value counts as many times as its frequency: // ~mean = {sum of (value × frequency)|sum of the frequencies}~ // On your ClassPad, type the values into list1 and the frequencies into list2. Set XList to list1 and Freq to list2.
+      *From grouped data*, you do not know the exact values. For the largest possible mean, use the top value of every interval. For the smallest possible mean, use the bottom value of every interval.
+      *Joining two groups.* Find the sum for each group (mean × number of values). Add the sums, then divide by the total number of values.
       Adding the same number to every value changes the mean but not the standard deviation.
+      ! In a frequency table, divide by the sum of the frequencies, not by the number of rows.
       ! Only round when the question tells you to. If it does not, give the exact answer.`);
     add("norm", `
       In a bell-shaped distribution, about 68% of values are within 1 standard deviation of the mean, 95% within 2 and 99.7% within 3.
@@ -11233,12 +11318,17 @@ const TOPICS = (() => {
       Association does not mean causation. There may be a common response, a confounding variable or a coincidence.
       ! Judge strength from r, not r². If r² = 0.64, then r = 0.8 or −0.8, so the association is strong.`);
     add("lsrl", `
-      The *line* is ~y = a + bx~, where y is the response variable and x is the explanatory variable. In words, ~response = a + b × explanatory~. The *intercept* is a and the *slope* is b. It can be found in many ways, usually with ClassPad: enter the data in Statistics, then tap Calc, Regression, Linear Reg.
-      *Using summary statistics* (means, standard deviations and r): // Find the slope first: ~b = r × {s_{y}|s_{x}}~ // Then the intercept: ~a = mean of y − b × mean of x~ // Here x is explanatory and y is response.
-      Slope in words: "On average, [response] increases by b [units] for each one-unit increase in [explanatory]." Say "decreases" when b is negative.
+      The *line* is ~y = a + bx~, where y is the response variable and x is the explanatory variable. In words, ~response = a + b × explanatory~. The *intercept* is a and the *slope* is b. Look at what the question gives you to choose a method.
+      *Method 1: summary statistics.* Use this when you are given the means, standard deviations and r, but not the data. // *Step 1.* Decide which variable is x and which is y. To predict score from hours, hours is x (explanatory) and score is y (response). // *Step 2.* Write down r, then the mean and standard deviation of each variable. Label them x or y. // *Step 3.* Find the slope: ~b = r × {s_{y}|s_{x}}~ // *Step 4.* Find the intercept: ~a = mean of y − b × mean of x~ // *Step 5.* Write the equation with the variable names: ~response = a + b × explanatory~
+      *Finding r from the slope* uses the same rule, rearranged: ~r = b × {s_{x}|s_{y}}~
+      *Method 2: ClassPad.* Use this when you are given the data. // Open Statistics. Type the explanatory values into list1 and the response values into list2. // Tap Calc, Regression, Linear Reg. Set XList to list1 and YList to list2, then tap OK. // Read the intercept (a), the slope (b), r and r².
+      *Other methods.* From a drawn line, use two points on it: ~b = {rise|run}~ // Then put one point into ~y = a + bx~ to find a. // If you know a or b and both means, use the point (mean of x, mean of y). It is always on the line.
+      *Interpreting the slope*: "On average, [response] increases by b [units] for each one-unit increase in [explanatory]." Say "decreases" when b is negative.
       *Residual* ~= actual value − predicted value~.
-      *r²* is the *coefficient of determination*. It is the correlation coefficient r squared, and it tells you how much of the variation in the response variable is explained by the explanatory variable. Write it as a percentage. If r = 0.9, then r² = 0.81, which is 81%. In words: "81% of the variation in [response] can be explained by the variation in [explanatory]."
+      *Interpreting r²*: r² is the *coefficient of determination*. It is the correlation coefficient r squared, and it tells you how much of the variation in the response variable is explained by the explanatory variable. Write it as a percentage. If r = 0.9, then r² = 0.81, which is 81%. In words: "81% of the variation in [response] can be explained by the variation in [explanatory]."
+      *Finding r from r²*: take the square root, then give r the same sign as the slope. If r² = 0.81 and the slope is negative, r = −0.9.
       Predicting inside the range of the data is *interpolation*. Predicting outside it is *extrapolation* and is less reliable.
+      ! In Method 1, the standard deviation of the *response* variable, s_{y}, goes on top. The slope must have the same sign as r.
       ! Significant figures start at the first non-zero digit. 0.05163 to three significant figures is 0.0516.
       ! Interpolation or extrapolation depends on the *explanatory* value, not on the predicted value.`);
     add("resid", `
@@ -11252,8 +11342,11 @@ const TOPICS = (() => {
       A transformation can straighten a curved scatterplot. The choices are squared, log_{10} and reciprocal (1 over the variable), on x or y.
       Use the *circle of transformations*: match the curve to a quarter of the circle, then pick a transformation listed for that quarter.
       On your calculator, make a new list for the transformed variable, then fit the least squares line to it.
-      To predict, put the value into the transformed equation. If y was transformed, undo it at the end: 10^{number}, square root or reciprocal.
-      ! Write the transformed variable in the equation, for example log_{10}(weight), not just weight.`);
+      *Predicting y.* // *Step 1.* Put the x value into the equation. If x is transformed, square it, take its log_{10} or find 1 over it. // *Step 2.* Work out the right side. // *Step 3.* If y is transformed, undo it.
+      *Working backwards to find x.* // *Step 1.* Put the y value into the equation. If y is transformed, transform the value first. // *Step 2.* Subtract the intercept, then divide by the slope. // *Step 3.* If x is transformed, undo it.
+      *Undoing a transformation*: // for log_{10}, find 10^{number} // for squared, find the square root // for a reciprocal, find 1 ÷ the number
+      ! Write the transformed variable in the equation, for example log_{10}(weight), not just weight.
+      ! Check whether your answer is the variable or the transformed variable. If log_{10}(weight) = 2, then weight = 10^{2} = 100.`);
     add("tsf", `
       *Trend*: a long-term increase or decrease.
       *Seasonality*: a pattern that repeats in a fixed period of a year or less, such as every summer.
@@ -11271,10 +11364,12 @@ const TOPICS = (() => {
     add("season", `
       *Seasonal index* ~= {value for the season|average for the year}~
       Seasonal indices add to the number of seasons: 4 for quarters, 12 for months.
-      *Deseasonalised value* ~= {actual value|seasonal index}~
-      *Actual value* ~= deseasonalised value × seasonal index~
       An index of 1.2 means 20% above the average season. An index of 0.8 means 20% below.
+      *Deseasonalising* takes the seasonal effect out. You start with the actual value and *divide* to find the deseasonalised value: // ~= {actual value|seasonal index}~
+      *Reseasonalising* puts the seasonal effect back in. You start with the deseasonalised value and *multiply* to find the actual value: // ~= deseasonalised value × seasonal index~
+      *Which one?* A trend line fitted to deseasonalised data gives a deseasonalised prediction. If the question asks for the actual value, multiply by the index for that season.
       *Correcting for seasonality*: percentage change // ~= ({1|seasonal index} − 1) × 100~ // A positive answer means increase the actual value by that percentage. A negative answer means decrease it.
+      ! Check your answer. For an index above 1, the deseasonalised value is smaller than the actual value. For an index below 1, it is larger.
       ! To correct for seasonality, find 1 ÷ index. For an index of 0.8, 1 ÷ 0.8 = 1.25, so increase by 25%, not 20%.`);
     add("fore", `
       Number the time periods 1, 2, 3 and so on, and use this number as the explanatory variable.
@@ -11293,13 +11388,15 @@ const TOPICS = (() => {
       For "showing recursive calculations", use the recurrence relation and write every step: ~V_{1} = 1.05 × 2000 = 2100~, then ~V_{2} = 1.05 × 2100 = 2205~.
       ! Do not round until the final answer, and write each step. An answer alone does not earn the mark.`);
     add("flat", `
-      *Flat rate*: the value falls by the same amount D each year.
-      *Recurrence relation* (one step at a time, from the value before): ~V_{0} = starting value~, ~V_{n+1} = V_{n} − D~.
-      *nth term rule* (straight to any value, from n): ~V_{n} = V_{0} − nD~.
-      ~D = {rate|100} × the *starting* value~
-      *Unit cost*: the value falls by the same amount for each use, such as each kilometre. The same two formulas work, with D as the cost per unit and n as the number of units.
-      *Depreciation* ~= cost per unit × number of units~
+      *Flat rate*: the value falls by the same amount each year. D is the depreciation each year and n is the number of years.
+      *Flat rate depreciation each year*: // ~D = {rate|100} × the *starting* value~
       *Annual flat rate* ~= {D|V_{0}} × 100~
+      *Unit cost*: the value falls by the same amount for each use, such as each kilometre or each page. D is the depreciation for one unit and n is the number of units.
+      *Unit cost depreciation* ~= cost per unit × number of units~
+      *Cost per unit* ~= {starting value − later value|number of units used}~
+      *Recurrence relation* (one step at a time, from the value before): ~V_{0} = starting value~, ~V_{n+1} = V_{n} − D~. // For flat rate, each step is one year. For unit cost, each step is one unit.
+      *nth term rule* (straight to any value, from n): ~V_{n} = V_{0} − nD~. // For flat rate, put in the number of years. For unit cost, put in the number of units.
+      ! For unit cost, n is not the number of years. If a machine makes 500 units a year for 3 years, n = 1500.
       ! Check which one is asked for. A recurrence relation must include V_{0} = starting value. A rule for V_{n} must not have V_{n+1} in it.`);
     add("rbd", `
       The value falls by the same *percentage* each year, so the amount lost gets smaller.
@@ -11331,11 +11428,16 @@ const TOPICS = (() => {
       ! To explain why the nominal rate is lower, say it does not take the compounding into account.`);
     add("loan", `
       *Recurrence relation* (one step at a time, from the value before): ~V_{0} = amount borrowed~, ~V_{n+1} = R × V_{n} − D~. Interest is added first, then the repayment D is taken off.
+      *R* ~= 1 + {rate per year|100 × number of payments in a year}~
       *No nth term rule needed*: to go straight to a later balance, use Finance Solver, with N as the number of payments.
-      *Finance Solver*: // N = number of payments // I% = interest rate per year // PV = amount borrowed, positive (you receive it) // PMT = repayment, negative (you pay it) // FV = 0 when fully repaid // P/Y and C/Y = number of payments in a year
+      *Finance Solver*: // N = number of payments // I% = interest rate per year // PV = amount borrowed, positive (you receive it) // PMT = repayment, negative (you pay it) // FV = 0 when fully repaid, or negative when some is still owed // P/Y and C/Y = number of payments in a year
+      *Finding a repayment*: enter everything except PMT, then solve for PMT. // *Finding a balance*: enter N as the number of payments made so far, then solve for FV. Ignore the negative sign when you write the balance.
+      *Finding the final repayment.* // *Step 1.* Find the total number of payments. If you are not told, solve for N and round up. // *Step 2.* Use Finance Solver with N as one less than this, and solve for FV. This is the balance after the second last payment. // *Step 3.* Add one more period of interest: ~final repayment = that balance × R~
+      *Total interest on a loan that is fully repaid* // ~= total of all payments − amount borrowed~ // If the last payment is different, the total of all payments is // ~repayment × (N − 1) + final repayment~
+      *Total interest part of the way through a loan* // ~= total paid so far − principal repaid~ // The principal repaid is how much the loan has gone down by: // ~= amount borrowed − balance now~
       In an amortisation table: // ~interest = old balance × rate per period~ // ~principal reduction = payment − interest~ // ~new balance = old balance − reduction~
-      *Total interest* ~= total of all payments − amount borrowed~
-      ! The final payment is usually slightly different. Find the balance after the second last payment, then add one period of interest.`);
+      ! The final repayment is not the balance after the second last payment. One more period of interest is added to that balance first.
+      ! Total interest is not the total paid. Some of each payment pays back the loan itself.`);
     add("iol", `
       Each repayment only covers the interest, so the balance never changes.
       *Recurrence relation* (one step at a time, from the value before): ~V_{0} = amount borrowed~, ~V_{n+1} = R × V_{n} − D~, where D is exactly the interest. So ~V_{n} = V_{0}~ every time.
@@ -11374,9 +11476,12 @@ const TOPICS = (() => {
       Order is *rows × columns*. A 2 × 3 matrix has 2 rows and 3 columns.
       The element a_{ij} is in row i, column j. Row first, then column.
       For a rule such as ~a_{ij} = 2i + j~, substitute the row for i and the column for j.
-      The *transpose* swaps rows and columns. The symbol is a small T: the transpose of A is written A^{T}.
-      A *symmetric* matrix equals its transpose: ~A = A^{T}~.
-      A *diagonal* matrix has zeros everywhere off the leading diagonal.
+      A *row* matrix has one row. A *column* matrix has one column. A *square* matrix has the same number of rows and columns.
+      The *leading diagonal* of a square matrix goes from the top left to the bottom right. The types below are all square.
+      A *diagonal* matrix has zeros everywhere off the leading diagonal. // An *identity* matrix is a diagonal matrix with only 1s on the leading diagonal.
+      An *upper triangular* matrix has zeros everywhere below the leading diagonal. // A *lower triangular* matrix has zeros everywhere above it.
+      A *symmetric* matrix is the same on both sides of the leading diagonal, so it equals its transpose: ~A = A^{T}~.
+      The *transpose* swaps rows and columns. The symbol is a small T: the transpose of A is written A^{T}. // Row 1 becomes column 1, row 2 becomes column 2, and so on. // The order swaps too: a 2 × 3 matrix becomes 3 × 2. // The element in row i, column j moves to row j, column i.
       ! To explain an element, describe both its row and its column in context.`);
     add("mops", `
       You can add or subtract matrices only if they have the *same order*. Add or subtract matching elements.
@@ -11393,12 +11498,13 @@ const TOPICS = (() => {
       *Summing columns*: multiply on the *left* by a row of 1s.
       ! When you interpret a product, check whether the rows or the columns were added.`);
     add("minv", `
-      For a 2 × 2 matrix with a and b in row 1, and c and d in row 2: // ~*determinant* = ad − bc~
-      A matrix has an inverse only if it is square and its determinant is *not zero*.
+      *Calculating a determinant.* For a 2 × 2 matrix with a and b in row 1, and c and d in row 2: // ~*determinant* = ad − bc~
+      *When there is no inverse.* A matrix has an inverse only if it is square and its determinant is *not zero*. So there is no inverse when the matrix is not square, or when the determinant is 0.
+      *Finding an unknown so that there is no inverse.* // *Step 1.* Write the determinant using the unknown: ad − bc. // *Step 2.* Make it equal to 0. // *Step 3.* Solve for the unknown.
       The *identity matrix*, I, has 1s on the leading diagonal and 0s everywhere else.
       A matrix times its inverse is the identity matrix: ~A × A^{−1} = I~.
       The 2 × 2 inverse: swap a and d, change the signs of b and c, then divide every element by the determinant.
-      ! For "no inverse", make the determinant equal to 0 and solve.`);
+      ! Take care with negative numbers in ad − bc. Subtracting a negative product is the same as adding.`);
     add("mbin", `
       A *binary* matrix has only 0s and 1s.
       A *permutation* matrix has exactly one 1 in each row and each column.
@@ -11419,7 +11525,10 @@ const TOPICS = (() => {
       After n steps: ~S_{n} = T^{n} × S_{0}~
       The previous state is ~S_{0} = T^{−1} × S_{1}~.
       *Number who move* ~= element × number in that column's group~
-      ! The leading diagonal shows those who *stay*. To find how many move, use an element off the diagonal.`);
+      *Who stayed.* Use the leading diagonal. The number who stay is // ~diagonal element × number there now~ // Do this for each state and add the answers to get everyone who stayed. // To stay for two steps in a row, multiply by the diagonal element twice.
+      *Where they came from.* Use the *row* of the state they are in next. // *Step 1.* Multiply each element in that row by the number in its column's group now. // *Step 2.* Add these to get the total in that state next. // *Step 3.* The percentage who came from one state is // ~{number from that state|total from step 2} × 100~
+      ! The leading diagonal shows those who *stay*. To find how many move, use an element off the diagonal.
+      ! "What percentage of those at B next came from A?" is not the element in the matrix. Divide by the total at B *next*.`);
     add("mequil", `
       In the long term, the numbers in each state often stop changing. This is the *equilibrium* or steady state.
       Find it by trying a large power, such as T^{50} × S_{0}, then check that T^{51} × S_{0} is the same.
@@ -11429,8 +11538,10 @@ const TOPICS = (() => {
     add("mapply", `
       *Leslie* matrix: the first row holds birth rates. The survival rates sit just below the leading diagonal.
       Population after n steps: ~S_{n} = L^{n} × S_{0}~
-      With additions or removals: ~S_{n+1} = T × S_{n} + B~ // A negative number in B means some are removed.
-      Do these one step at a time, because the same B is added at every step.
+      *Next state with additions or removals*: ~S_{n+1} = T × S_{n} + B~ // *Step 1.* Multiply T by the state now. // *Step 2.* Add B. A negative number in B means some are removed. // *Step 3.* For another step, start again with your new answer. You can't use T^{n}, because B is added at every step.
+      *Working backwards to the state before*: ~S_{n} = T^{−1} × (S_{n+1} − B)~ // *Step 1.* Take B away first. // *Step 2.* Multiply by the inverse of T, with the inverse on the left.
+      *Finding what was added or removed*: ~B = S_{n+1} − T × S_{n}~ // *Step 1.* Multiply T by the state before. // *Step 2.* Take this away from the state after. // A positive number was added. A negative number was removed.
+      ! When working backwards, take B away *before* you use the inverse. It was the last thing added, so it comes off first.
       ! Do not round the numbers in the middle steps. Round only the final answer.`);
 
     /* ----- Networks ----- */
@@ -11438,11 +11549,11 @@ const TOPICS = (() => {
       A graph is made of *vertices* (the points) joined by *edges* (the lines).
       A *loop* is an edge that joins a vertex to itself.
       *Multiple edges* are two or more edges that join the same two vertices.
+      A *bridge* is an edge that disconnects the graph if removed.
       The *degree* of a vertex is the number of edge ends that meet it. A loop adds 2.
       *Sum of all the degrees* ~= 2 × number of edges~
       In an *adjacency matrix*, each number counts the edges between two vertices. A loop is a 1 on the leading diagonal.
       A *complete* graph joins every pair of vertices once and has n(n − 1) ÷ 2 edges.
-      A *bridge* is an edge that disconnects the graph if removed.
       ! Equivalent (isomorphic) graphs can look different. Check that the same vertices are joined.`);
     add("neuler", `
       A *planar* graph can be drawn with no edges crossing.
@@ -11451,6 +11562,7 @@ const TOPICS = (() => {
       A *tree* has no cycles. // It has ~e = v − 1~ and 1 face.
       ! Euler's formula works only if the graph is connected and planar. Redraw crossing edges before counting faces.`);
     add("nwalk", `
+      The name of a route depends on what can repeat and whether it ends where it starts.
       *Eulerian* is about *edges*: use every edge exactly once.
       *Hamiltonian* is about *vertices*: visit every vertex exactly once.
       Eulerian *circuit* (ends where it starts): all degrees are even.
@@ -11479,11 +11591,12 @@ const TOPICS = (() => {
       The route with the fewest edges is not always the shortest.
       ! Read what is asked for: the *route* or the *distance*. Giving only the route earns no mark when the distance is wanted.`);
     add("nmatch", `
-      Allocate one task to each person for the smallest total.
-      *Hungarian algorithm*: subtract the smallest number in each row, then in each column. Cover all the zeros with as few lines as possible.
-      If the number of lines equals the number of tasks, allocate using the zeros. If not, subtract the smallest uncovered number from every uncovered number, add it where lines cross, and cover again.
-      For a *maximum*, first subtract every number from the largest number in the table.
-      ! Find the total using the *original* table, not the reduced one.`);
+      In an *allocation*, each person gets one task and each task goes to one person.
+      A *bipartite graph* has two groups of vertices, such as people and tasks. Every edge joins one group to the other. An edge shows that the person can do the task. // To allocate, start with a person or task that has only one edge. Cross off what is used, then look again.
+      *Minimum allocation* (Hungarian algorithm), for the smallest total: // *Step 1.* Subtract the smallest number in each row from that row. // *Step 2.* Subtract the smallest number in each column from that column. // *Step 3.* Cover all the zeros with as few lines as possible. // *Step 4.* If the number of lines equals the number of tasks, allocate using the zeros. // *Step 5.* If not, find the smallest uncovered number. Subtract it from every uncovered number and add it where lines cross. Then go back to step 3.
+      *Maximum allocation*, for the largest total: // *Step 1.* Find the largest number in the whole table. // *Step 2.* Subtract every number from it to make a new table. // *Step 3.* Use the steps for a minimum on the new table.
+      ! Find the total using the *original* table, not the reduced one.
+      ! For a maximum, do not start with the row minimums. Change the table first.`);
     add("nprec", `
       An *immediate predecessor* must finish just before an activity can start.
       In an activity network, edges are activities and every edge needs an arrow.
@@ -11503,7 +11616,7 @@ const TOPICS = (() => {
       If there are two critical paths, both must be shortened. Look for an activity that is on both.
       A delay affects the finish only if it is longer than the float.
       ! Do not pay for a reduction that does not shorten the whole project.`);
-    /* ----- Pictures shown above the key ideas (L.id.fig) ----- */
+    /* ----- Pictures (L.id.fig). FIGAT in learnfig.js says which key idea each one sits under ----- */
     const txt = (x, y, t, o = "") => `<text x="${x.toFixed(1)}" y="${y}" text-anchor="middle" ${o}>${t}</text>`, NAVY = "#1c2747", BIG = 'font-size="14.5" font-weight="bold"', SMALL = 'font-size="14"';
     const fig = (h, label, body) => `<svg viewBox="0 0 420 ${h}" class="fig small" role="img" aria-label="${label}" ${FONT}>${body}</svg>`;
     // A bracket from a to b at height y with a label in its middle
@@ -11667,6 +11780,12 @@ const TOPICS = (() => {
       s += ln(X(0), Y(20), X(8), Y(60), 'style="stroke:#d8a900;stroke-width:4"') + V.map(([x, y]) => dot(X(x), Y(y), 4.5)).join("") + ln(X(6), Y(50), X(6), Y(60), dash) + b(X(6) - 38, Y(56), "residual") + dot(X(0), Y(20), 6, Y1) + tl(X(0) + 12, Y(12), "intercept a = 20", 'font-weight="bold"') + ln(X(3), Y(35), X(4), Y(35)) + ln(X(4), Y(35), X(4), Y(40));
       return s + t(X(3.5), Y(35) + 16, "1") + tl(X(4) + 9, Y(33) + 2, "slope b = 5 (up 5)", 'font-weight="bold"') + t(232, 248, "explanatory variable (x)") + up(16, 116, "response (y)") + b(232, 266, "y = 20 + 5x");
     })());
+    on("lsrl", 318, "Finding the line from summary statistics. Hours of study, x, has mean 8 and standard deviation 2. Test score, y, has mean 60 and standard deviation 10. r is 0.8. Slope b = 0.8 times 10 over 2 = 4. Intercept a = 60 minus 4 times 8 = 28. The line is test score = 28 + 4 times hours of study.", (() => {
+      const fr = (x, y, p, q, w, c, d) => rc(x - w / 2, y - 24, w, 21, c, 'style="stroke:none"') + rc(x - w / 2, y + 3, w, 21, d, 'style="stroke:none"') + t(x, y - 8, p) + ln(x - w / 2, y, x + w / 2, y) + t(x, y + 19, q);
+      return b(210, 18, "Method 1: summary statistics") + tab(20, 30, [150, 70, 160], [["", "Mean", "Standard deviation"], ["hours of study (x)", "8", "2"], ["test score (y)", "60", "10"]], (i, j) => (j && i ? (i === 2 ? Y1 : B1) : j ? "#fff" : null)) + b(210, 130, "r = 0.8")
+        + tl(20, 170, "Slope", 'font-weight="bold"') + tl(100, 170, "b = r ×") + fr(166, 165, sub("s", "y"), sub("s", "x"), 24, Y1, B1) + tl(186, 170, "= 0.8 ×") + fr(254, 165, "10", "2", 26, Y1, B1) + tl(274, 170, "= 4", 'font-weight="bold"')
+        + tl(20, 218, "Intercept", 'font-weight="bold"') + tl(100, 218, "a = mean of y − b × mean of x") + tl(100, 242, "a = 60 − 4 × 8 = ") + tl(214, 242, "28", 'font-weight="bold"') + note(264, "test score = 28 + 4 × hours of study");
+    })());
     on("tsf", 330, "Five small time series plots: an increasing trend, seasonality that repeats each year, a structural change where the level jumps, an outlier, and irregular fluctuations.", (() => {
       const W = [["Trend", (i) => 10 + i * 4.2 + [0, 5, -3, 4, -4, 3][i % 6]], ["Seasonality", (i) => 28 + [0, 26, 10, -16][i % 4]], ["Structural change", (i) => (i < 8 ? 16 : 58) + [0, 6, -4, 5, -5][i % 5]], ["Outlier", (i) => (i === 9 ? 78 : 24 + [0, 6, -4, 5, -5][i % 5])], ["Irregular", (i) => 38 + [0, 14, -12, 6, -18, 10, 20, -6, -14, 12, 4, -20, 8, 16, -8, 2][i]]], S0 = ["long-term rise or fall", "repeats every year", "sudden new level", "one unusual point", "always present"];
       return W.map(([m, g], i) => { const x = 14 + (i % 3) * 138 + (i > 2 ? 69 : 0), y = 96 + (i > 2 ? 168 : 0), P = Array.from({ length: 16 }, (_, k) => [x + 6 + k * 7.6, y - g(k)]); return `<path d="M${x},${y - 88}V${y}H${x + 124}" fill="none" stroke="#000" stroke-width="1.5"/>` + poly(P, 'style="stroke-width:1.5"') + P.map((p, k) => dot(p[0], p[1], m === "Outlier" && k === 9 ? 5 : 2.6, m === "Outlier" && k === 9 ? Y1 : N)).join("") + t(x + 62, y + 17, "time") + b(x + 62, y + 38, m) + t(x + 62, y + 56, S0[i]); }).join("");
@@ -11764,7 +11883,8 @@ const TOPICS = (() => {
       return head(4, "Summing rows: column of 1s on the right") + mat(36, 68, A, { fill: (i) => (i ? null : Y1) }) + b(134, 82, "×") + mat(166, 54, [[1], [1], [1]], { fill: () => Y2 }) + b(200, 82, "=") + mat(234, 68, [[6], [5]], { fill: (i) => (i ? null : Y1) }) + b(336, 72, "row 1 total") + t(336, 92, "1 + 2 + 3 = 6")
         + head(140, "Summing columns: row of 1s on the left") + mat(36, 214, [[1, 1]], { fill: () => Y2 }) + b(100, 214, "×") + mat(134, 200, A, { fill: (i, j) => (j ? null : Y1) }) + b(232, 214, "=") + mat(264, 214, [[5, 2, 4]], { w: 28, fill: (i, j) => (j ? null : Y1) }) + b(375, 208, "column 1") + t(375, 228, "1 + 4 = 5");
     })());
-    on("minv", 214, "The matrix A has a and b in row 1, and c and d in row 2. The determinant is a times d minus b times c. The inverse is 1 over the determinant, times the matrix with d and negative b in row 1, and negative c and a in row 2.", b(34, 54, "A =") + mat(76, 40, [["a", "b"], ["c", "d"]], { fill: (i, j) => (i === j ? Y1 : B1) }) + b(280, 44, `determinant of A = ad ${MINUS} bc`) + t(280, 66, "yellow product minus grey product") + b(34, 134, `${sup("A", MINUS + "1")} =`) + t(88, 124, "1") + ln(62, 130, 114, 130) + t(88, 147, "ad " + MINUS + " bc") + mat(144, 120, [["d", MINUS + "b"], [MINUS + "c", "a"]], { fill: (i, j) => (i === j ? Y1 : B1) }) + b(300, 124, "a and d swap places") + t(300, 144, "b and c change sign") + note(172, "These letters show where each number goes."));
+    on("minv", 122, "The matrix A has a and b in row 1, and c and d in row 2. The determinant is a times d minus b times c.", b(34, 54, "A =") + mat(76, 40, [["a", "b"], ["c", "d"]], { fill: (i, j) => (i === j ? Y1 : B1) }) + b(280, 44, `determinant of A = ad ${MINUS} bc`) + t(280, 66, "yellow product minus grey product") + note(84, "These letters show where each number goes."));
+    on("minv", 96, "The inverse of A is 1 over the determinant, times the matrix with d and negative b in row 1, and negative c and a in row 2.", b(34, 54, `${sup("A", MINUS + "1")} =`) + t(88, 44, "1") + ln(62, 50, 114, 50) + t(88, 67, "ad " + MINUS + " bc") + mat(144, 40, [["d", MINUS + "b"], [MINUS + "c", "a"]], { fill: (i, j) => (i === j ? Y1 : B1) }) + b(300, 44, "a and d swap places") + t(300, 64, "b and c change sign"));
     on("minv", 200, "Finding the inverse of the matrix 4, 2, 5, 3. The determinant is 4 times 3 minus 2 times 5, which is 2. Swap 4 and 3, change the signs of 2 and 5, then divide by 2.", b(28, 50, "A =") + mat(68, 36, [[4, 2], [5, 3]], { fill: (i, j) => (i === j ? Y1 : B1) }) + b(272, 34, `determinant = 4 × 3 ${MINUS} 2 × 5`) + b(272, 56, "= 2 (not 0, so A has an inverse)") + b(30, 124, `${sup("A", MINUS + "1")} =`) + t(68, 114, "1") + ln(60, 120, 76, 120) + t(68, 137, "2") + mat(102, 110, [[3, MINUS + 2], [MINUS + 5, 4]], { fill: (i, j) => (i === j ? Y1 : B1) }) + rc(190, 98, 16, 16, Y1) + tl(214, 111, "swap these two") + rc(190, 124, 16, 16, B1) + tl(214, 137, "change these two signs") + note(156, "Then divide every element by the determinant, 2."));
     on("minv", 156, "Two identity matrices, I. The 2 by 2 identity matrix has rows 1, 0 and 0, 1. The 3 by 3 identity matrix has rows 1, 0, 0 then 0, 1, 0 then 0, 0, 1. The 1s are on the leading diagonal and are highlighted.", (() => {
       const I = (n) => Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))), c = { fill: (i, j) => (i === j ? Y1 : null) };
@@ -11830,6 +11950,26 @@ const TOPICS = (() => {
       const X = (d) => 60 + d * 32, bar = (y, L, c) => { let x = 0; return L.map(([m, w]) => { const s = rc(X(x), y, w * 32, 28, c) + b(X(x + w / 2), y + 19, `${m}, ${w}`); x += w; return s; }).join(""); }; let s = b(210, 18, "Before: critical path A, B takes 10 days") + bar(30, [["A", 6], ["B", 4]], Y1) + bar(66, [["C", 5], ["D", 3]], B1) + b(210, 124, "After: A is shortened by 3 days") + bar(136, [["A", 3], ["B", 4]], B1) + bar(172, [["C", 5], ["D", 3]], Y1);
       for (let d = 0; d <= 10; d += 2) s += t(X(d), 218, d); return s + ln(60, 204, 392, 204) + t(30, 49, "path 1") + t(30, 85, "path 2") + t(30, 155, "path 1") + t(30, 191, "path 2") + note(228, "Only 2 days are saved, because C, D is now the critical path.");
     })());
+    /* ----- Pictures for the methods that were split on 30 Dec 2026 ----- */
+    on("loan", 226, "Finding the final repayment. A loan of $1000 at 1% per month has payments of $300. The balance after payment 3, the second last payment, is $121.27. One more month of interest gives 121.27 times 1.01, which is $122.48. This is the final repayment.", b(210, 18, "Finding the final repayment") + t(210, 40, "$1000 at 1% a month, with payments of $300") + tab(28, 54, [92, 68, 68, 68, 68], [["Payment", 1, 2, 3, "4 (last)"], ["Amount ($)", 300, 300, 300, "122.48"], ["Balance ($)", 710, "417.10", "121.27", 0]], (i, j) => (i === 2 && j === 3 ? Y2 : i === 1 && j === 4 ? Y1 : null), 28) + t(290, 160, "second last balance") + arr(290, 147, 290, 140) + note(174, "Add one more month of interest:", "121.27 × 1.01 = 122.48, so the last payment is $122.48."));
+    on("season", 150, "Deseasonalising and reseasonalising. The actual value 120 divided by the index 1.2 gives the deseasonalised value 100. The deseasonalised value 100 multiplied by 1.2 gives the actual value 120.", rc(10, 36, 118, 54, Y1, 'rx="7"') + t(69, 57, "actual value") + b(69, 78, "120") + rc(270, 36, 140, 54, B1, 'rx="7"') + t(340, 57, "deseasonalised") + b(340, 78, "100") + arr(134, 50, 264, 50) + b(199, 40, "÷ 1.2") + arr(264, 78, 134, 78) + b(199, 98, "× 1.2") + b(199, 18, "deseasonalise") + b(199, 122, "reseasonalise"));
+    on("stats", 214, "Mean from a frequency table. The values 1, 2 and 3 have frequencies 4, 5 and 1. Value times frequency is 4, 10 and 3. The totals are 10 and 17, so the mean is 17 divided by 10, which is 1.7.", b(210, 18, "Mean from a frequency table") + tab(50, 30, [80, 100, 140], [["Value", "Frequency", "Value × frequency"], [1, 4, 4], [2, 5, 10], [3, 1, 3], ["Total", 10, 17]], (i, j) => (i === 4 && j ? Y1 : null), 26, (i, j) => !i || !j) + note(172, "Mean = 17 ÷ 10 = 1.7. Divide by 10 values, not by 3 rows."));
+    on("mintro", 172, "The transpose. A has rows 4, 7, 1 and 5, 2, 9. The transpose of A has columns 4, 7, 1 and 5, 2, 9, so its rows are 4, 5 then 7, 2 then 1, 9.", b(26, 78, "A =") + mat(68, 62, [[4, 7, 1], [5, 2, 9]], { h: 30, fill: (i) => (i ? B1 : Y1) }) + arr(168, 72, 212, 72) + b(246, 77, `${sup("A", "T")} =`) + mat(294, 46, [[4, 5], [7, 2], [1, 9]], { h: 30, fill: (i, j) => (j ? B1 : Y1) }) + t(102, 124, "2 × 3") + t(311, 134, "3 × 2") + note(140, "Row 1 of A becomes column 1. Row 2 becomes column 2."));
+    on("minv", 122, "A matrix with no inverse. The matrix B has 6, 3 in row 1 and 4, 2 in row 2. The determinant is 6 times 2 minus 3 times 4, which is 0, so there is no inverse.", b(34, 54, "B =") + mat(76, 40, [[6, 3], [4, 2]], { fill: (i, j) => (i === j ? Y1 : B1) }) + b(280, 34, `determinant = 6 × 2 ${MINUS} 3 × 4`) + b(280, 56, `= 12 ${MINUS} 12 = 0`) + note(84, "The determinant is 0, so B has no inverse."));
+    on("tmat", 262, "Where they came from. Next week's total at B is 0.2 times 500 from A, which is 100, plus 0.7 times 400 from B, which is 280. The total is 380. The percentage of those at B next week who came from A is 100 divided by 380, times 100, which is 26.3%.", b(210, 18, "Who is at B next, and where did they come from?") + mat(56, 74, [["0.8", "0.3"], ["0.2", "0.7"]], { w: 46, h: 32, cols: ["A", "B"], rows: ["A", "B"], fill: (i) => (i ? Y1 : null) }) + t(80, 138, "use row B") + b(172, 91, "×") + mat(214, 74, [[500], [400]], { w: 46, h: 32, rows: ["A", "B"] }) + t(214, 138, "now") + t(340, 70, "from A: 0.2 × 500 = 100") + t(340, 92, "from B: 0.7 × 400 = 280") + b(340, 114, "total at B = 380") + note(152, "Stayed at B: 280", "Came from A: 100") + note(212, "Percentage of those at B next who came from A:", "100 ÷ 380 × 100 = 26.3%"));
+    on("flat", 252, "Unit cost depreciation. The value of a printer starts at $2000 and falls by 5 cents for each page. After 10 000 pages it is $1500 and after 20 000 pages it is $1000. The points are on a straight line.", (() => {
+      const X = (v) => 76 + v * 9.6, Y = (v) => 184 - v * 0.074; let s = b(210, 18, "Unit cost: $0.05 for each page") + axes(76, 184, 324, 156, "", ""); for (let v = 0; v <= 2000; v += 500) s += ln(71, Y(v), 76, Y(v)) + t(44, Y(v) + 5, "$" + v); [0, 10, 20, 30].forEach((v) => { s += ln(X(v), 184, X(v), 189) + t(X(v), 204, v ? v + " 000" : 0); });
+      return s + ln(X(0), Y(2000), X(30), Y(500)) + [[0, 2000], [10, 1500], [20, 1000], [30, 500]].map(([p, v]) => dot(X(p), Y(v), 5)).join("") + t(238, 222, "number of pages") + b(306, 48, "10 000 × $0.05 = $500") + t(306, 68, "lost for every 10 000 pages") + t(210, 246, "n counts pages, not years.");
+    })());
+    on("mapply", 226, "Going forwards and backwards with B. The state 500 and 400 is multiplied by T to give 520 and 380. Adding B, which is 20 and negative 10, gives 540 and 370. To go backwards, take B away first, then multiply by the inverse of T.", b(210, 18, `${sub("S", "n+1")} = T × ${sub("S", "n")} + B`) + mat(48, 76, [[500], [400]], { w: 50 }) + mat(210, 76, [[520], [380]], { w: 50 }) + mat(372, 76, [[540], [370]], { w: 50 }) + b(48, 50, "now") + b(372, 50, "next") + arr(86, 78, 172, 78) + b(129, 68, "× T") + arr(248, 78, 334, 78) + b(291, 68, "+ B") + arr(172, 100, 86, 100) + b(129, 122, `× ${sup("T", MINUS + "1")}`) + arr(334, 100, 248, 100) + b(291, 122, `${MINUS} B`) + t(210, 146, `Here B adds 20 to the first group and takes 10 from the second.`) + note(162, "Forwards: multiply by T, then add B.", `Backwards: take away B, then multiply by ${sup("T", MINUS + "1")}.`));
+    on("nmatch", 232, "Bipartite graph. Ann is joined to jobs 1 and 2, Bo is joined to job 1 only, and Cy is joined to jobs 2 and 3. Bo must do job 1, so Ann does job 2 and Cy does job 3.", b(210, 18, "Bipartite graph: who can do each job") + ln(110, 56, 300, 56) + ln(110, 56, 300, 104, gold) + ln(110, 104, 300, 56, gold) + ln(110, 152, 300, 104) + ln(110, 152, 300, 152, gold) + [["Ann", 56], ["Bo", 104], ["Cy", 152]].map(([m, y], i) => dot(110, y, 7, Y1) + b(76, y + 5, m) + dot(300, y, 7, B1) + b(340, y + 5, "Job " + (i + 1))).join("") + note(176, "Bo has only one edge, so Bo does job 1.", "Then Ann does job 2 and Cy does job 3."));
+    on("trans", 178, "Undoing a transformation of a variable. If log base 10 of y is 2, y is 10 to the power of 2, which is 100. If y squared is 49, y is the square root of 49, which is 7. If 1 over y is 0.2, y is 1 divided by 0.2, which is 5.", b(210, 18, "Undoing a transformation") + tab(26, 30, [134, 134, 100], [["You have", "Find", "Answer"], [`${sub("log", "10")}(y) = 2`, sup("10", "2"), "y = 100"], ["y² = 49", "√49", "y = 7"], ["1/y = 0.2", "1 ÷ 0.2", "y = 5"]], (i, j) => (i && j === 2 ? Y1 : null), 28, (i) => !i) + t(210, 168, "It works the same way for x."));
+    /* The key idea (counted from 0) that each picture sits under, in the order the pictures were added. Laura, 30 Dec 2026: a picture goes next to the dot point it is about. */
+    const FIGAT = { types: [5], catd: [2], numd: [0, 1, 1], logs: [1], box: [0], stats: [2, 4], norm: [1], z: [0], twoway: [1, 5], parallel: [2], assoc: [2, 4], lsrl: [0, 1], resid: [2], trans: [1, 5], tsf: [4], smooth: [1, 0, 3, 3], season: [2, 4], fore: [2],
+      recur: [2], flat: [0, 3], rbd: [0], simple: [0, 3], comp: [0, 3], eff: [2], loan: [8, 5], iol: [4], ann: [0, 4], perp: [0], inv: [0, 4],
+      mintro: [1, 8], mops: [1], mmult: [1, 5], minv: [0, 5, 5, 3, 1], mbin: [3], mcomm: [0, 3], tmat: [0, 6], mequil: [0], mapply: [0, 0, 3],
+      ngraph: [3], neuler: [2], nwalk: [0, 6], nmst: [2], nflow: [0], npath: [3], nmatch: [2, 1], nprec: [3], ncpa: [3], ncrash: [2] };
+    Object.keys(LEARN).forEach((id) => { const L = LEARN[id], at = FIGAT[id] || []; L.pic = L.key.map(() => ""); (L.fig.match(/<svg[\s\S]*?<\/svg>/g) || []).forEach((g, i) => { L.pic[at[i] === undefined ? L.key.length - 1 : at[i]] += g; }); L.at = at; });
   })();
   /* =========================================================
      WHY A WRONG ANSWER IS WRONG
@@ -12139,13 +12279,13 @@ const TOPICS = (() => {
     function make(g) { for (let t = 0; t < 400; t++) try { const x = g.gen(); x.id = g.id; x.area = g.area; x.name = g.name; x.answerText = optText(x.ans, x.ans.v); return x; } catch (e) { if (e.message !== "retry") throw e; } throw new Error("mistake " + g.id); }
     /* the key skills each kind belongs to: topic id, then names from src/labels.js. A student only gets a kind when they have done one of its skills. */
     const NEED = {
-      fsSave: ["inv", "Value and interest earned", "Reaching a target", "Changing the payment or rate"], fsLoan: ["loan", "Repayments, balance and interest", "Changing the repayment"], fsAnnuity: ["ann", "Payments and balance"],
-      early: ["comp", "Value of an investment", "Interest earned"], annualR: ["comp", "Value of an investment", "The value of R and the interest rate"], finalPay: ["loan", "Loan recurrence relations and final repayment", "Final repayment with a leftover balance"],
-      totInt: ["inv", "Value and interest earned"], rbdYear: ["rbd", "Value after a number of years"], rbdR: ["rbd", "Value after a number of years", "Writing the recurrence relation"], amort: ["loan", "Amortisation tables", "Repayments, balance and interest"],
-      perp: ["perp", "Amount to invest", "Payments from a perpetuity"], annRate: ["loan", "Loan recurrence relations and final repayment"], order: ["recur", "Calculating terms"],
+      fsSave: ["inv", "Value and interest earned", "Reaching a target", "Changing the payment or rate"], fsLoan: ["loan", "Finding a repayment or balance", "Changing the repayment or rate"], fsAnnuity: ["ann", "Payments and balance"],
+      early: ["comp", "Value of an investment", "Interest earned"], annualR: ["comp", "Value of an investment", "The value of R and the interest rate"], finalPay: ["loan", "Finding the final repayment", "Final repayment with a leftover balance"],
+      totInt: ["inv", "Value and interest earned"], rbdYear: ["rbd", "Value after a number of years"], rbdR: ["rbd", "Value after a number of years", "Writing the recurrence relation"], amort: ["loan", "Amortisation tables", "Total interest paid"],
+      perp: ["perp", "Amount to invest", "Payments from a perpetuity"], annRate: ["loan", "Loan recurrence relations"], order: ["recur", "Calculating terms"],
       median: ["box", "Quartiles and IQR from data", "Constructing a boxplot"], fence: ["box", "Fences and outliers"], zval: ["z", "Calculating z-scores and actual values"], rsign: ["assoc", "The correlation coefficient, r"], resid: ["resid", "Calculating residuals"],
-      solveLog: ["trans", "Using a transformed equation"], deseas: ["season", "Deseasonalising and reseasonalising"], twoway: ["twoway", "Percentages from a two-way table"],
-      detM: ["minv", "The determinant and when there is no inverse", "Finding and checking an inverse"], prodM: ["mmult", "Calculating a product"], tranM: ["tmat", "Calculating the next state"], addM: ["mapply", "Transitions with additions or removals"], scalM: ["mops", "Percentage change with a scalar"],
+      solveLog: ["trans", "Working backwards to find x", "Predicting with a transformed equation"], deseas: ["season", "Deseasonalising"], twoway: ["twoway", "Percentages from a two-way table"],
+      detM: ["minv", "Calculating a determinant", "When there is no inverse", "Finding and checking an inverse"], prodM: ["mmult", "Calculating a product"], tranM: ["tmat", "Calculating the next state"], addM: ["mapply", "Next state with additions or removals", "Working backwards or finding what was added"], scalM: ["mops", "Percentage change with a scalar"],
       euler: ["neuler", "Using Euler's formula"], degs: ["ngraph", "Vertices, edges and degrees"], cut: ["nflow", "Capacity of a cut"], est: ["ncpa", "Start, finish and float times", "Critical path and completion time"], crash: ["ncrash", "Reducing the completion time", "Delays and changes to a project"], float: ["ncpa", "Start, finish and float times"],
     };
     L.forEach((x) => { [x.skill, ...x.keys] = NEED[x.id]; });
@@ -12488,7 +12628,7 @@ const learnLink = (id) => G.learn[id] ? `<button class="learnl" data-learn="${id
 function openLearn(id) {
   const N = G.learn[id], s = SK.find(x => x.id === id); learnId = id; learnLast = "";
   $("lTitle").textContent = s.name; $("lSub").textContent = `${s.code} · Key ideas`;
-  $("lNotes").innerHTML = `${N.fig || ""}<ul class="lk">${N.key.map(x => `<li>${x}</li>`).join("")}</ul>${N.watch.map(x => `<div class="lw"><b>Watch out.</b> ${x}</div>`).join("")}`;
+  $("lNotes").innerHTML = `<ul class="lk">${N.key.map((x, i) => `<li>${x}${N.pic[i]}</li>`).join("")}</ul>${N.watch.map(x => `<div class="lw"><b>Watch out.</b> ${x}</div>`).join("")}`;
   $("lMore").textContent = "Show a worked example"; $("lEx").innerHTML = ""; $("learn").classList.add("on"); $("learn").firstElementChild.scrollTop = 0;
 }
 /* cp: how to show the ClassPad steps (a drop-down on screen, or cpPrint, always open, for paper) */
@@ -13402,7 +13542,10 @@ const PPKEY = "gmep_paper_v1", LSKEY = "gmep_lists_v1";
 const flat = (s) => String(s === undefined || s === null ? "" : s).toLowerCase().normalize("NFD").replace(/[^a-z0-9/]/g, "");
 /* Marks by skill, for the form, with Exam 1 and Exam 2 apart: "Reading a boxplot, Exam 1: 1/2, Exam 2: 3/4; ...". Key skills, or topics or areas when that would
    make the form's link too long. Three key skills share a name with one in another topic, so those have the topic's code after them. */
-const SKTOP = (() => { const m = new Map(); SK.forEach((s, i) => G.TOPICS[s.id].forEach((t) => m.set(t.name, (m.get(t.name) || []).concat(i)))); return m; })();
+/* names used before 30 Dec 2026, still in homework results handed in before then */
+const OLDTOP = { lsrl: ["Finding the equation of the line", "Interpreting the slope and r²"], stats: ["Calculating the mean and standard deviation"], trans: ["Using a transformed equation"], season: ["Deseasonalising and reseasonalising"], loan: ["Loan recurrence relations and final repayment", "Repayments, balance and interest", "Changing the repayment"],
+  mintro: ["Types of matrices and the transpose"], minv: ["The determinant and when there is no inverse"], tmat: ["Who stayed and where they came from"], mapply: ["Transitions with additions or removals"] };
+const SKTOP = (() => { const m = new Map(); SK.forEach((s, i) => G.TOPICS[s.id].forEach((t) => m.set(t.name, (m.get(t.name) || []).concat(i)))); Object.entries(OLDTOP).forEach(([id, l]) => l.forEach((x) => m.set(x, [SK.findIndex((s) => s.id === id)]))); return m; })();
 const skName = (q) => { const t = topicOf(q.skill, q.kind === "e2" ? "e2" : "mc", q.type); return !t ? skillName(q.skill) : SKTOP.get(t.name).length > 1 ? `${t.name} (${SK.find((s) => s.id === q.skill).code})` : t.name; };
 function skillText(rows) {
   let out = ""; for (const f of [skName, (q) => skillName(q.skill), (q) => G.AREAS[SK.find((s) => s.id === q.skill).area].name]) {
@@ -13832,7 +13975,7 @@ const rxPick = (id) => refModes().map((m) => { const K = rxKinds(id, m), l = rxL
 const rxShow = (id) => { const e = $("refList").querySelector(`[data-rxb="${id}"]`); if (e) e.innerHTML = REF.s.includes(id) ? rxPick(id) : ""; };
 function refHTML() {
   return AREAIDS.map((ar) => { const l = SK.filter((s) => s.area === ar && REF.s.includes(s.id)); return l.length ? `<h2>${G.AREAS[ar].name}</h2>` + l.map((s) => { const N = G.learn[s.id], t = (REF.n[s.id] || "").trim();
-    return `<div class="rfs${REF.x ? " wx" : ""}"><div class="rfk"><h3>${s.code} ${s.name}</h3>${REF.f && N.fig ? `<div class="rff">${N.fig}</div>` : ""}<ul>${N.key.map((x) => `<li>${x}</li>`).join("")}</ul>${REF.w ? N.watch.map((x) => `<p class="rfw"><b>Watch out.</b> ${x}</p>`).join("") : ""}${t ? `<p class="rfn"><b>My note.</b> ${esc(t).replace(/\n/g, "<br>")}</p>` : ""}</div>${refModes().map((m) => rxHTML(s.id, m)).join("")}</div>`; }).join("") : ""; }).join("");
+    return `<div class="rfs${REF.x ? " wx" : ""}${plain(N.key.join(" ")).length + (REF.f ? 450 * (N.fig || "").split("<svg").length : 0) > 1500 ? " tall" : ""}"><div class="rfk"><h3>${s.code} ${s.name}</h3><ul>${N.key.map((x, i) => `<li>${x}${REF.f ? N.pic[i] : ""}</li>`).join("")}</ul>${REF.w ? N.watch.map((x) => `<p class="rfw"><b>Watch out.</b> ${x}</p>`).join("") : ""}${t ? `<p class="rfn"><b>My note.</b> ${esc(t).replace(/\n/g, "<br>")}</p>` : ""}</div>${refModes().map((m) => rxHTML(s.id, m)).join("")}</div>`; }).join("") : ""; }).join("");
 }
 function refSum() {
   const n = REF.s.length; $("refSum").textContent = n ? `${count(n, "skill")} chosen, about ${count(Math.max(1, Math.round(REF.s.reduce((a, id) => a + 0.77 + refModes().reduce((b, m) => b + rxList(id, m).length * (m === "mc" ? 0.5 : 0.75), 0), 0))), "A4 page")}.` : "No skills chosen yet."; $("refPrint").disabled = !n; $("refPv").innerHTML = n ? refHTML() : `<p class="tnote">Your pages show here once you choose a skill.</p>`;
